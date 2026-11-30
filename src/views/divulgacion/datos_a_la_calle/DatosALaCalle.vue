@@ -2,11 +2,13 @@
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import DatosGaleria from './DatosGaleria.vue'
+import DatosCicloMetodologico from './DatosCicloMetodologico.vue'
 
 const imageUrl = (file) =>
   `${import.meta.env.BASE_URL}content/divulgacion/datos-a-la-calle/demo/${file}`
 const sourceUrl = 'https://docs.google.com/presentation/d/1MK9RQM8E-3MEzHcr3tfYfKx4EehDF8xK/edit'
 const sections = [
+  { id: 'ciclo', label: 'El ciclo' },
   { id: 'estrategia', label: 'La estrategia' },
   { id: 'bases', label: 'Las bases' },
   { id: 'metodologia', label: 'Cómo lo hacemos' },
@@ -221,6 +223,8 @@ const example = computed(() => exampleSteps[activeExample.value])
       </div>
     </div>
 
+    <DatosCicloMetodologico />
+
     <section
       id="dalc-estrategia"
       class="dalc-shell section-space strategy"
@@ -307,12 +311,12 @@ const example = computed(() => exampleSteps[activeExample.value])
           <div>
             <p class="eyebrow"><span class="section-number">03 /</span> Nuestra metodología</p>
             <h2 id="method-title">
-              Del dato al encuentro.<br /><span>Y a nuevas preguntas.</span>
+              Diseñar cada encuentro.<br /><span>Abrir nuevas preguntas.</span>
             </h2>
           </div>
           <p>
-            Un proceso que transforma información en una experiencia de participación y devuelve
-            aprendizajes a la investigación.
+            Dentro del ciclo de datos abiertos, cada encuentro requiere un trabajo de preparación,
+            diseño y escucha. Así se construye la experiencia de participación.
           </p>
         </div>
         <ol class="method-grid">
