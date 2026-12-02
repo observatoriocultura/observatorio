@@ -1,0 +1,42 @@
+[
+  {
+    "num": 1,
+    "codigo": "PACCP_2025",
+    "nombre": "Encuesta de Prácticas Artísticas, Culturales, Creativas y Patrimoniales.",
+    "descripcion": "La Encuesta de Prácticas Artísticas, Culturales, Creativas y Patrimoniales 2025, identificada en este tablero como PACCP_2025, es un módulo de la Encuesta Bienal de Culturas de la Secretaría de Cultura, Recreación y Deporte de Bogotá, diseñado e implementado por la Dirección Observatorio y Gestión del Conocimiento Cultural. Busca conocer cómo las personas crean, participan y se relacionan con las expresiones artísticas, culturales y patrimoniales de la ciudad. Indaga por sus prácticas, motivaciones, frecuencias de participación, trayectorias de formación y barreras de acceso, así como por el conocimiento, uso y valoración de los equipamientos culturales. También explora la relación con el patrimonio y las memorias, los medios de acceso a contenidos y los vínculos entre participación cultural y bienestar emocional. Mediante una muestra probabilística de 5.622 personas y entrevistas presenciales en hogares, ofrece información para las 20 localidades y el total de Bogotá, útil para orientar acciones que amplíen las oportunidades de creación, participación y ejercicio de los derechos culturales.",
+    "año_aplicación": 2025,
+    "sigla": "PACCP",
+    "url_cuestionario": "https://observatoriocultura.github.io/observatorio/#/investigaciones?investigacion_id=118",
+    "observaciones": "Año de aplicación 2025 confirmado para IDC y DCDC. Nombre completo y enlace al cuestionario pendientes de completar."
+  },
+  {
+    "num": 2,
+    "codigo": "ICC_2025",
+    "nombre": "Encuesta de Cultura Ciudadana y Garantía de Derechos",
+    "descripcion": "La Encuesta de Indicadores de Cultura Ciudadana y Garantía de Derechos 2025, identificada en este tablero como ICC_2025, es un módulo de la Encuesta Bienal de Culturas de la Secretaría de Cultura, Recreación y Deporte de Bogotá, diseñado e implementado por la Dirección Observatorio y Gestión del Conocimiento Cultural. Recoge información sobre las percepciones, actitudes, prácticas y relaciones de la ciudadanía en temas como inclusión y respeto por la diversidad, equidad de género, participación democrática, confianza, convivencia y cultura de paz, espacio público, cuidado ambiental y movilidad. Mediante una muestra probabilística de 5.860 personas y entrevistas presenciales en hogares, ofrece resultados para las 20 localidades y el total de Bogotá. Esta información permite reconocer factores culturales que favorecen o dificultan el ejercicio de los derechos y orientar políticas públicas y estrategias de transformación cultural",
+    "año_aplicación": 2025,
+    "sigla": "ICC",
+    "url_cuestionario": "https://observatoriocultura.github.io/observatorio/#/investigaciones?investigacion_id=130",
+    "observaciones": "Año de aplicación 2025 confirmado para IDC y DCDC. Nombre completo y enlace al cuestionario pendientes de completar. Código medición m194, id investigación 130"
+  },
+  {
+    "num": 3,
+    "codigo": "LEO_2025",
+    "nombre": "Encuesta de Lectura, Escritura y Oralidad",
+    "descripcion": "La Encuesta de Lectura, Escritura y Oralidad 2025, identificada en este tablero como LEO_2025, es un módulo de la Encuesta Bienal de Culturas de la Secretaría de Cultura, Recreación y Deporte de Bogotá, diseñado e implementado por la Dirección Observatorio y Gestión del Conocimiento Cultural. Busca conocer cómo la ciudadanía se relaciona con la lectura, la escritura y la oralidad como prácticas culturales y derechos. Indaga por sus hábitos, gustos, motivaciones, frecuencias de participación, materiales y formatos utilizados, tanto impresos como digitales, así como por las razones que limitan su práctica. También explora las distintas formas de expresión oral y el acceso, uso y valoración de bibliotecas y otros espacios culturales. Mediante un muestreo probabilístico y aplicación de formularios presenciales en hogares, aporta información para comprender las diferencias entre territorios y grupos de población y orientar acciones que amplíen las oportunidades de participación en estas prácticas.",
+    "año_aplicación": 2025,
+    "sigla": "LEO",
+    "url_cuestionario": "https://observatoriocultura.github.io/observatorio/#/investigaciones?investigacion_id=113",
+    "observaciones": "Año de aplicación 2025 confirmado para IDC y DCDC. Nombre completo y enlace al cuestionario pendientes de completar."
+  },
+  {
+    "num": 4,
+    "codigo": "ECA_2024",
+    "nombre": "Encuesta de Cultura Ambiental",
+    "descripcion": "La Encuesta de Cultura Ambiental 2024, identificada en este tablero como ECA_2024, es un módulo de la Encuesta Bienal de Culturas de la Secretaría de Cultura, Recreación y Deporte de Bogotá, diseñado e implementado por la Dirección Observatorio y Gestión del Conocimiento Cultural. Busca conocer las prácticas, percepciones y actitudes de la ciudadanía frente al cuidado del ambiente y su relación con el territorio. Indaga por la separación y gestión de residuos, el consumo responsable, el ahorro de agua y energía, la protección de la fauna silvestre y el conocimiento, uso y valoración de los espacios naturales de la ciudad. También explora las responsabilidades individuales y colectivas en la sostenibilidad ambiental, la confianza y el orgullo de vivir en Bogotá. Se realizó entre noviembre y diciembre de 2024, mediante una muestra probabilística de 5.886 personas de 13 años o más, residentes en áreas urbanas y rurales, y aporta información para orientar acciones de cultura ambiental y cuidado de la vida.",
+    "año_aplicación": 2024,
+    "sigla": "ECA",
+    "url_cuestionario": "https://observatoriocultura.github.io/observatorio/#/investigaciones?investigacion_id=77",
+    "observaciones": "Año registrado en la columna encuesta de los indicadores de IDC. Nombre completo y enlace al cuestionario pendientes de completar."
+  }
+]

@@ -122,7 +122,7 @@ const routes = [
     path: '/2026/indice_derechos_culturales',
     name: 'Índice de Derechos Culturales',
     component: IndiceDerechosCulturales,
-    meta: { title: 'Derechos Culturales · IDC e IHC | Observatorio' },
+    meta: { title: 'Derechos Culturales · IDC y DCDC | Observatorio' },
   },
   {
     path: '/2026/avisos_residuos_seguimiento',

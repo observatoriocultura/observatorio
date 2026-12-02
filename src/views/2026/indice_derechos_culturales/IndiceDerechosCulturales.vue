@@ -5,7 +5,12 @@
       <component :is="menus[grupoActivo]" v-model="vistaActiva" />
     </header>
 
-    <IndiceInfo v-if="vistaActiva === 'info'" />
+    <IndiceInfo
+      v-if="vistaActiva === 'info'"
+      :encuestas="encuestas"
+      :cargando="cargando"
+      :error="error"
+    />
     <p v-else-if="cargando" class="tablero-estado" role="status">Cargando datos...</p>
     <p v-else-if="error" class="tablero-estado text-danger" role="alert">{{ error }}</p>
     <component
@@ -24,20 +29,24 @@ import IndiceInfo from './IndiceInfo.vue'
 import IdcMenu from './idc/IdcMenu.vue'
 import IdcMatriz from './idc/IdcMatriz.vue'
 import IdcMapa from './idc/IdcMapa.vue'
-import IhcMenu from './ihc/IhcMenu.vue'
-import IhcMatriz from './ihc/IhcMatriz.vue'
-import IhcMapa from './ihc/IhcMapa.vue'
+import IdcIndicadores from './idc/IdcIndicadores.vue'
+import DcdcMenu from './dcdc/DcdcMenu.vue'
+import DcdcMatriz from './dcdc/DcdcMatriz.vue'
+import DcdcMapa from './dcdc/DcdcMapa.vue'
+import DcdcIndicadores from './dcdc/DcdcIndicadores.vue'
 import { GRUPOS, crearEstadoGrupo } from './configuracion.js'
 
-const menus = { IDC: IdcMenu, IHC: IhcMenu }
+const menus = { IDC: IdcMenu, DCDC: DcdcMenu }
 const vistas = {
-  IDC: { matriz: IdcMatriz, mapa: IdcMapa },
-  IHC: { matriz: IhcMatriz, mapa: IhcMapa },
+  IDC: { matriz: IdcMatriz, mapa: IdcMapa, indicadores: IdcIndicadores },
+  DCDC: { matriz: DcdcMatriz, mapa: DcdcMapa, indicadores: DcdcIndicadores },
 }
 
 const subindices = ref([])
 const localidades = ref([])
 const valores = ref([])
+const preguntas = ref([])
+const encuestas = ref([])
 const grupoActivo = ref('IDC')
 const vistaActiva = ref('matriz')
 const estados = reactive(
@@ -61,6 +70,25 @@ const propiedadesVista = computed(() => {
     subindices: subindicesGrupo.value,
     localidades: localidades.value,
     valores: valoresGrupo.value,
+  }
+  if (vistaActiva.value === 'indicadores') {
+    return {
+      ...datos,
+      preguntas: preguntas.value,
+      encuestas: encuestas.value,
+      subindice: estado.detalle.subindice,
+      indicador: estado.detalle.indicador,
+      territorio: estado.detalle.territorio,
+      'onUpdate:subindice': (codigo) => {
+        estado.detalle.subindice = codigo
+      },
+      'onUpdate:indicador': (codigo) => {
+        estado.detalle.indicador = codigo
+      },
+      'onUpdate:territorio': (codigo) => {
+        estado.detalle.territorio = codigo
+      },
+    }
   }
   if (vistaActiva.value === 'matriz') {
     return {
@@ -101,16 +129,21 @@ async function leerDatos(nombre) {
 
 onMounted(async () => {
   try {
-    const [datosSubindices, datosLocalidades, datosValores] = await Promise.all([
-      leerDatos('subindices'),
-      leerDatos('localidades'),
-      leerDatos('valores'),
-    ])
+    const [datosSubindices, datosLocalidades, datosValores, datosPreguntas, datosEncuestas] =
+      await Promise.all([
+        leerDatos('subindices'),
+        leerDatos('localidades'),
+        leerDatos('valores'),
+        leerDatos('preguntas'),
+        leerDatos('encuestas'),
+      ])
     subindices.value = datosSubindices
     localidades.value = datosLocalidades
     valores.value = datosValores
+    preguntas.value = datosPreguntas
+    encuestas.value = datosEncuestas
   } catch (err) {
-    console.error('Error al cargar los datos del informe IDC e IHC:', err)
+    console.error('Error al cargar los datos del informe IDC y DCDC:', err)
     error.value = 'No fue posible cargar los datos. Intenta recargar la página.'
   } finally {
     cargando.value = false

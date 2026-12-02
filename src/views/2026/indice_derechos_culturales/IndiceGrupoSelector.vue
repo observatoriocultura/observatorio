@@ -5,7 +5,7 @@ const model = defineModel({ type: String, default: 'IDC' })
 
 <template>
   <div class="grupo-selector">
-    <h1 class="visually-hidden">{{ GRUPOS[model].nombre }}</h1>
+    <h1 class="visually-hidden">{{ GRUPOS[model].nombreCompleto }}</h1>
     <nav class="grupo-menu" aria-label="Grupos del informe">
       <button
         v-for="opcion in GRUPOS"

@@ -6,7 +6,12 @@
     "abreviatura": "USQN",
     "key": "usaquen",
     "es_localidad": 1,
-    "sector": "1. Nororiente"
+    "sector": "1. Nororiente",
+    "nombre_completo": "Usaquén Bogotá Colombia",
+    "localidad_dane": "Usaquén",
+    "longitud": -74.031,
+    "latitud": 4.749,
+    "cod_localidad_bis": 1
   },
   {
     "cod_localidad": 2,
@@ -15,7 +20,12 @@
     "abreviatura": "CHAP",
     "key": "chapinero",
     "es_localidad": 1,
-    "sector": "4. Oriente"
+    "sector": "4. Oriente",
+    "nombre_completo": "Chapinero Bogotá Colombia",
+    "localidad_dane": "Chapinero",
+    "longitud": -74.047,
+    "latitud": 4.657,
+    "cod_localidad_bis": 2
   },
   {
     "cod_localidad": 3,
@@ -24,7 +34,12 @@
     "abreviatura": "STFE",
     "key": "santafe",
     "es_localidad": 1,
-    "sector": "5. Centro"
+    "sector": "5. Centro",
+    "nombre_completo": "Santa Fe Bogotá Colombia",
+    "localidad_dane": "Santa Fe",
+    "longitud": -74.03,
+    "latitud": 4.596,
+    "cod_localidad_bis": 3
   },
   {
     "cod_localidad": 4,
@@ -33,7 +48,12 @@
     "abreviatura": "SCRI",
     "key": "san_cristobal",
     "es_localidad": 1,
-    "sector": "6. Sur oriente"
+    "sector": "6. Sur oriente",
+    "nombre_completo": "San Cristóbal Bogotá Colombia",
+    "localidad_dane": "San Cristóbal",
+    "longitud": -74.088,
+    "latitud": 4.546,
+    "cod_localidad_bis": 4
   },
   {
     "cod_localidad": 5,
@@ -42,7 +62,12 @@
     "abreviatura": "USME",
     "key": "usme",
     "es_localidad": 1,
-    "sector": "6. Sur oriente"
+    "sector": "6. Sur oriente",
+    "nombre_completo": "Usme Bogotá Colombia",
+    "localidad_dane": "Usme",
+    "longitud": -74.103,
+    "latitud": 4.477,
+    "cod_localidad_bis": 5
   },
   {
     "cod_localidad": 6,
@@ -51,7 +76,12 @@
     "abreviatura": "TJLT",
     "key": "tunjuelito",
     "es_localidad": 1,
-    "sector": "7. Sur occidente"
+    "sector": "7. Sur occidente",
+    "nombre_completo": "Tunjuelito Bogotá Colombia",
+    "localidad_dane": "Tunjuelito",
+    "longitud": -74.141,
+    "latitud": 4.588,
+    "cod_localidad_bis": 6
   },
   {
     "cod_localidad": 7,
@@ -60,7 +90,12 @@
     "abreviatura": "BOSA",
     "key": "bosa",
     "es_localidad": 1,
-    "sector": "7. Sur occidente"
+    "sector": "7. Sur occidente",
+    "nombre_completo": "Bosa Bogotá Colombia",
+    "localidad_dane": "Bosa",
+    "longitud": -74.195,
+    "latitud": 4.631,
+    "cod_localidad_bis": 7
   },
   {
     "cod_localidad": 8,
@@ -69,7 +104,12 @@
     "abreviatura": "KENN",
     "key": "kennedy",
     "es_localidad": 1,
-    "sector": "7. Sur occidente"
+    "sector": "7. Sur occidente",
+    "nombre_completo": "Kennedy Bogotá Colombia",
+    "localidad_dane": "Kennedy",
+    "longitud": -74.157,
+    "latitud": 4.627,
+    "cod_localidad_bis": 8
   },
   {
     "cod_localidad": 9,
@@ -78,7 +118,12 @@
     "abreviatura": "FONT",
     "key": "fontibon",
     "es_localidad": 1,
-    "sector": "3. Occidente"
+    "sector": "3. Occidente",
+    "nombre_completo": "Fontibón Bogotá Colombia",
+    "localidad_dane": "Fontibón",
+    "longitud": -74.148,
+    "latitud": 4.683,
+    "cod_localidad_bis": 9
   },
   {
     "cod_localidad": 10,
@@ -87,7 +132,12 @@
     "abreviatura": "ENGT",
     "key": "engativa",
     "es_localidad": 1,
-    "sector": "3. Occidente"
+    "sector": "3. Occidente",
+    "nombre_completo": "Engativá Bogotá Colombia",
+    "localidad_dane": "Engativá",
+    "longitud": -74.107,
+    "latitud": 4.707,
+    "cod_localidad_bis": 10
   },
   {
     "cod_localidad": 11,
@@ -96,7 +146,12 @@
     "abreviatura": "SUBA",
     "key": "suba",
     "es_localidad": 1,
-    "sector": "2. Noroccidente"
+    "sector": "2. Noroccidente",
+    "nombre_completo": "Suba Bogotá Colombia",
+    "localidad_dane": "Suba",
+    "longitud": -74.082,
+    "latitud": 4.765,
+    "cod_localidad_bis": 11
   },
   {
     "cod_localidad": 12,
@@ -105,7 +160,12 @@
     "abreviatura": "BUNI",
     "key": "barrios_unidos",
     "es_localidad": 1,
-    "sector": "4. Oriente"
+    "sector": "4. Oriente",
+    "nombre_completo": "Barrios Unidos Bogotá Colombia",
+    "localidad_dane": "Barrios Unidos",
+    "longitud": -74.084,
+    "latitud": 4.666,
+    "cod_localidad_bis": 12
   },
   {
     "cod_localidad": 13,
@@ -114,7 +174,12 @@
     "abreviatura": "TQLL",
     "key": "teusaquillo",
     "es_localidad": 1,
-    "sector": "4. Oriente"
+    "sector": "4. Oriente",
+    "nombre_completo": "Teusaquillo Bogotá Colombia",
+    "localidad_dane": "Teusaquillo",
+    "longitud": -74.094,
+    "latitud": 4.645,
+    "cod_localidad_bis": 13
   },
   {
     "cod_localidad": 14,
@@ -123,7 +188,12 @@
     "abreviatura": "LMAR",
     "key": "los_martires",
     "es_localidad": 1,
-    "sector": "5. Centro"
+    "sector": "5. Centro",
+    "nombre_completo": "Los Mártires Bogotá Colombia",
+    "localidad_dane": "Los Mártires",
+    "longitud": -74.091,
+    "latitud": 4.603,
+    "cod_localidad_bis": 14
   },
   {
     "cod_localidad": 15,
@@ -132,7 +202,12 @@
     "abreviatura": "ANAR",
     "key": "antonio_narino",
     "es_localidad": 1,
-    "sector": "5. Centro"
+    "sector": "5. Centro",
+    "nombre_completo": "Antonio Nariño Bogotá Colombia",
+    "localidad_dane": "Antonio Nariño",
+    "longitud": -74.101,
+    "latitud": 4.549,
+    "cod_localidad_bis": 15
   },
   {
     "cod_localidad": 16,
@@ -141,7 +216,12 @@
     "abreviatura": "PTAR",
     "key": "puente_aranda",
     "es_localidad": 1,
-    "sector": "5. Centro"
+    "sector": "5. Centro",
+    "nombre_completo": "Puente Aranda Bogotá Colombia",
+    "localidad_dane": "Puente Aranda",
+    "longitud": -74.123,
+    "latitud": 4.615,
+    "cod_localidad_bis": 16
   },
   {
     "cod_localidad": 17,
@@ -150,7 +230,12 @@
     "abreviatura": "LCAN",
     "key": "la_candelaria",
     "es_localidad": 1,
-    "sector": "5. Centro"
+    "sector": "5. Centro",
+    "nombre_completo": "La Candelaria Bogotá Colombia",
+    "localidad_dane": "La Candelaria",
+    "longitud": -74.074,
+    "latitud": 4.594,
+    "cod_localidad_bis": 17
   },
   {
     "cod_localidad": 18,
@@ -159,7 +244,12 @@
     "abreviatura": "RAUU",
     "key": "rafael_uribe_uribe",
     "es_localidad": 1,
-    "sector": "6. Sur oriente"
+    "sector": "6. Sur oriente",
+    "nombre_completo": "Rafael Uribe Uribe Bogotá Colombia",
+    "localidad_dane": "Rafael Uribe Uribe",
+    "longitud": -74.116,
+    "latitud": 4.565,
+    "cod_localidad_bis": 18
   },
   {
     "cod_localidad": 19,
@@ -168,7 +258,12 @@
     "abreviatura": "CBOL",
     "key": "ciudad_bolivar",
     "es_localidad": 1,
-    "sector": "7. Sur occidente"
+    "sector": "7. Sur occidente",
+    "nombre_completo": "Ciudad Bolívar Bogotá Colombia",
+    "localidad_dane": "Ciudad Bolivar",
+    "longitud": -74.154,
+    "latitud": 4.507,
+    "cod_localidad_bis": 19
   },
   {
     "cod_localidad": 20,
@@ -177,7 +272,12 @@
     "abreviatura": "SMPZ",
     "key": "sumapaz",
     "es_localidad": 1,
-    "sector": "8. Rural"
+    "sector": "8. Rural",
+    "nombre_completo": "Sumapaz Bogotá Colombia",
+    "localidad_dane": "Sumapaz",
+    "longitud": -74.257,
+    "latitud": 4.036569,
+    "cod_localidad_bis": 20
   },
   {
     "cod_localidad": 21,
@@ -186,7 +286,12 @@
     "abreviatura": "NA",
     "key": "fuera_bogota",
     "es_localidad": 0,
-    "sector": "9. No aplica"
+    "sector": "9. No aplica",
+    "nombre_completo": "Fuera de Bogotá",
+    "localidad_dane": "ND",
+    "longitud": 0,
+    "latitud": 0,
+    "cod_localidad_bis": 21
   },
   {
     "cod_localidad": 97,
@@ -195,7 +300,12 @@
     "abreviatura": "BGTA",
     "key": "bogota",
     "es_localidad": 0,
-    "sector": "9. No aplica"
+    "sector": "9. No aplica",
+    "nombre_completo": "Bogotá D.C.",
+    "localidad_dane": "Bogotá D.C.",
+    "longitud": null,
+    "latitud": null,
+    "cod_localidad_bis": 97
   },
   {
     "cod_localidad": 99,
@@ -204,7 +314,12 @@
     "abreviatura": "ND",
     "key": "ns_nr",
     "es_localidad": 0,
-    "sector": "9. No disponible"
+    "sector": "9. No disponible",
+    "nombre_completo": "No sabe/No responde",
+    "localidad_dane": "ND",
+    "longitud": 0,
+    "latitud": 0,
+    "cod_localidad_bis": 99
   },
   {
     "cod_localidad": 98,
@@ -213,6 +328,11 @@
     "abreviatura": "NA",
     "key": "na",
     "es_localidad": 0,
-    "sector": "9. No disponible"
+    "sector": "9. No disponible",
+    "nombre_completo": "No Aplica",
+    "localidad_dane": "ND",
+    "longitud": 0,
+    "latitud": 0,
+    "cod_localidad_bis": 98
   }
 ]

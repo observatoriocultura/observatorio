@@ -5,5 +5,5 @@ defineOptions({ inheritAttrs: false })
 </script>
 
 <template>
-  <IndiceMenu v-bind="$attrs" aria-label="Vistas de IHC" />
+  <IndiceMenu v-bind="$attrs" aria-label="Vistas de DCDC" />
 </template>

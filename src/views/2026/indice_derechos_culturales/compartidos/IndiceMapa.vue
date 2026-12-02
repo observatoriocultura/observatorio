@@ -187,6 +187,11 @@ onBeforeUnmount(() => {
             Bogotá toma el color del puesto que ocuparía frente a las localidades, sin formar parte
             del ranking. Los empates se ordenan por código de localidad.
           </p>
+          <p>
+            La geometría de Sumapaz se ha adaptado con fines ilustrativos debido a su gran extensión
+            territorial, para facilitar la visualización conjunta de las localidades. Su
+            representación en este mapa no conserva la escala ni la forma geográfica originales.
+          </p>
         </div>
       </footer>
     </section>

@@ -1,5 +1,11 @@
 <script setup>
 import { COLORES_POR_PUESTO } from './compartidos/ranking.js'
+
+defineProps({
+  encuestas: { type: Array, default: () => [] },
+  cargando: { type: Boolean, default: false },
+  error: { type: String, default: '' },
+})
 </script>
 
 <template>
@@ -10,9 +16,9 @@ import { COLORES_POR_PUESTO } from './compartidos/ranking.js'
         <h2>Dos índices para explorar Bogotá.</h2>
         <p>
           Este informe reúne dos miradas complementarias: el Índice de Derechos Culturales (IDC) y
-          el Índice de Derecho a la Ciudad y Derechos Culturales, presentado como Índice de
-          Horizontes (IHC). Compara los resultados de las 20 localidades y el total de la ciudad, en
-          el marco del Plan de Cultura de Bogotá 2038. Esta guía explica ambos grupos.
+          el Índice de Derecho a la Ciudad y Derechos Culturales (DCDC). Compara los resultados de
+          las 20 localidades y el total de la ciudad, en el marco del Plan de Cultura de Bogotá
+          2038. Esta guía explica ambos grupos.
         </p>
       </div>
       <dl class="info-cifras" aria-label="Estructura del informe">
@@ -21,7 +27,7 @@ import { COLORES_POR_PUESTO } from './compartidos/ranking.js'
           <dd>6</dd>
         </div>
         <div>
-          <dt>Horizontes IHC</dt>
+          <dt>Horizontes DCDC</dt>
           <dd>10</dd>
         </div>
         <div>
@@ -38,17 +44,18 @@ import { COLORES_POR_PUESTO } from './compartidos/ranking.js'
           <h3>Índice de Derechos Culturales</h3>
           <p>
             Se organiza en seis coordenadas que reúnen condiciones, percepciones y prácticas
-            asociadas al ejercicio de los derechos culturales: acceso y prácticas, igualdad,
-            ambiente, acción colectiva, economía y organización.
+            asociadas al ejercicio de los derechos culturales: diversidad y reconocimiento, igualdad
+            e interculturalidad, vida y ecosistemas, acción colectiva, economía y gobernanza y
+            participación.
           </p>
         </div>
         <div>
-          <span class="idc-eyebrow">IHC · H01–H10</span>
-          <h3>Índice de Horizontes</h3>
+          <span class="idc-eyebrow">DCDC · H01–H10</span>
+          <h3>Índice de Derecho a la Ciudad y Derechos Culturales</h3>
           <p>
             Reúne diez horizontes del derecho a la ciudad y los derechos culturales: paz y
-            convivencia, confianza y cuidado de lo público, participación, vínculos sociales,
-            ambiente, productividad, tecnologías, movilidad, bienestar y formación cultural.
+            convivencia, confianza, democracia y participación, vínculos y solidaridades, cuidado de
+            la vida, productividad, transformaciones digitales, movilidad, bienestar y formación.
           </p>
         </div>
       </section>
@@ -85,9 +92,9 @@ import { COLORES_POR_PUESTO } from './compartidos/ranking.js'
             <li>
               <i class="bi bi-sliders2" aria-hidden="true"></i>
               <div>
-                <h4>Elige IDC o IHC</h4>
+                <h4>Elige IDC o DCDC</h4>
                 <p>
-                  Cambia de grupo en el menú superior. IDC reúne las coordenadas C1–C6; IHC, los
+                  Cambia de grupo en el menú superior. IDC reúne las coordenadas C1–C6; DCDC, los
                   horizontes H01–H10. Cada grupo incluye también su índice total.
                 </p>
               </div>
@@ -165,6 +172,64 @@ import { COLORES_POR_PUESTO } from './compartidos/ranking.js'
         </div>
       </section>
 
+      <section class="info-encuestas" aria-labelledby="encuestas-titulo">
+        <span class="seccion-etiqueta"><span>04</span> Fuentes</span>
+        <h3 id="encuestas-titulo">Encuestas que alimentan los índices</h3>
+        <p class="idc-note">
+          Los indicadores y sus variables se construyen con información de estas encuestas de la
+          Encuesta Bienal de Culturas. Consulta su descripción, año de aplicación y publicación.
+        </p>
+        <p v-if="cargando" class="idc-note" role="status">Cargando encuestas…</p>
+        <p v-else-if="error" class="idc-note" role="alert">{{ error }}</p>
+        <p v-else-if="!encuestas.length" class="idc-note">No hay encuestas disponibles.</p>
+        <div
+          v-else
+          class="encuestas-tabla-scroll"
+          role="region"
+          aria-labelledby="encuestas-titulo"
+          tabindex="0"
+        >
+          <table class="encuestas-tabla">
+            <caption class="visually-hidden">
+              Encuestas fuente del IDC y DCDC: nombre, año, descripción y publicación.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Encuesta</th>
+                <th scope="col">Año</th>
+                <th scope="col">Descripción</th>
+                <th scope="col">Publicación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="encuesta in encuestas" :key="encuesta.codigo">
+                <th scope="row">
+                  <span class="encuesta-codigo">{{ encuesta.codigo }}</span>
+                  {{ encuesta.nombre }}
+                </th>
+                <td class="encuesta-anio">{{ encuesta.año_aplicación ?? '—' }}</td>
+                <td class="encuesta-descripcion">{{ encuesta.descripcion || '—' }}</td>
+                <td>
+                  <a
+                    v-if="encuesta.url_cuestionario"
+                    :href="encuesta.url_cuestionario"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver encuesta
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                    <span class="visually-hidden">
+                      {{ encuesta.codigo }} (abre en otra pestaña)
+                    </span>
+                  </a>
+                  <span v-else>—</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <details class="notas-lectura">
         <summary>
           <span
@@ -177,7 +242,7 @@ import { COLORES_POR_PUESTO } from './compartidos/ranking.js'
             <h4>Cálculo</h4>
             <p>
               El IDC es el promedio simple de sus seis coordenadas, construidas a partir de 27
-              indicadores. El IHC es el promedio simple de sus diez horizontes. El tablero utiliza
+              indicadores. El DCDC es el promedio simple de sus diez horizontes. El tablero utiliza
               los resultados entregados para cada índice y subíndice, con su precisión original.
             </p>
           </section>
@@ -513,6 +578,72 @@ h3 {
 }
 .notas-lectura {
   border-top: 1px solid var(--idc-line);
+}
+.info-encuestas {
+  padding: clamp(1.15rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--idc-line);
+}
+.info-encuestas > .idc-note {
+  margin-bottom: 1.25rem;
+}
+.encuestas-tabla-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--idc-line);
+  border-radius: 10px;
+}
+.encuestas-tabla-scroll:focus-visible {
+  outline: 2px solid var(--idc-accent);
+  outline-offset: 3px;
+}
+.encuestas-tabla {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  line-height: 1.75;
+}
+.encuestas-tabla th,
+.encuestas-tabla td {
+  padding: 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+.encuestas-tabla thead {
+  background: var(--idc-soft);
+}
+.encuestas-tabla thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.encuestas-tabla tbody th {
+  width: 22%;
+  min-width: 175px;
+  font-weight: 550;
+}
+.encuestas-tabla tbody tr {
+  border-top: 1px solid var(--idc-line);
+}
+.encuesta-codigo {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--idc-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.encuesta-anio {
+  font-variant-numeric: tabular-nums;
+}
+.encuesta-descripcion {
+  color: var(--idc-muted);
+}
+.encuestas-tabla a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  color: var(--idc-accent);
+  text-underline-offset: 3px;
 }
 .notas-lectura summary {
   display: flex;

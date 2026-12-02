@@ -1,10 +1,10 @@
 <script setup>
-import IndiceMapa from '../compartidos/IndiceMapa.vue'
+import IndiceMatriz from '../compartidos/IndiceMatriz.vue'
 import { GRUPOS } from '../configuracion.js'
 
 defineOptions({ inheritAttrs: false })
 </script>
 
 <template>
-  <IndiceMapa v-bind="$attrs" :configuracion="GRUPOS.IHC" />
+  <IndiceMatriz v-bind="$attrs" :configuracion="GRUPOS.DCDC" />
 </template>
