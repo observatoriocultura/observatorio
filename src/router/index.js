@@ -314,11 +314,36 @@ const routes = [
     meta: { requiresAuth: true, allowedRoles: ['admin', 'editor'] },
     children: [
       { path: '', name: 'posts', component: PostsListView, meta: { title: 'Publicaciones' } },
-      { path: 'new', name: 'new-post', component: CreatePostView, meta: { title: 'Nueva publicación' } },
-      { path: 'edit/:id', name: 'edit-post', component: EditPostView, meta: { title: 'Editar publicación' } },
-      { path: 'content/:id', name: 'edit-post-content', component: EditPostContent, meta: { title: 'Contenido de publicación' } },
-      { path: 'images/:id', name: 'images-post', component: PostImagesView, meta: { title: 'Imágenes de publicación' } },
-      { path: 'preview/:id', name: 'preview-post', component: PostPreviewView, meta: { title: 'Vista previa de publicación' } },
+      {
+        path: 'new',
+        name: 'new-post',
+        component: CreatePostView,
+        meta: { title: 'Nueva publicación' },
+      },
+      {
+        path: 'edit/:id',
+        name: 'edit-post',
+        component: EditPostView,
+        meta: { title: 'Editar publicación' },
+      },
+      {
+        path: 'content/:id',
+        name: 'edit-post-content',
+        component: EditPostContent,
+        meta: { title: 'Contenido de publicación' },
+      },
+      {
+        path: 'images/:id',
+        name: 'images-post',
+        component: PostImagesView,
+        meta: { title: 'Imágenes de publicación' },
+      },
+      {
+        path: 'preview/:id',
+        name: 'preview-post',
+        component: PostPreviewView,
+        meta: { title: 'Vista previa de publicación' },
+      },
     ],
   },
   {
@@ -353,9 +378,35 @@ const routes = [
   },
   {
     path: '/divulgacion/datos-a-la-calle',
+    redirect: { name: 'Datos a la Calle', params: { lang: 'es' } },
+  },
+  {
+    path: '/divulgacion/datos-a-la-calle/ciclo',
+    redirect: { name: 'Datos a la Calle - El ciclo', params: { lang: 'es' } },
+  },
+  {
+    path: '/divulgacion/datos-a-la-calle/en-cifras',
+    redirect: { name: 'Datos a la Calle - En cifras', params: { lang: 'es' } },
+  },
+  {
+    path: '/divulgacion/datos-a-la-calle/:lang(es|en)',
     name: 'Datos a la Calle',
     component: () => import('../views/divulgacion/datos_a_la_calle/DatosALaCalle.vue'),
     meta: { title: 'Datos a la Calle | Observatorio' },
+    children: [
+      {
+        path: 'ciclo',
+        name: 'Datos a la Calle - El ciclo',
+        component: () => import('../views/divulgacion/datos_a_la_calle/DatosCicloMetodologico.vue'),
+        meta: { title: 'El ciclo | Datos a la Calle | Observatorio' },
+      },
+      {
+        path: 'en-cifras',
+        name: 'Datos a la Calle - En cifras',
+        component: () => import('../views/divulgacion/datos_a_la_calle/DatosAlcance.vue'),
+        meta: { title: 'En cifras | Datos a la Calle | Observatorio' },
+      },
+    ],
   },
   {
     path: '/contenidos/:year/:slug',
@@ -413,7 +464,9 @@ router.beforeEach(async (to) => {
       .eq('id', session.user.id)
       .maybeSingle()
 
-    const currentRole = String(profile?.role || '').trim().toLowerCase()
+    const currentRole = String(profile?.role || '')
+      .trim()
+      .toLowerCase()
 
     if (profileError || !allowedRoles.includes(currentRole)) {
       return { name: 'profile' }

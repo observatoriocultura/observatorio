@@ -1,21 +1,57 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { useDatosIdioma } from './i18n.js'
+const { t, language } = useDatosIdioma()
+import { computed, nextTick, ref, watch } from 'vue'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import DatosGaleria from './DatosGaleria.vue'
-import DatosCicloMetodologico from './DatosCicloMetodologico.vue'
+
+const route = useRoute()
+const router = useRouter()
+const independentSection = computed(() => {
+  if (route.name === 'Datos a la Calle - En cifras') return 'cifras'
+  if (route.name === 'Datos a la Calle - El ciclo') return 'ciclo'
+  return null
+})
+
+watch(independentSection, async () => {
+  await nextTick()
+  window.scrollTo({ top: 0, behavior: 'instant' })
+  document
+    .getElementById(`dalc-${independentSection.value ?? 'inicio'}`)
+    ?.focus({ preventScroll: true })
+})
+
+watch(
+  [language, independentSection],
+  () => {
+    document.title = t(
+      independentSection.value === 'ciclo'
+        ? 'common.titleCycle'
+        : independentSection.value === 'cifras'
+          ? 'common.titleReach'
+          : 'common.titleHome',
+    )
+  },
+  { immediate: true },
+)
 
 const imageUrl = (file) =>
   `${import.meta.env.BASE_URL}content/divulgacion/datos-a-la-calle/demo/${file}`
 const sourceUrl = 'https://docs.google.com/presentation/d/1MK9RQM8E-3MEzHcr3tfYfKx4EehDF8xK/edit'
-const sections = [
-  { id: 'ciclo', label: 'El ciclo' },
-  { id: 'estrategia', label: 'La estrategia' },
-  { id: 'bases', label: 'Las bases' },
-  { id: 'metodologia', label: 'Cómo lo hacemos' },
-  { id: 'galeria', label: 'En la calle' },
-]
+const sections = computed(() => [
+  { id: 'ciclo', label: t('home.text001'), routeName: 'Datos a la Calle - El ciclo' },
+  { id: 'estrategia', label: t('home.text002') },
+  { id: 'bases', label: t('home.text003') },
+  { id: 'metodologia', label: t('home.text004') },
+  { id: 'cifras', label: t('home.text005'), routeName: 'Datos a la Calle - En cifras' },
+  { id: 'galeria', label: t('home.text006') },
+])
 
-function goTo(id) {
+async function goTo(id) {
+  if (independentSection.value) {
+    await router.push({ name: 'Datos a la Calle', params: { lang: language.value } })
+    await nextTick()
+  }
   const section = document.getElementById(`dalc-${id}`)
   if (!section) return
   section.focus({ preventScroll: true })
@@ -25,481 +61,475 @@ function goTo(id) {
   })
 }
 
-const actions = [
+const actions = computed(() => [
   {
     icon: 'bi-chat-square-text',
-    title: 'Acercamos los datos',
-    text: 'Traducimos información sobre Bogotá a un lenguaje cercano, conectado con la vida cotidiana.',
+    title: t('home.text007'),
+    text: t('home.text008'),
     tone: 'violet',
   },
   {
     icon: 'bi-question-circle',
-    title: 'Abrimos conversaciones',
-    text: 'Hacemos preguntas que invitan a reconocerse, pensar y escuchar otras maneras de vivir la ciudad.',
+    title: t('home.text009'),
+    text: t('home.text010'),
     tone: 'pink',
   },
   {
     icon: 'bi-people',
-    title: 'Conectamos historias',
-    text: 'Creamos encuentros en espacios públicos y privados donde los datos dialogan con las experiencias de las personas.',
+    title: t('home.text011'),
+    text: t('home.text012'),
     tone: 'blue',
   },
   {
     icon: 'bi-lightbulb',
-    title: 'Exploramos nuevas preguntas',
-    text: 'Formulamos hipótesis y exploramos comportamientos mediante dispositivos de investigación cualitativa.',
+    title: t('home.text013'),
+    text: t('home.text014'),
     tone: 'yellow',
   },
-]
+])
 
-const principles = [
+const principles = computed(() => [
   {
-    title: 'Participar con sentido',
-    text: 'Tener claro el para qué de cada encuentro. La participación ciudadana merece una intención que vaya más allá de cumplir un trámite.',
+    title: t('home.text015'),
+    text: t('home.text016'),
   },
   {
-    title: 'Traducir para conectar',
-    text: 'Acercar los datos a las personas. Una pregunta puede funcionar como un espejo social: mostrar lo que vivimos y abrir lo que podemos conversar.',
+    title: t('home.text017'),
+    text: t('home.text018'),
   },
   {
-    title: 'Conversar con criterio',
-    text: 'Frente a la saturación de información, elegir datos y preguntas que aporten contexto y den lugar a una conversación significativa.',
+    title: t('home.text019'),
+    text: t('home.text020'),
   },
   {
-    title: 'Encontrarnos en horizontal',
-    text: 'Escuchar y reconocer los saberes de todas las personas. La experiencia se construye con la ciudadanía y sus historias.',
+    title: t('home.text021'),
+    text: t('home.text022'),
   },
   {
-    title: 'Comprender cómo actuamos',
-    text: 'Integrar las ciencias del comportamiento desde el diseño. Explorar la relación entre lo que decimos y lo que hacemos.',
+    title: t('home.text023'),
+    text: t('home.text024'),
   },
   {
-    title: 'Comunicar para transformar',
-    text: 'Hacer comprensible la información. Comunicar es conectar: si un dato no se entiende, pierde su oportunidad de generar reflexión.',
+    title: t('home.text025'),
+    text: t('home.text026'),
   },
-]
+])
 
-const method = [
+const method = computed(() => [
   {
-    title: 'Identificar',
-    subtitle: 'Un tema que nos conecta',
-    text: 'Seleccionamos ejes de trabajo, datos y preguntas de las encuestas que puedan dialogar con las experiencias ciudadanas.',
+    title: t('home.text027'),
+    subtitle: t('home.text028'),
+    text: t('home.text029'),
   },
   {
-    title: 'Diseñar',
-    subtitle: 'Una invitación a participar',
-    text: 'Exploramos preguntas creativas y formatos de encuentro. Cada dispositivo combina un dato, una pregunta y una manera de participar.',
+    title: t('home.text030'),
+    subtitle: t('home.text031'),
+    text: t('home.text032'),
   },
   {
-    title: 'Encontrarnos',
-    subtitle: 'Los datos salen a la calle',
-    text: 'Ponemos los dispositivos en acción, escuchamos las conversaciones y sistematizamos los aprendizajes de la experiencia.',
+    title: t('home.text033'),
+    subtitle: t('home.text034'),
+    text: t('home.text035'),
   },
   {
-    title: 'Volver a preguntar',
-    subtitle: 'El encuentro abre caminos',
-    text: 'Recogemos nuevas inquietudes que pueden orientar futuras investigaciones y nuevas formas de conversar con la ciudad.',
+    title: t('home.text036'),
+    subtitle: t('home.text037'),
+    text: t('home.text038'),
   },
-]
+])
 
-const exampleSteps = [
+const exampleSteps = computed(() => [
   {
-    label: 'La intención',
-    title: 'Reconocernos en lo que leemos, escribimos y contamos.',
-    text: 'Acercar los datos de la Encuesta Bienal de Lectura, Escritura y Oralidad a las personas y conectarlos con sus experiencias cotidianas.',
-    note: 'Todo empieza por tener claro para qué queremos conversar.',
+    label: t('home.text039'),
+    title: t('home.text040'),
+    text: t('home.text041'),
+    note: t('home.text042'),
   },
   {
-    label: 'El dato',
-    title: 'La información encuentra una experiencia.',
-    text: 'Los datos sobre usos de la escritura y acceso a espacios de lectura permiten poner en conversación nuestras prácticas. Leer, escribir y hablar son parte de la vida diaria, también en el entorno digital.',
-    note: 'El dato aporta contexto y ayuda a reconocernos en la ciudad.',
+    label: t('home.text043'),
+    title: t('home.text044'),
+    text: t('home.text045'),
+    note: t('home.text046'),
   },
   {
-    label: 'La pregunta',
-    title: 'En tu vida cotidiana, ¿escribes más por gusto o por obligación?',
-    text: 'Una pregunta del dispositivo que invita a detenerse y pensar: un mensaje, una lista, una carta, una tarea… ¿Qué lugar ocupa la escritura en tu día?',
-    note: 'No hay una respuesta correcta. Hay experiencias por escuchar.',
+    label: t('home.text047'),
+    title: t('home.text048'),
+    text: t('home.text049'),
+    note: t('home.text050'),
   },
   {
-    label: 'La conversación',
-    title: 'Tu historia puede abrir otra manera de mirar.',
-    text: 'La pregunta invita a compartir lo que vivimos y a escuchar a otras personas. El encuentro abre reflexiones y nuevas preguntas para comprender nuestras prácticas culturales.',
-    note: 'Preguntamos para abrir una conversación y aprender juntos.',
+    label: t('home.text051'),
+    title: t('home.text052'),
+    text: t('home.text053'),
+    note: t('home.text054'),
   },
-]
+])
 const activeExample = ref(0)
-const example = computed(() => exampleSteps[activeExample.value])
+const example = computed(() => exampleSteps.value[activeExample.value])
 </script>
 
 <template>
-  <article class="dalc">
+  <article class="dalc" :lang="language">
     <header class="dalc-nav">
       <div class="dalc-shell nav-inner">
         <button
           class="wordmark"
           type="button"
-          aria-label="Datos a la Calle: volver al inicio"
+          :aria-label="t('home.text055')"
           @click="goTo('inicio')"
         >
           <span class="brand-symbol" aria-hidden="true"><i class="bi bi-chat-dots"></i></span>
-          <span>Datos a<br />la Calle<span class="brand-period">.</span></span>
-        </button>
-        <nav aria-label="Secciones de Datos a la Calle">
-          <button
-            v-for="section in sections"
-            :key="section.id"
-            type="button"
-            @click="goTo(section.id)"
+          <span
+            >Datos a<br />
+            {{ t('home.text056') }} <span class="brand-period">.</span></span
           >
-            {{ section.label }}
-          </button>
+        </button>
+        <nav :aria-label="t('home.text057')">
+          <template v-for="section in sections" :key="section.id">
+            <RouterLink
+              v-if="section.routeName"
+              :to="{ name: section.routeName, params: { lang: language } }"
+            >
+              {{ section.label }}
+            </RouterLink>
+            <button v-else type="button" @click="goTo(section.id)">{{ section.label }}</button>
+          </template>
         </nav>
-        <RouterLink class="observatorio-link" to="/" aria-label="Ir al inicio del Observatorio">
-          Observatorio <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+        <div class="language-switch" role="group" :aria-label="t('common.language')">
+          <i class="bi bi-globe2" aria-hidden="true"></i>
+          <RouterLink
+            v-for="lang in ['es', 'en']"
+            :key="lang"
+            :to="{
+              name: route.name,
+              params: { ...route.params, lang },
+              query: route.query,
+              hash: route.hash,
+            }"
+            :aria-current="language === lang ? 'true' : undefined"
+            :aria-label="t(lang === 'es' ? 'common.spanish' : 'common.english')"
+            :lang="lang"
+            >{{ lang.toUpperCase() }}</RouterLink
+          >
+        </div>
+        <RouterLink class="observatorio-link" to="/" :aria-label="t('home.text058')">
+          {{ t('home.text059') }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
         </RouterLink>
       </div>
     </header>
 
-    <section id="dalc-inicio" class="hero dalc-shell" aria-labelledby="dalc-title" tabindex="-1">
-      <div class="hero-copy">
-        <p class="eyebrow">
-          <span class="status-dot" aria-hidden="true"></span> Bogotá · Cultura ciudadana
-        </p>
-        <h1 id="dalc-title">
-          Datos a<br />la <span class="highlight">Calle<span class="title-period">.</span></span>
-        </h1>
-        <p class="hero-statement">
-          La ciudad tiene datos.<br /><strong>Tú tienes historias.</strong>
-        </p>
-        <p class="hero-description">
-          Una estrategia que conecta los datos de Bogotá con la vida cotidiana para conversar,
-          reflexionar y construir propósitos compartidos.
-        </p>
-        <button class="dalc-button primary-button" type="button" @click="goTo('estrategia')">
-          Conoce la estrategia <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
-        </button>
-        <div class="hero-footnote">
-          <span class="little-line" aria-hidden="true"></span> Los datos son el punto de partida.<br />La
-          conversación es lo que sigue.
+    <RouterView v-if="independentSection" />
+    <template v-else>
+      <section id="dalc-inicio" class="hero dalc-shell" aria-labelledby="dalc-title" tabindex="-1">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span> {{ t('home.text060') }}
+          </p>
+          <h1 id="dalc-title">
+            Datos a<br />la <span class="highlight">Calle<span class="title-period">.</span></span>
+          </h1>
+          <p class="hero-statement">
+            {{ t('home.text061') }} <br /><strong> {{ t('home.text062') }} </strong>
+          </p>
+          <p class="hero-description">{{ t('home.text063') }}</p>
+          <button class="dalc-button primary-button" type="button" @click="goTo('estrategia')">
+            {{ t('home.text064') }} <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+          </button>
+          <div class="hero-footnote">
+            <span class="little-line" aria-hidden="true"></span> {{ t('home.text065') }} <br />
+            {{ t('home.text066') }}
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="photo-index">
+            <span> {{ t('home.text067') }} </span><i class="bi bi-plus-lg" aria-hidden="true"></i>
+          </div>
+          <figure class="hero-photo">
+            <img
+              :src="imageUrl('20261013-b.jpeg')"
+              width="1280"
+              height="960"
+              :alt="t('home.text068')"
+              fetchpriority="high"
+            />
+            <figcaption>
+              <span class="caption-dot" aria-hidden="true"></span> {{ t('home.text069') }}
+            </figcaption>
+          </figure>
+          <figure class="hero-inset">
+            <img
+              :src="imageUrl('20261013-c.png')"
+              width="592"
+              height="742"
+              :alt="t('home.text070')"
+            />
+            <figcaption>
+              {{ t('home.text071') }} <br /><strong> {{ t('home.text072') }} </strong>
+            </figcaption>
+          </figure>
+          <span class="hero-spark" aria-hidden="true">✳</span>
+        </div>
+      </section>
+
+      <div class="conversation-ribbon" :aria-label="t('home.text073')">
+        <div class="dalc-shell ribbon-inner">
+          <span> {{ t('home.text074') }} </span><i class="bi bi-arrow-right" aria-hidden="true"></i
+          ><span> {{ t('home.text075') }} </span><i class="bi bi-arrow-right" aria-hidden="true"></i
+          ><span> {{ t('home.text076') }} </span><i class="bi bi-arrow-right" aria-hidden="true"></i
+          ><span> {{ t('home.text077') }} </span><i class="bi bi-arrow-right" aria-hidden="true"></i
+          ><span class="ribbon-last">
+            {{ t('home.text078') }} <span aria-hidden="true">✳</span></span
+          >
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="photo-index">
-          <span>ENCUENTROS QUE CONECTAN</span><i class="bi bi-plus-lg" aria-hidden="true"></i>
+
+      <section
+        id="dalc-estrategia"
+        class="dalc-shell section-space strategy"
+        aria-labelledby="strategy-title"
+        tabindex="-1"
+      >
+        <div class="strategy-intro">
+          <p class="eyebrow"><span class="section-number">01 /</span> {{ t('home.text002') }}</p>
+          <h2 id="strategy-title">
+            {{ t('home.text079') }} <br />
+            {{ t('home.text080') }} <span class="violet-text"> {{ t('home.text081') }} </span>
+          </h2>
+          <p class="section-lead">{{ t('home.text082') }}</p>
+          <p>{{ t('home.text083') }}</p>
+          <div class="device-definition">
+            <i class="bi bi-boxes" aria-hidden="true"></i>
+            <p>
+              <strong> {{ t('home.text084') }} </strong> {{ t('home.text085') }}
+            </p>
+          </div>
         </div>
-        <figure class="hero-photo">
-          <img
-            :src="imageUrl('20261013-b.jpeg')"
-            width="1280"
-            height="960"
-            alt="Ciudadanía y facilitadores conversan junto a un tablero que invita a escribirle a la Bogotá del futuro"
-            fetchpriority="high"
-          />
-          <figcaption>
-            <span class="caption-dot" aria-hidden="true"></span> La conversación empieza aquí.
-          </figcaption>
-        </figure>
-        <figure class="hero-inset">
+        <div class="actions-grid">
+          <div v-for="action in actions" :key="action.title" class="action-item">
+            <span class="action-icon" :class="`tone-${action.tone}`"
+              ><i class="bi" :class="action.icon" aria-hidden="true"></i
+            ></span>
+            <h3>{{ action.title }}</h3>
+            <p>{{ action.text }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="dalc-bases"
+        class="principles section-space"
+        aria-labelledby="principles-title"
+        tabindex="-1"
+      >
+        <div class="dalc-shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">
+                <span class="section-number">02 /</span> {{ t('home.text003') }}
+              </p>
+              <h2 id="principles-title">
+                {{ t('home.text086') }} <br />
+                {{ t('home.text087') }} <span class="violet-text"> {{ t('home.text088') }} </span>
+              </h2>
+            </div>
+            <p>{{ t('home.text089') }}</p>
+          </div>
+          <div class="principles-grid">
+            <div v-for="(principle, index) in principles" :key="principle.title" class="principle">
+              <span class="principle-number">{{ String(index + 1).padStart(2, '0') }}</span>
+              <div>
+                <h3>{{ principle.title }}</h3>
+                <p>{{ principle.text }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="principles-footer">
+            <i class="bi bi-chat-heart" aria-hidden="true"></i>
+            <p>
+              {{ t('home.text090') }} <br /><strong> {{ t('home.text091') }} </strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="dalc-metodologia"
+        class="method section-space"
+        aria-labelledby="method-title"
+        tabindex="-1"
+      >
+        <div class="dalc-shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">
+                <span class="section-number">03 /</span> {{ t('home.text092') }}
+              </p>
+              <h2 id="method-title">
+                {{ t('home.text093') }} <br /><span> {{ t('home.text094') }} </span>
+              </h2>
+            </div>
+            <p>{{ t('home.text095') }}</p>
+          </div>
+          <ol class="method-grid">
+            <li v-for="(step, index) in method" :key="step.title" class="method-step">
+              <div class="step-track">
+                <span>{{ String(index + 1).padStart(2, '0') }}</span
+                ><i
+                  class="bi"
+                  :class="index === 3 ? 'bi-arrow-return-left' : 'bi-arrow-right'"
+                  aria-hidden="true"
+                ></i>
+              </div>
+              <h3>{{ step.title }}</h3>
+              <p class="step-subtitle">{{ step.subtitle }}</p>
+              <p>{{ step.text }}</p>
+            </li>
+          </ol>
+          <p class="method-note">
+            <i class="bi bi-arrow-repeat" aria-hidden="true"></i> {{ t('home.text096') }}
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="dalc-ejemplo"
+        class="dalc-shell section-space example-section"
+        aria-labelledby="example-title"
+        tabindex="-1"
+      >
+        <div class="example-image">
           <img
             :src="imageUrl('20261013-c.png')"
             width="592"
             height="742"
-            alt="Dos personas conversan junto a un dispositivo sobre la escritura por gusto o por obligación"
+            :alt="t('home.text097')"
+            loading="lazy"
           />
-          <figcaption>Un dato. Una pregunta.<br /><strong>Muchas historias.</strong></figcaption>
-        </figure>
-        <span class="hero-spark" aria-hidden="true">✳</span>
-      </div>
-    </section>
-
-    <div class="conversation-ribbon" aria-label="De los datos a nuevas miradas sobre la ciudad">
-      <div class="dalc-shell ribbon-inner">
-        <span>Datos</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span>Preguntas</span
-        ><i class="bi bi-arrow-right" aria-hidden="true"></i><span>Historias</span
-        ><i class="bi bi-arrow-right" aria-hidden="true"></i><span>Encuentros</span
-        ><i class="bi bi-arrow-right" aria-hidden="true"></i
-        ><span class="ribbon-last">Nuevas miradas <span aria-hidden="true">✳</span></span>
-      </div>
-    </div>
-
-    <DatosCicloMetodologico />
-
-    <section
-      id="dalc-estrategia"
-      class="dalc-shell section-space strategy"
-      aria-labelledby="strategy-title"
-      tabindex="-1"
-    >
-      <div class="strategy-intro">
-        <p class="eyebrow"><span class="section-number">01 /</span> La estrategia</p>
-        <h2 id="strategy-title">
-          Los datos cobran vida<br />cuando <span class="violet-text">nos encontramos.</span>
-        </h2>
-        <p class="section-lead">
-          Datos a la Calle lleva información sobre la ciudad a espacios públicos y privados, y la
-          pone en diálogo con lo que sentimos, pensamos y hacemos.
-        </p>
-        <p>
-          Con dinámicas atractivas y dispositivos participativos, busca generar conexiones alrededor
-          de propósitos comunes. Cada encuentro es una oportunidad para escuchar, reflexionar y
-          construir en colectivo.
-        </p>
-        <div class="device-definition">
-          <i class="bi bi-boxes" aria-hidden="true"></i>
-          <p>
-            <strong>¿Y qué es un dispositivo?</strong> Un formato de encuentro que combina un dato,
-            una pregunta y una manera de participar: un tablero, un dispensador o un soporte que
-            invite a conversar.
-          </p>
+          <span class="photo-label"> {{ t('home.text098') }} </span>
         </div>
-      </div>
-      <div class="actions-grid">
-        <div v-for="action in actions" :key="action.title" class="action-item">
-          <span class="action-icon" :class="`tone-${action.tone}`"
-            ><i class="bi" :class="action.icon" aria-hidden="true"></i
-          ></span>
-          <h3>{{ action.title }}</h3>
-          <p>{{ action.text }}</p>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="dalc-bases"
-      class="principles section-space"
-      aria-labelledby="principles-title"
-      tabindex="-1"
-    >
-      <div class="dalc-shell">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span class="section-number">02 /</span> Las bases</p>
-            <h2 id="principles-title">
-              Datos con contexto.<br />Participación <span class="violet-text">con sentido.</span>
-            </h2>
-          </div>
-          <p>
-            Seis principios orientan la forma en que diseñamos los encuentros y nos acercamos a la
-            ciudadanía.
-          </p>
-        </div>
-        <div class="principles-grid">
-          <div v-for="(principle, index) in principles" :key="principle.title" class="principle">
-            <span class="principle-number">{{ String(index + 1).padStart(2, '0') }}</span>
-            <div>
-              <h3>{{ principle.title }}</h3>
-              <p>{{ principle.text }}</p>
-            </div>
-          </div>
-        </div>
-        <div class="principles-footer">
-          <i class="bi bi-chat-heart" aria-hidden="true"></i>
-          <p>La pregunta es una invitación.<br /><strong>La escucha le da sentido.</strong></p>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="dalc-metodologia"
-      class="method section-space"
-      aria-labelledby="method-title"
-      tabindex="-1"
-    >
-      <div class="dalc-shell">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span class="section-number">03 /</span> Nuestra metodología</p>
-            <h2 id="method-title">
-              Diseñar cada encuentro.<br /><span>Abrir nuevas preguntas.</span>
-            </h2>
-          </div>
-          <p>
-            Dentro del ciclo de datos abiertos, cada encuentro requiere un trabajo de preparación,
-            diseño y escucha. Así se construye la experiencia de participación.
-          </p>
-        </div>
-        <ol class="method-grid">
-          <li v-for="(step, index) in method" :key="step.title" class="method-step">
-            <div class="step-track">
+        <div class="example-content">
+          <p class="eyebrow">{{ t('home.text099') }}</p>
+          <h2 id="example-title">
+            {{ t('home.text100') }} <br /><span class="violet-text"> {{ t('home.text101') }} </span>
+          </h2>
+          <p class="example-intro">{{ t('home.text102') }}</p>
+          <div class="example-selectors" role="group" :aria-label="t('home.text103')">
+            <button
+              v-for="(step, index) in exampleSteps"
+              :key="step.label"
+              type="button"
+              :aria-pressed="activeExample === index"
+              aria-controls="dalc-example-detail"
+              @click="activeExample = index"
+            >
               <span>{{ String(index + 1).padStart(2, '0') }}</span
-              ><i
-                class="bi"
-                :class="index === 3 ? 'bi-arrow-return-left' : 'bi-arrow-right'"
-                aria-hidden="true"
-              ></i>
-            </div>
-            <h3>{{ step.title }}</h3>
-            <p class="step-subtitle">{{ step.subtitle }}</p>
-            <p>{{ step.text }}</p>
-          </li>
-        </ol>
-        <p class="method-note">
-          <i class="bi bi-arrow-repeat" aria-hidden="true"></i> Cada conversación puede ser el
-          comienzo de una nueva investigación.
-        </p>
-      </div>
-    </section>
-
-    <section
-      id="dalc-ejemplo"
-      class="dalc-shell section-space example-section"
-      aria-labelledby="example-title"
-      tabindex="-1"
-    >
-      <div class="example-image">
-        <img
-          :src="imageUrl('20261013-c.png')"
-          width="592"
-          height="742"
-          alt="Dispositivo de Datos a la Calle con la pregunta: En tu vida cotidiana, escribes más por gusto o por obligación"
-          loading="lazy"
-        />
-        <span class="photo-label">Una pregunta puede cambiar la conversación.</span>
-      </div>
-      <div class="example-content">
-        <p class="eyebrow">En la práctica · Lectura, escritura y oralidad</p>
-        <h2 id="example-title">
-          Así empieza<br /><span class="violet-text">una conversación.</span>
-        </h2>
-        <p class="example-intro">
-          Leer, escribir y contar historias también sucede fuera de los libros. Mira cómo una
-          práctica cotidiana se convierte en un encuentro.
-        </p>
-        <div class="example-selectors" role="group" aria-label="Explorar el ejemplo paso a paso">
-          <button
-            v-for="(step, index) in exampleSteps"
-            :key="step.label"
-            type="button"
-            :aria-pressed="activeExample === index"
-            aria-controls="dalc-example-detail"
-            @click="activeExample = index"
+              >{{ step.label }}
+            </button>
+          </div>
+          <div
+            id="dalc-example-detail"
+            class="example-detail"
+            aria-live="polite"
+            aria-atomic="true"
           >
-            <span>{{ String(index + 1).padStart(2, '0') }}</span
-            >{{ step.label }}
-          </button>
+            <h3>{{ example.title }}</h3>
+            <p>{{ example.text }}</p>
+            <p class="example-note">
+              <i class="bi bi-chat-quote" aria-hidden="true"></i>{{ example.note }}
+            </p>
+          </div>
         </div>
-        <div id="dalc-example-detail" class="example-detail" aria-live="polite" aria-atomic="true">
-          <h3>{{ example.title }}</h3>
-          <p>{{ example.text }}</p>
-          <p class="example-note">
-            <i class="bi bi-chat-quote" aria-hidden="true"></i>{{ example.note }}
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section
-      id="dalc-logros"
-      class="achievements section-space"
-      aria-labelledby="achievements-title"
-      tabindex="-1"
-    >
-      <div class="dalc-shell achievements-grid">
-        <div class="achievement-stat">
-          <p class="eyebrow"><span class="section-number">04 /</span> Lo que hemos abierto</p>
-          <h2 id="achievements-title">
-            Más de <span>5.000<span class="stat-plus" aria-hidden="true">+</span></span>
-          </h2>
-          <p class="stat-label">conversaciones con la ciudadanía</p>
-          <p class="stat-source">
-            Cifra reportada en la
-            <a :href="sourceUrl" target="_blank" rel="noopener noreferrer"
-              >presentación de la estrategia
-              <span class="visually-hidden">(abre en una pestaña nueva)</span
-              ><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a
-            >, sin fecha de corte especificada.
-          </p>
+      <section
+        id="dalc-galeria"
+        class="dalc-shell section-space gallery-section"
+        aria-labelledby="gallery-title"
+        tabindex="-1"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="section-number">04 /</span> {{ t('home.text006') }}</p>
+            <h2 id="gallery-title">
+              {{ t('home.text104') }} <br /><span class="violet-text">
+                {{ t('home.text105') }}
+              </span>
+            </h2>
+          </div>
+          <p>{{ t('home.text106') }}</p>
         </div>
-        <div class="achievement-copy">
-          <h3>El valor está<br />en el encuentro.</h3>
-          <p>
-            Las experiencias documentadas muestran distintas maneras de acercar los datos a la
-            ciudadanía y abrir espacios de reflexión.
-          </p>
-          <ul>
-            <li>
-              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-              <div>
-                <strong>Datos en espacios cotidianos</strong
-                ><span>Dispositivos en la calle, espacios de lectura y lugares de encuentro.</span>
-              </div>
-            </li>
-            <li>
-              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-              <div>
-                <strong>Historias que entran en la conversación</strong
-                ><span
-                  >Experiencias sobre escritura, oralidad, música y formas de vivir Bogotá.</span
-                >
-              </div>
-            </li>
-            <li>
-              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-              <div>
-                <strong>Formatos para acercarnos</strong
-                ><span
-                  >Tableros, dispensadores y preguntas que invitan a participar de distintas
-                  maneras.</span
-                >
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
+        <DatosGaleria />
+      </section>
 
-    <section
-      id="dalc-galeria"
-      class="dalc-shell section-space gallery-section"
-      aria-labelledby="gallery-title"
-      tabindex="-1"
-    >
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow"><span class="section-number">05 /</span> En la calle</p>
-          <h2 id="gallery-title">
-            La ciudad es<br /><span class="violet-text">nuestro punto de encuentro.</span>
-          </h2>
+      <section class="closing-section" aria-labelledby="closing-title">
+        <div class="dalc-shell closing-inner">
+          <div>
+            <p class="eyebrow">{{ t('home.text107') }}</p>
+            <h2 id="closing-title">
+              {{ t('home.text108') }} <br /><span> {{ t('home.text109') }} </span>
+            </h2>
+            <p>{{ t('home.text110') }}</p>
+          </div>
+          <RouterLink
+            class="dalc-button closing-button"
+            to="/ebc/lectura-escritura-y-oralidad-2025"
+          >
+            {{ t('home.text111') }}
+            <i class="bi bi-arrow-up-right" aria-hidden="true"></i></RouterLink
+          ><span class="closing-spark" aria-hidden="true">✳</span>
         </div>
-        <p>
-          Dispositivos, historias y personas. Una mirada a las experiencias de Datos a la Calle.
-        </p>
-      </div>
-      <DatosGaleria />
-    </section>
-
-    <section class="closing-section" aria-labelledby="closing-title">
-      <div class="dalc-shell closing-inner">
-        <div>
-          <p class="eyebrow">La conversación sigue</p>
-          <h2 id="closing-title">Otra manera de<br /><span>leer nuestra ciudad.</span></h2>
-          <p>
-            Conoce los datos de lectura, escritura y oralidad que pueden abrir nuevas conversaciones
-            sobre Bogotá.
-          </p>
-        </div>
-        <RouterLink class="dalc-button closing-button" to="/ebc/lectura-escritura-y-oralidad-2025"
-          >Explora los resultados
-          <i class="bi bi-arrow-up-right" aria-hidden="true"></i></RouterLink
-        ><span class="closing-spark" aria-hidden="true">✳</span>
-      </div>
-    </section>
-
+      </section>
+    </template>
     <footer class="dalc-footer dalc-shell">
       <div>
-        <strong>Datos a la Calle.</strong
-        ><span>Observatorio y Gestión del Conocimiento Cultural · Bogotá</span>
+        <strong>Datos a la Calle.</strong><span> {{ t('home.text112') }} </span>
       </div>
-      <a :href="sourceUrl" target="_blank" rel="noopener noreferrer"
-        >Conoce la presentación <span class="visually-hidden">(abre en una pestaña nueva)</span
+      <a :href="sourceUrl" target="_blank" rel="noopener noreferrer">
+        {{ t('home.text113') }} <span class="visually-hidden"> {{ t('home.text114') }} </span
         ><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a
-      ><span class="demo-tag">Vista demo</span>
+      ><span class="demo-tag"> {{ t('home.text115') }} </span>
     </footer>
   </article>
 </template>
 
 <style scoped>
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid #d9d3e1;
+  border-radius: 24px;
+  flex-shrink: 0;
+}
+.language-switch > i {
+  margin: 0 5px;
+  color: #623ce6;
+}
+.language-switch a {
+  padding: 6px 9px;
+  border-radius: 20px;
+  color: #504765;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.language-switch a[aria-current='true'] {
+  background: #623ce6;
+  color: white;
+}
+.language-switch a:focus-visible {
+  outline: 3px solid #292044;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .language-switch {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: auto;
+  }
+}
+
 .dalc {
   --dalc-ink: #252036;
   --dalc-muted: #646071;
@@ -618,7 +648,8 @@ const example = computed(() => exampleSteps[activeExample.value])
   align-items: center;
   gap: 26px;
 }
-.nav-inner nav button {
+.nav-inner nav :is(button, a) {
+  text-decoration: none;
   border: 0;
   background: none;
   color: var(--dalc-muted);
@@ -628,7 +659,8 @@ const example = computed(() => exampleSteps[activeExample.value])
   white-space: nowrap;
   transition: color 160ms;
 }
-.nav-inner nav button:hover {
+.nav-inner nav a.router-link-exact-active,
+.nav-inner nav :is(button, a):hover {
   color: var(--dalc-purple);
 }
 .observatorio-link {
@@ -1156,92 +1188,6 @@ const example = computed(() => exampleSteps[activeExample.value])
 .example-note > i {
   font-size: 1rem;
 }
-.achievements {
-  background: #f4eac1;
-}
-.achievements-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 100px;
-  align-items: center;
-}
-.achievement-stat h2 {
-  font-size: 1.6rem;
-  letter-spacing: -0.03em;
-  margin: 34px 0 0;
-}
-.achievement-stat h2 > span {
-  display: block;
-  font-size: clamp(5rem, 9vw, 8.3rem);
-  font-weight: 650;
-  letter-spacing: -0.09em;
-  margin: 6px 0;
-  line-height: 1.1;
-}
-.stat-plus {
-  color: var(--dalc-purple);
-  font-size: 0.55em;
-  vertical-align: top;
-  display: inline-block;
-  margin-top: 12px;
-}
-.stat-label {
-  font-size: 1.02rem;
-  font-weight: 500;
-  margin: 0 0 24px;
-}
-.stat-source {
-  color: #6b634d;
-  max-width: 350px;
-  font-size: 0.65rem;
-  margin: 0;
-}
-.stat-source a {
-  color: inherit;
-  text-decoration-color: #a49a7a;
-  text-underline-offset: 3px;
-}
-.achievement-copy {
-  padding-left: 45px;
-  border-left: 1px solid #d8cca0;
-}
-.achievement-copy > h3 {
-  font-size: 2.2rem;
-  font-weight: 600;
-  letter-spacing: -0.055em;
-  line-height: 1.1;
-  margin-bottom: 20px;
-}
-.achievement-copy > p {
-  font-size: 0.83rem;
-  color: #655f4e;
-}
-.achievement-copy ul {
-  list-style: none;
-  padding: 0;
-  margin: 25px 0 0;
-  display: grid;
-  gap: 22px;
-}
-.achievement-copy li {
-  display: flex;
-  gap: 16px;
-}
-.achievement-copy li > i {
-  color: #7555c0;
-}
-.achievement-copy li strong {
-  font-weight: 600;
-  display: block;
-  font-size: 0.8rem;
-  margin-bottom: 5px;
-}
-.achievement-copy li span {
-  display: block;
-  color: #655f4e;
-  font-size: 0.74rem;
-  line-height: 1.7;
-}
 .gallery-section .section-heading {
   margin-bottom: 32px;
 }
@@ -1348,9 +1294,6 @@ const example = computed(() => exampleSteps[activeExample.value])
   .example-section {
     gap: 42px;
   }
-  .achievements-grid {
-    gap: 50px;
-  }
   .nav-inner nav {
     gap: 18px;
   }
@@ -1429,9 +1372,6 @@ const example = computed(() => exampleSteps[activeExample.value])
   .example-selectors button {
     font-size: 0.53rem;
   }
-  .achievement-copy {
-    padding-left: 28px;
-  }
   .closing-inner {
     gap: 25px;
   }
@@ -1447,13 +1387,12 @@ const example = computed(() => exampleSteps[activeExample.value])
     gap: 20px;
     overflow-x: auto;
   }
-  .nav-inner nav button {
+  .nav-inner nav :is(button, a) {
     min-height: 40px;
   }
   .hero,
   .strategy,
-  .example-section,
-  .achievements-grid {
+  .example-section {
     grid-template-columns: 1fr;
   }
   .hero h1 {
@@ -1483,11 +1422,6 @@ const example = computed(() => exampleSteps[activeExample.value])
     height: 470px;
     object-position: center 40%;
   }
-  .achievement-copy {
-    border-left: 0;
-    border-top: 1px solid #d8cca0;
-    padding: 30px 0 0;
-  }
   .closing-inner {
     flex-direction: column;
     align-items: start;
@@ -1516,7 +1450,7 @@ const example = computed(() => exampleSteps[activeExample.value])
     padding-block: 6px;
     overflow-x: auto;
   }
-  .nav-inner nav button {
+  .nav-inner nav :is(button, a) {
     min-height: 40px;
     font-size: 0.65rem;
   }
@@ -1569,7 +1503,7 @@ const example = computed(() => exampleSteps[activeExample.value])
     padding-block: 6px;
     overflow-x: auto;
   }
-  .nav-inner nav button {
+  .nav-inner nav :is(button, a) {
     font-size: 0.6rem;
   }
   .dalc section[tabindex] {
@@ -1723,24 +1657,6 @@ const example = computed(() => exampleSteps[activeExample.value])
   .example-detail h3 {
     font-size: 1.35rem;
   }
-  .achievements-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-  .achievement-stat h2 {
-    margin-top: 24px;
-  }
-  .achievement-stat h2 > span {
-    font-size: 6.2rem;
-  }
-  .achievement-copy {
-    border-left: 0;
-    border-top: 1px solid #d8cca0;
-    padding: 30px 0 0;
-  }
-  .achievement-copy > h3 {
-    font-size: 2rem;
-  }
   .closing-inner {
     flex-direction: column;
     align-items: start;
@@ -1772,6 +1688,29 @@ const example = computed(() => exampleSteps[activeExample.value])
   .dalc *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .nav-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+  }
+  .nav-inner .wordmark {
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: start;
+  }
+  .nav-inner .language-switch {
+    grid-row: 1;
+    grid-column: 2;
+    margin-left: 0;
+  }
+  .nav-inner nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
   }
 }
 </style>

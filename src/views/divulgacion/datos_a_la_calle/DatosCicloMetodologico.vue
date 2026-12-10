@@ -1,97 +1,106 @@
 <script setup>
-import { ref } from 'vue'
+import { useDatosIdioma } from './i18n.js'
+const { t } = useDatosIdioma()
+import { computed, ref } from 'vue'
 
 const activeStep = ref(1)
-// Contenido del esquema conceptual aportado para esta demo.
-// Las cifras se conservan atribuidas al esquema, sin sustituir balances de otras fuentes.
-const steps = [
+const map = ref(null)
+// Contenido adaptado del esquema «Intervención y ciclo de aprendizaje» aportado por el equipo.
+const steps = computed(() => [
   {
     id: 1,
-    title: 'Publicar',
-    environment: 'Digital',
-    color: '#623ce6',
-    ink: '#ffffff',
-    path: 'M20 170 A150 150 0 0 1 170 20 L170 78 A92 92 0 0 0 78 170 Z',
-    x: 88,
-    y: 91,
-    input:
-      'Resultados de encuestas e investigaciones, como los de lectura, escritura y oralidad de 2025.',
-    action:
-      'Publicarlos en el repositorio abierto del Observatorio, disponible para todas las personas.',
-    output: 'Datos abiertos que cualquier persona pueda explorar.',
-    caseTitle: 'Un hallazgo de la encuesta',
-    caseText:
-      'Una de cada cinco personas encuentra difícil comenzar a escribir o compartir lo que escribe.',
+    title: t('cycle.text001'),
+    color: '#f4da47',
+    ink: '#292044',
+    x: 350,
+    y: 205,
+    summary: t('cycle.text002'),
+    input: t('cycle.text003'),
+    action: t('cycle.text004'),
+    output: t('cycle.text005'),
   },
   {
     id: 2,
-    title: 'Narrar',
-    environment: 'Diseño narrativo',
-    color: '#f4da47',
-    ink: '#252036',
-    path: 'M170 20 A150 150 0 0 1 320 170 L262 170 A92 92 0 0 0 170 78 Z',
-    x: 252,
-    y: 91,
-    input: 'Los hallazgos y el conocimiento del equipo investigador.',
-    action:
-      'Traducir los hallazgos técnicos en preguntas cotidianas durante sesiones creativas. La narrativa se construye sobre tres ejes: gusto, sentido y práctica.',
-    output: 'Dispositivos: tarjetas de sí/no, cápsulas de datos sorpresa y micrófono abierto.',
-    caseTitle: 'Una pregunta cotidiana',
-    caseText: '¿Qué le escribirías a la persona que te enseñó a escribir?',
+    title: t('cycle.text006'),
+    color: '#edbdd7',
+    ink: '#292044',
+    x: 195,
+    y: 350,
+    summary: t('cycle.text007'),
+    input: t('cycle.text008'),
+    action: t('cycle.text009'),
+    output: t('cycle.text010'),
   },
   {
     id: 3,
-    title: 'Salir al encuentro',
-    environment: 'Presencial · Analógico',
-    color: '#edc4d9',
-    ink: '#252036',
-    path: 'M320 170 A150 150 0 0 1 170 320 L170 262 A92 92 0 0 0 262 170 Z',
-    x: 252,
-    y: 258,
-    input: 'Los dispositivos, con facilitadores de IDIPRON y personal de la SCRD.',
-    action:
-      'Llevarlos a librerías, ferias y espacios deliberativos, como las asambleas de Barrios Vivos, con un código QR que conecta al repositorio.',
-    output: 'Conversaciones: el esquema reporta más de 5.200 desde 2024.',
-    caseTitle: 'Feria del libro y librerías',
-    caseText:
-      'El esquema registra 1.438 mensajes en la feria del libro y una experiencia de micrófono abierto en Matorral.',
+    title: t('cycle.text011'),
+    color: '#ab4080',
+    ink: '#ffffff',
+    x: 350,
+    y: 495,
+    summary: t('cycle.text012'),
+    input: t('cycle.text013'),
+    action: t('cycle.text014'),
+    output: t('cycle.text015'),
   },
   {
     id: 4,
-    title: 'Devolver',
-    environment: 'Digital',
-    color: '#c8b7ff',
-    ink: '#252036',
-    path: 'M170 320 A150 150 0 0 1 20 170 L78 170 A92 92 0 0 0 170 262 Z',
-    x: 88,
-    y: 258,
-    input: 'Lo que las personas escribieron y contaron en la calle.',
-    action:
-      'Sistematizar los hallazgos, sin publicar historias individuales, y devolverlos al repositorio junto a los datos originales.',
-    output: 'Cifras y voces, lado a lado, disponibles para consulta pública.',
-    caseTitle: 'De vuelta al repositorio',
-    caseText: 'Hallazgos sistematizados junto a los resultados originales de la investigación.',
+    title: t('cycle.text016'),
+    color: '#623ce6',
+    ink: '#ffffff',
+    x: 700,
+    y: 205,
+    summary: t('cycle.text017'),
+    input: t('cycle.text018'),
+    action: t('cycle.text019'),
+    output: t('cycle.text020'),
   },
-]
-
-function selectStep(id) {
-  activeStep.value = id
-}
-
-function navigateRing(event, index) {
+  {
+    id: 5,
+    title: t('cycle.text021'),
+    color: '#c8b7ff',
+    ink: '#292044',
+    x: 850,
+    y: 350,
+    summary: t('cycle.text022'),
+    input: t('cycle.text023'),
+    action: t('cycle.text024'),
+    output: t('cycle.text025'),
+  },
+  {
+    id: 6,
+    title: t('cycle.text026'),
+    color: '#292044',
+    ink: '#ffffff',
+    x: 700,
+    y: 495,
+    summary: t('cycle.text027'),
+    input: t('cycle.text028'),
+    action: t('cycle.text029'),
+    output: t('cycle.text030'),
+  },
+])
+const selected = computed(() => steps.value[activeStep.value - 1])
+const position = (step) => ({
+  '--x': `${(step.x / 1120) * 100}%`,
+  '--y': `${(step.y / 670) * 100}%`,
+  '--step-color': step.color,
+  '--step-ink': step.ink,
+})
+function navigate(event, index) {
   const offsets = {
     ArrowRight: 1,
     ArrowDown: 1,
     ArrowLeft: -1,
     ArrowUp: -1,
     Home: -index,
-    End: 3 - index,
+    End: steps.value.length - 1 - index,
   }
   if (!(event.key in offsets)) return
   event.preventDefault()
-  const next = (index + offsets[event.key] + steps.length) % steps.length
-  activeStep.value = steps[next].id
-  event.currentTarget.parentElement.querySelectorAll('[role="button"]')[next].focus()
+  const next = (index + offsets[event.key] + steps.value.length) % steps.value.length
+  activeStep.value = steps.value[next].id
+  map.value.querySelectorAll('[role="tab"]')[next].focus()
 }
 </script>
 
@@ -100,168 +109,125 @@ function navigateRing(event, index) {
     <div class="cycle-shell">
       <header class="cycle-heading">
         <div>
-          <p class="cycle-eyebrow">
-            <span aria-hidden="true">↻</span> La metodología, de un vistazo
-          </p>
-          <h2 id="dalc-cycle-title">
-            Datos abiertos.<br /><span>Una conversación que vuelve.</span>
-          </h2>
+          <p class="cycle-eyebrow"><span aria-hidden="true">∞</span> {{ t('cycle.text031') }}</p>
+          <h1 id="dalc-cycle-title">
+            {{ t('cycle.text032') }} <br /><span> {{ t('cycle.text033') }} </span>
+          </h1>
         </div>
-        <p>
-          De la investigación a la conversación ciudadana, y de la conversación a nuevo conocimiento
-          abierto. Así se conectan los datos y la calle.
-        </p>
+        <p>{{ t('cycle.text034') }}</p>
       </header>
 
-      <div class="cycle-map">
-        <div class="map-boundaries">
-          <div class="map-note boundary-note">
-            <span>Entrada</span>
-            <p>Resultados de encuestas e investigaciones.</p>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </div>
-          <div class="map-note boundary-note">
-            <span>Salida pública</span>
-            <p>Cifras y voces, disponibles para todas las personas.</p>
-            <i class="bi bi-arrow-left" aria-hidden="true"></i>
-          </div>
-        </div>
+      <p id="dalc-cycle-help" class="cycle-hint">
+        <i class="bi bi-hand-index" aria-hidden="true"></i> {{ t('cycle.text035') }}
+      </p>
+      <div ref="map" class="cycle-map">
+        <svg class="cycle-connections" viewBox="0 0 1120 670" aria-hidden="true" focusable="false">
+          <defs>
+            <marker
+              id="dalc-cycle-arrow"
+              viewBox="0 0 12 12"
+              refX="10"
+              refY="6"
+              markerWidth="8"
+              markerHeight="8"
+              orient="auto-start-reverse"
+            >
+              <path d="M2 2 L10 6 L2 10" />
+            </marker>
+          </defs>
+          <g class="cycle-paths" marker-end="url(#dalc-cycle-arrow)">
+            <path d="M300 208 C244 230 202 270 195 300" />
+            <path d="M201 400 C226 451 269 481 300 491" />
+            <path d="M400 491 C529 448 547 266 650 219" />
+            <path d="M750 212 C798 232 841 273 850 300" />
+            <path d="M850 400 C830 445 791 480 750 491" />
+            <path class="learning-return" d="M650 490 C515 450 535 266 400 211" />
+            <path d="M758 495 H946" />
+          </g>
+          <text x="522" y="225" class="return-label" text-anchor="middle">
+            {{ t('cycle.text036') }}
+          </text>
+        </svg>
 
-        <div class="ring-container">
-          <svg
-            viewBox="0 0 340 340"
-            role="group"
-            aria-labelledby="dalc-ring-title dalc-ring-description"
-            class="cycle-ring"
-          >
-            <title id="dalc-ring-title">El ciclo de datos abiertos</title>
-            <desc id="dalc-ring-description">
-              Publicar, narrar, salir al encuentro y devolver. El ciclo continúa con lo que dijo la
-              ciudadanía. Selecciona una etapa para resaltar su ficha. Puedes usar las flechas para
-              recorrer las etapas.
-            </desc>
-            <g class="ring-stages">
-              <g
-                v-for="(step, index) in steps"
-                :key="step.id"
-                role="button"
-                tabindex="0"
-                :aria-label="`${step.id}. ${step.title}`"
-                :aria-pressed="activeStep === step.id"
-                :aria-controls="`dalc-cycle-step-${step.id}`"
-                class="ring-stage"
-                :class="{ selected: activeStep === step.id }"
-                @click="selectStep(step.id)"
-                @keydown.enter.prevent="selectStep(step.id)"
-                @keydown.space.prevent="selectStep(step.id)"
-                @keydown="navigateRing($event, index)"
-              >
-                <path :d="step.path" :fill="step.color" />
-                <text
-                  :x="step.x"
-                  :y="step.y"
-                  :fill="step.ink"
-                  text-anchor="middle"
-                  dominant-baseline="central"
-                  aria-hidden="true"
-                >
-                  {{ step.id }}
-                </text>
-              </g>
-            </g>
-            <g class="ring-arrows" fill="#292044" aria-hidden="true">
-              <path d="M165 40 L178 48 L165 56 Z" />
-              <path d="M284 165 L300 165 L292 178 Z" />
-              <path d="M175 284 L162 292 L175 300 Z" />
-              <path fill="#ffffff" d="M40 175 L48 162 L56 175 Z" />
-            </g>
-            <text x="170" y="159" text-anchor="middle" class="ring-center" aria-hidden="true">
-              <tspan x="170">Ciclo de</tspan>
-              <tspan x="170" dy="25">datos abiertos</tspan>
-            </text>
-            <text x="170" y="208" text-anchor="middle" class="ring-center-note" aria-hidden="true">
-              INVESTIGAR ↔ CONVERSAR
-            </text>
-          </svg>
-          <p class="ring-hint">
-            <i class="bi bi-hand-index" aria-hidden="true"></i> Selecciona una etapa del ciclo
-          </p>
-        </div>
-
-        <div class="map-context">
-          <div class="map-note context-note">
-            <span>Cada vuelta escucha</span>
-            <p>El siguiente recorrido parte de lo que la ciudadanía expresó en el anterior.</p>
-          </div>
-          <div class="map-note context-note">
-            <span>Dos mundos conectados</span>
-            <p>El repositorio digital y los encuentros presenciales en la calle.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="cycle-reading-key">
-        <span><i class="bi bi-arrow-down" aria-hidden="true"></i> Sigue las cuatro etapas</span
-        ><span class="case-key">Caso aplicado: lectura, escritura y oralidad</span>
-      </div>
-      <div class="cycle-steps">
-        <article
-          v-for="step in steps"
-          :id="`dalc-cycle-step-${step.id}`"
-          :key="step.id"
-          class="cycle-step"
-          :class="{ 'is-active': activeStep === step.id }"
-          :aria-labelledby="`dalc-cycle-step-title-${step.id}`"
+        <div
+          class="cycle-stages"
+          role="tablist"
+          :aria-label="t('cycle.text037')"
+          aria-describedby="dalc-cycle-help"
         >
-          <div class="step-body">
-            <p class="environment" :class="{ analogue: step.id === 3 }">{{ step.environment }}</p>
-            <h3 :id="`dalc-cycle-step-title-${step.id}`">
-              <button
-                type="button"
-                :aria-pressed="activeStep === step.id"
-                @click="selectStep(step.id)"
-              >
-                <span class="step-number" :style="{ background: step.color, color: step.ink }">{{
-                  step.id
-                }}</span
-                >{{ step.title
-                }}<i
-                  v-if="activeStep === step.id"
-                  class="bi bi-arrow-down-right"
-                  aria-hidden="true"
-                ></i>
-              </button>
-            </h3>
-            <dl>
-              <div>
-                <dt>Entrada</dt>
-                <dd>{{ step.input }}</dd>
-              </div>
-              <div>
-                <dt>Qué hacemos</dt>
-                <dd>{{ step.action }}</dd>
-              </div>
-              <div>
-                <dt>Resultado</dt>
-                <dd>{{ step.output }}</dd>
-              </div>
-            </dl>
+          <div
+            v-for="(step, index) in steps"
+            :key="step.id"
+            class="cycle-stage"
+            :class="[`stage-${step.id}`, { 'is-active': activeStep === step.id }]"
+            :style="position(step)"
+          >
+            <button
+              :id="`dalc-cycle-tab-${step.id}`"
+              class="stage-node"
+              type="button"
+              role="tab"
+              :aria-selected="activeStep === step.id"
+              :tabindex="activeStep === step.id ? 0 : -1"
+              :aria-label="`${step.id}. ${step.title}`"
+              aria-controls="dalc-cycle-detail"
+              @click="activeStep = step.id"
+              @keydown="navigate($event, index)"
+            >
+              <span aria-hidden="true">{{ step.id }}</span>
+            </button>
+            <div class="stage-copy" aria-hidden="true">
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.summary }}</p>
+            </div>
           </div>
-          <div class="step-case">
-            <p class="case-label">El caso, paso {{ step.id }}</p>
-            <h4>{{ step.caseTitle }}</h4>
-            <p>{{ step.caseText }}</p>
+        </div>
+        <div class="cycle-result">
+          <span class="result-icon" aria-hidden="true"
+            ><i class="bi bi-chat-square-heart"></i
+          ></span>
+          <div>
+            <h3>{{ t('cycle.text038') }}</h3>
+            <p>{{ t('cycle.text039') }}</p>
           </div>
-        </article>
+        </div>
       </div>
+
+      <section
+        id="dalc-cycle-detail"
+        class="cycle-detail"
+        role="tabpanel"
+        :aria-labelledby="`dalc-cycle-tab-${selected.id}`"
+        tabindex="0"
+        :style="{ '--selected-color': selected.color, '--selected-ink': selected.ink }"
+      >
+        <div class="detail-heading">
+          <span class="detail-number" aria-hidden="true">{{ selected.id }}</span>
+          <div>
+            <p class="cycle-eyebrow">
+              {{ t('common.stage', { current: selected.id, total: steps.length }) }}
+            </p>
+            <h3>{{ selected.title }}</h3>
+          </div>
+        </div>
+        <dl :key="selected.id" aria-live="polite" aria-atomic="true">
+          <div>
+            <dt>{{ t('cycle.text042') }}</dt>
+            <dd>{{ selected.input }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('cycle.text043') }}</dt>
+            <dd>{{ selected.action }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('cycle.text044') }}</dt>
+            <dd>{{ selected.output }}</dd>
+          </div>
+        </dl>
+      </section>
       <footer class="cycle-source">
-        <i class="bi bi-info-circle" aria-hidden="true"></i>
-        <p>
-          Fuente: esquema conceptual de la metodología compartido para esta demo. Las cifras de una
-          de cada cinco personas, 1.438 mensajes y más de 5.200 conversaciones desde 2024
-          corresponden a ese material; sus referencias y fechas de corte están pendientes de
-          validación.
-        </p>
+        <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+        <p>{{ t('cycle.text045') }}</p>
       </footer>
     </div>
   </section>
@@ -269,414 +235,378 @@ function navigateRing(event, index) {
 
 <style scoped>
 .data-cycle {
-  --cycle-accent: var(--dalc-purple, #623ce6);
-  --cycle-muted: var(--dalc-muted, #646071);
-  --cycle-paper: #faf9f5;
-  background: var(--dalc-paper, #faf9f5);
   color: var(--dalc-ink, #252036);
-  padding: 80px 0;
+  background: var(--dalc-paper, #faf9f5);
+  padding: clamp(3rem, 6vw, 5rem) 0;
   container-type: inline-size;
   container-name: method-cycle;
+  scroll-margin-top: 6rem;
 }
 .cycle-shell {
-  width: min(100% - 96px, 1200px);
+  width: min(calc(100% - 96px), 1200px);
   margin-inline: auto;
 }
 .cycle-heading {
   display: flex;
-  align-items: end;
   justify-content: space-between;
-  gap: 48px;
-  margin-bottom: 32px;
+  align-items: end;
+  gap: 3rem;
+  margin-bottom: 1.8rem;
 }
 .cycle-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
+  margin: 0 0 1rem;
+  color: #623ce6;
+  font-size: 0.68rem;
+  font-weight: 750;
   text-transform: uppercase;
-  font-weight: 650;
-  color: var(--cycle-accent);
-  margin: 0 0 20px;
+  letter-spacing: 0.1em;
 }
 .cycle-eyebrow > span {
-  font-size: 1.3rem;
-  line-height: 1;
+  display: inline-block;
+  font-size: 1.5rem;
+  vertical-align: middle;
+  margin-right: 0.4rem;
 }
-.cycle-heading h2 {
-  font-weight: 650;
-  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
-  line-height: 1.12;
-  letter-spacing: -0.055em;
+.cycle-heading h1 {
   margin: 0;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-weight: 750;
 }
-.cycle-heading h2 span {
-  color: var(--cycle-accent);
+.cycle-heading h1 span {
+  color: #623ce6;
 }
 .cycle-heading > p {
-  max-width: 340px;
-  color: var(--cycle-muted);
-  font-size: 0.83rem;
-  margin: 0 0 3px;
+  max-width: 360px;
+  margin: 0;
+  color: #646071;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+.cycle-hint {
+  font-size: 0.74rem;
+  color: #646071;
+  margin: 0;
+  padding: 1rem 0;
+  border-top: 1px solid #e1dce8;
+}
+.cycle-hint i {
+  margin-right: 0.4rem;
+  color: #623ce6;
 }
 .cycle-map {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(270px, 360px) minmax(0, 1fr);
-  gap: 34px;
-  align-items: center;
-  padding: 20px 0 30px;
-}
-.map-boundaries,
-.map-context {
-  display: flex;
-  flex-direction: column;
-  gap: 72px;
-}
-.map-note {
   position: relative;
-  border-radius: 10px;
-  padding: 17px 18px;
+  aspect-ratio: 1120 / 670;
 }
-.map-note > span {
-  display: block;
-  font-size: 0.62rem;
-  font-weight: 750;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--cycle-accent);
-  margin-bottom: 7px;
-}
-.map-note > p {
-  font-size: 0.8rem;
-  line-height: 1.6;
-  margin: 0;
-}
-.boundary-note {
-  background: white;
-  border: 1px solid #c3b3e1;
-}
-.boundary-note > i {
+.cycle-connections {
   position: absolute;
-  left: 100%;
-  width: 34px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--cycle-accent);
-  text-align: center;
-  font-size: 1.3rem;
-}
-.context-note {
-  background: #eee8fa;
-  border: 1px solid #d7cde7;
-}
-.cycle-ring {
-  display: block;
   width: 100%;
+  height: 100%;
+  inset: 0;
   overflow: visible;
 }
-.ring-stage {
-  cursor: pointer;
-  outline: none;
+.cycle-paths {
+  fill: none;
+  stroke: #5a506c;
+  stroke-width: 2;
 }
-.ring-stage path {
-  stroke: #faf9f5;
-  stroke-width: 3;
-  transition:
-    filter 180ms,
-    stroke 180ms;
+.cycle-connections marker path {
+  stroke: #5a506c;
+  stroke-width: 1.5;
+  fill: none;
 }
-.ring-stage:hover path {
-  filter: brightness(0.94);
+.learning-return {
+  stroke-dasharray: 5 7;
 }
-.ring-stage.selected path {
-  stroke: #292044;
-  stroke-width: 3;
+.return-label {
+  font-size: 11px;
+  fill: #70657f;
+  letter-spacing: 0.4px;
 }
-.ring-stage:focus-visible path {
-  stroke: #623ce6;
-  stroke-width: 5;
-}
-.ring-stage text {
-  font-size: 25px;
-  font-weight: 700;
-  pointer-events: none;
-}
-.ring-arrows {
-  pointer-events: none;
-}
-.ring-center {
-  font-size: 18px;
-  font-weight: 650;
-  fill: #292044;
-  pointer-events: none;
-}
-.ring-center-note {
-  font-size: 6.8px;
-  letter-spacing: 1px;
-  fill: #646071;
-  pointer-events: none;
-}
-.ring-hint {
-  text-align: center;
-  margin: 8px 0 0;
-  font-size: 0.65rem;
-  color: var(--cycle-muted);
-}
-.ring-hint i {
-  margin-right: 5px;
-}
-.cycle-reading-key {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  border-top: 1px solid #ded9e6;
-  padding-top: 22px;
-  margin-bottom: 18px;
-  font-size: 0.68rem;
-  color: var(--cycle-accent);
-  font-weight: 600;
-}
-.cycle-reading-key i {
-  margin-right: 8px;
-}
-.case-key {
-  color: var(--cycle-muted);
-  font-weight: 450;
-}
-.cycle-steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-.cycle-step {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid #ded9e6;
-  border-radius: 12px;
-  background: white;
-  overflow: hidden;
-  transition:
-    border-color 180ms,
-    box-shadow 180ms;
-}
-.cycle-step.is-active {
-  border-color: var(--cycle-accent);
-  box-shadow: 0 0 0 2px #623ce617;
-}
-.step-body {
-  padding: 22px 19px;
-  flex: 1;
-}
-.environment {
-  display: inline-flex;
-  align-items: center;
-  min-height: 22px;
-  border: 1px solid #d5cce5;
-  border-radius: 20px;
-  padding: 2px 8px;
-  font-size: 0.54rem;
-  letter-spacing: 0.06em;
-  font-weight: 650;
-  color: var(--cycle-accent);
-  text-transform: uppercase;
-  margin-bottom: 18px;
-}
-.environment.analogue {
-  background: #f5ecc1;
-  border-color: #d8cca0;
-  color: #746119;
-}
-.cycle-step h3 {
-  margin: 0 0 25px;
-}
-.cycle-step h3 > button {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  width: 100%;
-  padding: 0;
+.stage-node {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  width: 7.6%;
+  aspect-ratio: 1;
   border: 0;
-  background: none;
-  color: var(--cycle-accent);
-  font:
-    650 0.93rem/1.3 'Inter',
-    sans-serif;
-  text-align: left;
-}
-.cycle-step h3 i {
-  font-size: 0.75rem;
-  margin-left: auto;
-}
-.step-number {
+  border-radius: 50%;
+  background: var(--step-color);
+  color: var(--step-ink);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 650;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  font-size: 0.7rem;
+  cursor: pointer;
+  transition:
+    box-shadow 150ms,
+    scale 150ms;
 }
-.cycle-step dl {
+.stage-node:hover {
+  box-shadow: 0 0 0 5px #623ce614;
+}
+.is-active .stage-node {
+  outline: 2px solid #623ce6;
+  outline-offset: 7px;
+}
+.stage-node:focus-visible {
+  outline: 3px solid #292044;
+  outline-offset: 7px;
+}
+.stage-copy {
+  position: absolute;
+  text-align: center;
+  width: 23%;
+}
+.stage-copy h3,
+.cycle-result h3 {
+  font-size: clamp(0.9rem, 1.5vw, 1.13rem);
+  font-weight: 750;
+  line-height: 1.35;
+  margin: 0 0 0.65rem;
+  letter-spacing: -0.02em;
+}
+.stage-copy p,
+.cycle-result p {
+  font-size: clamp(0.75rem, 1.1vw, 0.85rem);
+  color: #646071;
+  line-height: 1.65;
   margin: 0;
 }
-.cycle-step dl > div + div {
-  margin-top: 23px;
+.stage-1 .stage-copy {
+  left: 19.75%;
+  top: 1%;
 }
-.cycle-step dt {
-  color: var(--cycle-accent);
-  font-size: 0.58rem;
+.stage-2 .stage-copy {
+  left: 0;
+  top: 43%;
+  width: 12%;
+  text-align: right;
+}
+.stage-3 .stage-copy {
+  left: 19.75%;
+  top: 83%;
+}
+.stage-4 .stage-copy {
+  left: 51%;
+  top: 1%;
+}
+.stage-5 .stage-copy {
+  left: 82%;
+  top: 43%;
+  width: 18%;
+  text-align: left;
+}
+.stage-6 .stage-copy {
+  left: 51%;
+  top: 83%;
+}
+.cycle-result {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.result-icon {
+  position: absolute;
+  left: 89.3%;
+  top: 73.88%;
+  transform: translate(-50%, -50%);
+  width: 7.6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f7edbd;
+  display: grid;
+  place-items: center;
+  color: #292044;
+  font-size: 2rem;
+}
+.cycle-result > div {
+  position: absolute;
+  top: 83%;
+  left: 80%;
+  width: 20%;
+  text-align: center;
+}
+.cycle-detail {
+  padding: 1.6rem 2rem 1.8rem;
+  margin-top: 1rem;
+  background: white;
+  border: 1px solid #e1dbe9;
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px #29204405;
+}
+.cycle-detail:focus-visible {
+  outline: 3px solid #623ce6;
+  outline-offset: 4px;
+}
+.detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.detail-number {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--selected-color);
+  color: var(--selected-ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.detail-heading .cycle-eyebrow {
+  margin: 0 0 0.3rem;
+  font-size: 0.62rem;
+}
+.detail-heading h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+.cycle-detail dl {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 2rem;
+  margin: 0;
+  min-height: 8rem;
+}
+.cycle-detail dt {
+  font-size: 0.65rem;
   font-weight: 750;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
-  margin-bottom: 7px;
+  letter-spacing: 0.06em;
+  color: #623ce6;
+  margin-bottom: 0.65rem;
 }
-.cycle-step dd {
-  font-size: 0.78rem;
-  line-height: 1.7;
-  margin: 0;
-  color: #646071;
-}
-.step-case {
-  background: #f0edf6;
-  border-top: 1px solid #ded9e6;
-  padding: 18px 19px;
-  min-height: 190px;
-}
-.step-case .case-label {
-  font-size: 0.53rem;
-  color: var(--cycle-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  font-weight: 650;
-  margin: 0 0 10px;
-}
-.step-case h4 {
-  font:
-    650 0.78rem/1.5 'Inter',
-    sans-serif;
-  margin: 0 0 7px;
-}
-.step-case > p:last-child {
-  font-size: 0.74rem;
-  line-height: 1.7;
-  color: #646071;
+.cycle-detail dd {
+  font-size: 0.88rem;
+  line-height: 1.75;
   margin: 0;
 }
 .cycle-source {
   display: flex;
-  align-items: start;
-  gap: 10px;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid #ded9e6;
-  color: var(--cycle-muted);
+  gap: 0.6rem;
+  color: #646071;
+  margin-top: 1rem;
+  font-size: 0.7rem;
+  line-height: 1.7;
 }
 .cycle-source > i {
-  font-size: 0.85rem;
+  color: #623ce6;
+  font-size: 1rem;
 }
 .cycle-source p {
-  font-size: 0.64rem;
   margin: 0;
-  max-width: 950px;
 }
-button:focus-visible {
-  outline: 3px solid #623ce6;
-  outline-offset: 5px;
-  border-radius: 3px;
-}
-@container method-cycle (max-width:1050px) {
+@container method-cycle (max-width: 900px) {
   .cycle-shell {
-    width: calc(100% - 64px);
-  }
-  .cycle-map {
-    gap: 22px;
-    grid-template-columns: minmax(0, 1fr) 290px minmax(0, 1fr);
-  }
-  .boundary-note > i {
-    width: 22px;
-  }
-  .cycle-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .step-case {
-    min-height: 155px;
-  }
-}
-@container method-cycle (max-width:750px) {
-  .cycle-shell {
-    width: calc(100% - 40px);
+    width: calc(100% - 48px);
   }
   .cycle-heading {
-    flex-direction: column;
-    align-items: start;
-    gap: 20px;
+    display: block;
   }
   .cycle-heading > p {
-    max-width: 100%;
+    margin-top: 1.2rem;
+    max-width: 42rem;
   }
   .cycle-map {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px 14px;
+    aspect-ratio: auto;
+    padding: 1rem 0;
   }
-  .ring-container {
-    grid-column: 1/-1;
-    grid-row: 1;
-    width: min(100%, 340px);
-    margin-inline: auto;
-  }
-  .map-boundaries,
-  .map-context {
-    gap: 14px;
-    align-self: stretch;
-  }
-  .map-note {
-    flex: 1;
-    padding: 14px;
-  }
-  .boundary-note > i {
+  .cycle-connections {
     display: none;
   }
-  .map-note p {
-    font-size: 0.75rem;
+  .cycle-stages {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
   }
-  .cycle-reading-key {
-    flex-direction: column;
-    gap: 8px;
+  .cycle-stages::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    bottom: 24px;
+    border-left: 2px solid #ded4ef;
   }
-}
-@container method-cycle (max-width:460px) {
-  .cycle-steps {
+  .cycle-stage {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 64px;
+    position: relative;
+  }
+  .stage-node {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    font-size: 1.25rem;
+  }
+  .is-active .stage-node {
+    outline-offset: 3px;
+  }
+  .stage-copy {
+    position: static;
+    width: auto !important;
+    text-align: left !important;
+  }
+  .stage-copy h3 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .stage-copy p {
+    display: none;
+  }
+  .cycle-result {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+  .result-icon {
+    position: static;
+    transform: none;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+  }
+  .cycle-result > div {
+    position: static;
+    width: auto;
+    text-align: left;
+  }
+  .cycle-result h3 {
+    margin: 0 0 0.25rem;
+    font-size: 0.95rem;
+  }
+  .cycle-result p {
+    font-size: 0.78rem;
+  }
+  .cycle-detail {
+    margin-top: 0.7rem;
+    padding: 1.5rem;
+  }
+  .cycle-detail dl {
     grid-template-columns: 1fr;
-  }
-  .step-case {
+    gap: 1.2rem;
     min-height: 0;
-  }
-  .step-body {
-    padding: 22px;
-  }
-  .cycle-step dd {
-    font-size: 0.83rem;
-  }
-  .step-case {
-    padding: 20px 22px;
-  }
-  .step-case > p:last-child {
-    font-size: 0.8rem;
-  }
-  .cycle-source p {
-    font-size: 0.67rem;
-  }
-}
-@media (max-width: 600px) {
-  .data-cycle {
-    padding-block: 54px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
+  .stage-node {
+    transition: none;
   }
 }
 </style>
