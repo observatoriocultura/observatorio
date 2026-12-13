@@ -143,7 +143,9 @@
           </div>
           <div v-if="selectedDashboard" class="modal-body">
             <p class="modal-description">
-              {{ selectedDashboard.description || 'Este tablero no tiene una descripción disponible.' }}
+              {{
+                selectedDashboard.description || 'Este tablero no tiene una descripción disponible.'
+              }}
             </p>
             <dl class="dashboard-detail-list">
               <template v-if="selectedDashboard.theme">
@@ -190,174 +192,37 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, ref } from 'vue'
 import { Modal } from 'bootstrap'
 import ListSearchInput from '../../components/tools/ListSearchInput.vue'
-import { fetchGoogleSheetCsv } from '../../utils/googleSheets'
+import { getThumbnailUrl, useDataVizCatalog, useDefaultThumbnail } from './useDataVizCatalog'
 
-// Identificador del archivo de Google Sheets que contiene los tableros.
-const sheetFileId = '1K4Ly_hU0j6-bIo-SAtXHMeBiizrUEsg4w8XE8o5Lpik'
-// Identificador de la pestaña que se consulta dentro del archivo.
-const sheetGid = '0'
-// Ruta base configurada por Vite para construir URL públicas.
-const baseUrl = import.meta.env.BASE_URL
-// Imagen que se muestra cuando un tablero no tiene una miniatura válida.
-const defaultThumbnailUrl = `${baseUrl}resources/images/app/portada_16_9.jpg`
-
-// Lista normalizada de tableros públicos obtenidos desde Google Sheets.
-const dashboards = ref([])
-// Indica si la información todavía se está cargando.
-const loading = ref(true)
-// Guarda el mensaje que se muestra cuando falla la carga.
-const errorMessage = ref('')
-// Contiene el texto ingresado en el buscador.
-const searchInput = ref('')
-// Guarda el tablero que se presenta en la ventana modal.
+const { dashboards, loading, errorMessage, searchInput, filteredDashboards, loadDashboards } =
+  useDataVizCatalog()
 const selectedDashboard = ref(null)
-// Referencia al elemento HTML de la ventana modal.
 const detailModalElement = ref(null)
-// Conserva la instancia de Bootstrap utilizada para controlar la ventana modal.
 let detailModalInstance = null
 
-// Normaliza un texto para realizar búsquedas sin distinguir mayúsculas ni tildes.
-const normalizeText = (value) =>
-  String(value ?? '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-
-// Interpreta los valores admitidos por la hoja para determinar si un tablero es público.
-const isPublic = (value) => {
-  // Valor limpio que se compara con las variantes aceptadas.
-  const normalized = normalizeText(value)
-  if (!normalized) return false
-  return ['1', 'si', 'true', 'publico', 'publica'].includes(normalized)
-}
-
-// Convierte una fila de la hoja en la estructura utilizada por las tarjetas.
-const normalizeDashboard = (row, index) => {
-  // Año inicial del periodo cubierto por el tablero.
-  const startYear = row.year_desde?.trim()
-  // Año final utilizado también como etiqueta visible en la tarjeta.
-  const endYear = row.year_hasta?.trim()
-  // Año de preparación usado cuando no existe un periodo definido.
-  const preparationYear = row.year_preparacion?.trim()
-  // Texto del periodo completo que se muestra en el detalle del tablero.
-  const year = startYear
-    ? endYear && endYear !== startYear
-      ? `${startYear}–${endYear}`
-      : startYear
-    : preparationYear
-
-  return {
-    id: row.id?.trim() || row.codigo?.trim() || `tablero-${index}`,
-    title: row.nombre?.trim() || row.titulo?.trim() || 'Tablero sin título',
-    description: row.descripcion?.trim() || '',
-    keywords: row.palabras_clave?.trim() || '',
-    theme: row.tema?.trim() || '',
-    year,
-    yearHasta: endYear || '',
-    platform: row.plataforma?.trim() || '',
-    type: row.tipo_tablero?.trim() || row.tipo?.trim() || '',
-    status: row.estado?.trim() || '',
-    link: row.link?.trim() || row.url_publicacion?.trim() || '',
-    public: isPublic(row.publico),
-  }
-}
-
-// Construye la ruta de la miniatura a partir del identificador del tablero.
-const getThumbnailUrl = (dashboard) =>
-  `${baseUrl}content/dataviz/thumbnails/${encodeURIComponent(dashboard.id)}.jpg`
-
-// Sustituye una miniatura que no pudo cargarse por la imagen predeterminada.
-const useDefaultThumbnail = (event) => {
-  // Elemento de imagen que produjo el error de carga.
-  const image = event.currentTarget
-  if (image.dataset.fallbackApplied) return
-
-  image.dataset.fallbackApplied = 'true'
-  image.src = defaultThumbnailUrl
-}
-
-// Devuelve una descripción de hasta 100 caracteres para la tarjeta.
 const getDescriptionPreview = (description = '') => {
-  // Arreglo de caracteres que permite recortar correctamente texto Unicode.
   const characters = Array.from(description)
   if (characters.length <= 100) return description
-
   return `${characters.slice(0, 99).join('').trimEnd()}…`
 }
 
-// Indica si la descripción completa debe estar disponible mediante “Ver más”.
 const hasMoreDescription = (description = '') => Array.from(description).length > 100
 
-// Filtra los tableros usando todos los términos escritos en el buscador.
-const filteredDashboards = computed(() => {
-  // Términos normalizados que deben aparecer en los datos del tablero.
-  const terms = normalizeText(searchInput.value).split(/\s+/).filter(Boolean)
-  if (!terms.length) return dashboards.value
-
-  return dashboards.value.filter((dashboard) => {
-    // Texto consolidado con los campos disponibles para la búsqueda.
-    const searchableText = normalizeText(
-      [
-        dashboard.title,
-        dashboard.description,
-        dashboard.keywords,
-        dashboard.theme,
-        dashboard.year,
-        dashboard.platform,
-        dashboard.type,
-        dashboard.status,
-      ]
-        .filter(Boolean)
-        .join(' '),
-    )
-
-    return terms.every((term) => searchableText.includes(term))
-  })
-})
-
-// Descarga la hoja, normaliza sus filas y conserva únicamente los tableros públicos.
-const loadDashboards = async () => {
-  loading.value = true
-  errorMessage.value = ''
-
-  try {
-    // Filas originales devueltas por el helper de Google Sheets.
-    const rows = await fetchGoogleSheetCsv({
-      fileId: sheetFileId,
-      gid: sheetGid,
-    })
-    dashboards.value = rows.map(normalizeDashboard).filter((dashboard) => dashboard.public)
-  } catch (error) {
-    console.error('No fue posible cargar los tableros de Google Sheets.', error)
-    errorMessage.value = 'No fue posible cargar los tableros. Intenta nuevamente más tarde.'
-    dashboards.value = []
-  } finally {
-    loading.value = false
-  }
-}
-
-// Selecciona un tablero e inicializa su ventana modal de detalle.
 const openDashboardDetails = async (dashboard) => {
   selectedDashboard.value = dashboard
   await nextTick()
   if (!detailModalElement.value) return
-
   detailModalInstance = Modal.getOrCreateInstance(detailModalElement.value)
   detailModalInstance.show()
 }
 
-// Cierra y libera la instancia del modal antes de desmontar la vista.
 onBeforeUnmount(() => {
   detailModalInstance?.hide()
   detailModalInstance?.dispose()
 })
-
-// Inicia la carga de tableros cuando la vista entra en pantalla.
-onMounted(loadDashboards)
 </script>
 
 <style scoped>
@@ -439,7 +304,10 @@ onMounted(loadDashboards)
   border-radius: 1.15rem;
   background: #fff;
   box-shadow: 0 3px 15px rgb(38 29 48 / 4%);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .dashboard-card:hover {

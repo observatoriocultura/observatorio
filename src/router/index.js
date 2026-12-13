@@ -107,6 +107,12 @@ const routes = [
     meta: { title: 'Visualización de datos | Observatorio' },
   },
   {
+    path: '/dataviz-details',
+    name: 'DataVizDetails',
+    component: () => import('../views/dataviz/DataVizDetails.vue'),
+    meta: { title: 'Catálogo detallado de tableros | Observatorio' },
+  },
+  {
     path: '/2026/impactos-transformacion-digital-en-la-cultura',
     name: 'Impactos Transformación Digital en la Cultura',
     component: ItdcLayout,
