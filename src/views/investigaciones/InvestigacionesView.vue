@@ -11,7 +11,7 @@
         {{ errorMessage }}
       </div>
 
-      <div v-if="investigaciones.length === 0" class="alert alert-info">
+      <div v-if="investigacionesDisponibles.length === 0" class="alert alert-info">
         No hay investigaciones disponibles.
       </div>
 
@@ -19,7 +19,7 @@
         v-show="section === 'results'"
         v-model:search-term="searchInput"
         :investigaciones="investigacionesFiltradas"
-        :total-count="investigaciones.length"
+        :total-count="investigacionesDisponibles.length"
         :base-url="baseUrl"
         @select="showDetail"
       />
@@ -67,12 +67,30 @@ const removeDiacritics = (text) =>
 
 const normalizeText = (value) => removeDiacritics(value).trim()
 
+const productosVisibles = computed(() =>
+  productos.value.filter(
+    (producto) =>
+      producto.titulo &&
+      shouldIncludeProducto(producto) &&
+      producto.url &&
+      producto.url.trim() !== '',
+  ),
+)
+
+const investigacionesDisponibles = computed(() => {
+  const idsConProductos = new Set(
+    productosVisibles.value.map((producto) => String(producto.investigacion_id)),
+  )
+
+  return investigaciones.value.filter((investigacion) => idsConProductos.has(String(investigacion.id)))
+})
+
 const investigacionesFiltradas = computed(() => {
-  if (!searchInput.value.trim()) return investigaciones.value
+  if (!searchInput.value.trim()) return investigacionesDisponibles.value
 
   const terms = normalizeText(searchInput.value).split(/\s+/)
 
-  return investigaciones.value.filter((investigacion) => {
+  return investigacionesDisponibles.value.filter((investigacion) => {
     const fullText = removeDiacritics(
       [
         investigacion.titulo,
@@ -93,13 +111,9 @@ const investigacionesFiltradas = computed(() => {
 const productosFiltrados = computed(() => {
   if (!currentInvestigacion.value) return []
 
-  return productos.value.filter(
+  return productosVisibles.value.filter(
     (producto) =>
-      String(producto.investigacion_id) === String(currentInvestigacion.value.id) &&
-      producto.titulo &&
-      shouldIncludeProducto(producto) &&
-      producto.url &&
-      producto.url.trim() !== '',
+      String(producto.investigacion_id) === String(currentInvestigacion.value.id),
   )
 })
 
@@ -224,7 +238,7 @@ onMounted(async () => {
 
     const invId = route.query.investigacion_id
     if (invId) {
-      const found = investigaciones.value.find((inv) => String(inv.id) === String(invId))
+      const found = investigacionesDisponibles.value.find((inv) => String(inv.id) === String(invId))
       if (found) {
         currentInvestigacion.value = found
         section.value = 'detail'
