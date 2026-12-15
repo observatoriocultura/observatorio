@@ -20,6 +20,7 @@
     "@tiptap/vue-3": "^3.31.3",
     "bootstrap": "^5.3.7",
     "bootstrap-icons": "^1.13.1",
+    "d3": "^7.9.2",
     "dayjs": "^1.11.21",
     "dompurify": "^3.4.12",
     "highcharts": "^12.5.0",

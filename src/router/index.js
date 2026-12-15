@@ -183,6 +183,12 @@ const routes = [
     meta: { title: 'Prueba chat IA | Observatorio' },
   },
   {
+    path: '/2026/comite-gestion-conocimiento-2',
+    name: 'Comité de Gestión del Conocimiento Cultural 2026',
+    component: () => import('../views/2026/comite_gestion_conocimiento_2/ComiteGcc.vue'),
+    meta: { title: 'Comité de Gestión del Conocimiento Cultural | Sesión Ordinaria 2 de 2026' },
+  },
+  {
     path: '/2026/solicitudes-pai',
     component: SolicitudesPai,
     children: [
