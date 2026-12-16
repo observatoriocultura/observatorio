@@ -1,7 +1,7 @@
 <template>
   <section class="gcc-operation" aria-labelledby="gcc-operation-title">
     <header class="gcc-operation__heading">
-      <p>Capítulo 02 · Cómo afinamos el modelo de captura y divulgación</p>
+      <p>¿Qué hicimos? · Operación de Analítica en 2026</p>
       <h1 id="gcc-operation-title">Operación de Analítica en 2026</h1>
     </header>
 

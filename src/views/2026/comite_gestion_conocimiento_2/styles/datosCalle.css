@@ -1,0 +1,116 @@
+.gcc-calle {
+  --calle-accent: #276b53;
+  --calle-yellow: #f3b300;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gcc-section-gap);
+  min-height: var(--gcc-slide-height, 100svh);
+  padding: var(--gcc-slide-padding-y) var(--gcc-slide-padding-x);
+}
+.gcc-calle__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.gcc-calle__eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--calle-accent);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+.gcc-calle h1 {
+  margin: 0;
+  font-size: var(--gcc-title-size);
+  font-weight: 1000;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.gcc-calle__page {
+  flex-shrink: 0;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgb(67 67 66 / 15%);
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.gcc-calle__button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgb(39 107 83 / 25%);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--calle-accent);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.gcc-calle__button:hover {
+  background: rgb(39 107 83 / 8%);
+}
+.gcc-calle :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--calle-accent);
+  outline-offset: 3px;
+}
+.gcc-calle__state {
+  padding: 2rem 0;
+}
+.gcc-calle__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  color: #64615e;
+  font-size: 0.75rem;
+}
+.gcc-calle__footer a {
+  color: var(--calle-accent);
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+.gcc-calle__dialog {
+  width: min(67rem, calc(100% - 2rem));
+  max-height: calc(100svh - 2rem);
+  margin: auto;
+  padding: clamp(1rem, 2vw, 2rem);
+  overflow: auto;
+  border: 1px solid rgb(67 67 66 / 15%);
+  border-radius: 1rem;
+  background: var(--gcc-background, #f3f0eb);
+  color: var(--gcc-ink, #434342);
+  font-family: inherit;
+}
+.gcc-calle__dialog::backdrop {
+  background: rgb(27 35 30 / 70%);
+  backdrop-filter: blur(6px);
+}
+.gcc-calle__dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.gcc-calle__dialog-header h2,
+.gcc-calle__dialog-header p {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+@container (max-width: 650px) {
+  .gcc-calle {
+    justify-content: flex-start;
+  }
+  .gcc-calle__heading {
+    gap: 0.5rem;
+  }
+}

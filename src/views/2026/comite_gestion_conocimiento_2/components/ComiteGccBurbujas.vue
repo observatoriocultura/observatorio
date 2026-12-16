@@ -5,14 +5,15 @@
         <line
           v-for="node in layout"
           :key="'link-' + node.id"
+          v-show="width >= 480"
           :x1="width / 2"
-          :y1="height / 2"
+          :y1="centerY"
           :x2="node.x"
           :y2="node.y"
           class="gcc-bubbles__link"
         />
         <g
-          :transform="'translate(' + width / 2 + ',' + height / 2 + ')'"
+          :transform="'translate(' + width / 2 + ',' + centerY + ')'"
           class="gcc-bubbles__center"
           aria-hidden="true"
         >
@@ -81,6 +82,38 @@
           </text>
         </template>
         <template v-else>
+          <line
+            v-if="width >= 480"
+            :x1="node.side * (node.r + 5)"
+            :x2="node.nameX + (node.side < 0 ? 7 : -7)"
+            y1="0"
+            y2="0"
+            class="gcc-bubbles__link"
+          />
+          <rect
+            :x="node.side < 0 ? node.nameX - node.nameWidth : node.nameX - 4"
+            y="-21"
+            :width="node.nameWidth + 4"
+            height="42"
+            rx="5"
+            class="gcc-bubbles__label-hit"
+          />
+          <text
+            :x="node.nameX"
+            :y="node.nameLines.length > 1 ? -3 : 4"
+            :style="{ textAnchor: node.side < 0 ? 'end' : 'start' }"
+            class="gcc-bubbles__study-name"
+            aria-hidden="true"
+          >
+            <tspan
+              v-for="(line, index) in node.nameLines"
+              :key="index"
+              :x="node.nameX"
+              :dy="index ? 14 : 0"
+            >
+              {{ line }}
+            </tspan>
+          </text>
           <text y="1" class="gcc-bubbles__study-id" :style="{ fill: node.textColor || '#fff' }">
             {{ node.label }}
           </text>
@@ -117,6 +150,7 @@ const emit = defineEmits(['select'])
 const host = ref(null)
 const width = ref(800)
 const height = ref(400)
+const centerY = computed(() => (width.value < 480 ? 44 : height.value / 2))
 let observer
 
 function wrapLabel(value, maxCharacters = 17) {
@@ -139,21 +173,32 @@ const layout = computed(() => {
   const w = width.value,
     h = height.value
   if (props.center) {
-    const outerX = Math.max(76, Math.min(w / 2 - 34, (h / 2 - 34) * 1.6))
-    const outerY = Math.max(76, h / 2 - 34)
-    const innerCount = count > 10 ? Math.ceil(count / 2) : count
+    const compact = w < 480
+    const nameWidth = compact ? w - 86 : Math.min(175, w * 0.25)
+    const radiusX = Math.max(42, w / 2 - nameWidth - 48)
+    const leftCount = Math.ceil(count / 2)
     return props.nodes.map((node, index) => {
-      const outer = count > 10 && index >= innerCount
-      const ringCount = outer ? count - innerCount : innerCount
-      const ringIndex = outer ? index - innerCount : index
-      const factor = count > 10 && !outer ? 0.62 : 1
-      const angle =
-        (ringIndex * Math.PI * 2) / ringCount - Math.PI / 2 + (outer ? Math.PI / ringCount : 0)
+      const side = compact || index >= leftCount ? 1 : -1
+      const sideCount = side < 0 ? leftCount : count - leftCount
+      const sideIndex = side < 0 ? index : index - leftCount
+      const y = compact
+        ? 110 + index * 62
+        : sideCount <= 1
+          ? h / 2
+          : 32 + (sideIndex * (h - 64)) / (sideCount - 1)
+      const relativeY = (y - h / 2) / (h / 2)
+      const x = compact
+        ? 26
+        : w / 2 + side * radiusX * Math.sqrt(Math.max(0.16, 1 - relativeY ** 2))
       return {
         ...node,
-        x: w / 2 + Math.cos(angle) * outerX * factor,
-        y: h / 2 + Math.sin(angle) * outerY * factor,
+        x,
+        y,
         r: 19,
+        side,
+        nameWidth,
+        nameX: compact ? 34 : (side < 0 ? nameWidth + 8 : w - nameWidth - 8) - x,
+        nameLines: wrapLabel(node.name || node.label, Math.floor(nameWidth / 6.3)),
       }
     })
   }
@@ -288,6 +333,20 @@ text {
   font-weight: 900;
   fill: #fff;
   dominant-baseline: middle;
+}
+.gcc-bubbles__study-name {
+  font-size: 12px;
+  font-weight: 800;
+}
+.gcc-bubbles__label-hit {
+  fill: var(--gcc-background, #f3f0eb);
+  fill-opacity: 0.94;
+}
+.gcc-bubbles__node:hover .gcc-bubbles__study-name,
+.gcc-bubbles__node:focus-visible .gcc-bubbles__study-name,
+.gcc-bubbles__node.is-selected .gcc-bubbles__study-name {
+  fill: var(--gcc-pai-accent, var(--gcc-ink));
+  text-decoration: underline;
 }
 .gcc-bubbles__link {
   stroke: rgb(67 67 66 / 13%);

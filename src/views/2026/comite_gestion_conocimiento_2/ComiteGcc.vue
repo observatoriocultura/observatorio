@@ -1,51 +1,108 @@
 <template>
   <div
+    ref="presentation"
     class="comite-gcc"
-    :class="{ 'comite-gcc--pai': ['pai', 'operacion'].includes(currentSection.id) }"
+    tabindex="-1"
+    :class="{
+      'comite-gcc--pai': [
+        'pai',
+        'conclusiones',
+        'dataviz',
+        'operacion',
+        'datos-calle',
+        'datos-calle-cifras',
+      ].includes(currentSection.id),
+    }"
     aria-label="Presentación del Comité de Gestión del Conocimiento Cultural"
   >
-    <nav class="gcc-navigation" aria-label="Secciones de la presentación">
-      <ul class="gcc-navigation__list">
-        <li v-for="section in sections" :key="section.id">
-          <RouterLink
-            class="gcc-navigation__link"
-            :class="{ 'gcc-navigation__link--active': currentSection.id === section.id }"
-            :to="{ path: route.path, query: { ...route.query, seccion: section.id } }"
-            :aria-current="currentSection.id === section.id ? 'page' : undefined"
-          >
-            <span class="gcc-navigation__number" aria-hidden="true">{{ section.number }}</span>
-            {{ section.label }}
-          </RouterLink>
-        </li>
-      </ul>
-    </nav>
+    <ComiteGccNavegacion :current-id="currentSection.id" />
 
     <component :is="currentSection.component" />
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import ComiteGccNavegacion from './components/ComiteGccNavegacion.vue'
+import { slideSections } from './presentationSections'
 import ComiteGcc01Portada from './secciones/ComiteGcc01Portada.vue'
 import ComiteGcc02Agenda from './secciones/ComiteGcc02Agenda.vue'
 import ComiteGcc03Invitados from './secciones/ComiteGcc03Invitados.vue'
 import ComiteGcc04Eventos from './secciones/ComiteGcc04Eventos.vue'
 import ComiteGcc05Pai from './secciones/ComiteGcc05Pai.vue'
 import ComiteGcc06Operacion from './secciones/ComiteGcc06Operacion.vue'
+import ComiteGcc07DatosCalle from './secciones/ComiteGcc07DatosCalle.vue'
+import ComiteGcc08DatosCalleCifras from './secciones/ComiteGcc08DatosCalleCifras.vue'
+import ComiteGcc09Dataviz from './secciones/ComiteGcc09Dataviz.vue'
+import ComiteGcc10ConclusionesPai from './secciones/ComiteGcc10ConclusionesPai.vue'
 
 const route = useRoute()
-const sections = [
-  { id: 'portada', number: '01', label: 'Portada', component: ComiteGcc01Portada },
-  { id: 'agenda', number: '02', label: 'Agenda', component: ComiteGcc02Agenda },
-  { id: 'invitados', number: '03', label: 'Quórum', component: ComiteGcc03Invitados },
-  { id: 'pai', number: '04', label: 'PAI 2026', component: ComiteGcc05Pai },
-  { id: 'operacion', number: '05', label: 'Analítica', component: ComiteGcc06Operacion },
-  { id: 'eventos', number: '06', label: 'Eventos', component: ComiteGcc04Eventos },
-]
+const router = useRouter()
+const presentation = ref(null)
+let navigating = false
+const components = {
+  portada: ComiteGcc01Portada,
+  agenda: ComiteGcc02Agenda,
+  invitados: ComiteGcc03Invitados,
+  eventos: ComiteGcc04Eventos,
+  pai: ComiteGcc05Pai,
+  operacion: ComiteGcc06Operacion,
+  'datos-calle': ComiteGcc07DatosCalle,
+  'datos-calle-cifras': ComiteGcc08DatosCalleCifras,
+  dataviz: ComiteGcc09Dataviz,
+  conclusiones: ComiteGcc10ConclusionesPai,
+}
+const sections = slideSections.map((section) => ({
+  ...section,
+  component: components[section.id],
+}))
 const currentSection = computed(
   () => sections.find((section) => section.id === route.query.seccion) || sections[0],
 )
+
+async function navigateWithArrows(event) {
+  if (
+    !['ArrowRight', 'ArrowLeft'].includes(event.key) ||
+    event.defaultPrevented ||
+    event.repeat ||
+    event.isComposing ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    navigating
+  )
+    return
+  const target = event.target
+  if (!(target instanceof Element)) return
+  // Keep native controls, open menus and modal navigation independent of the slides.
+  if (
+    (target !== document.body && !presentation.value?.contains(target)) ||
+    target.closest(
+      'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="slider"], [role="combobox"], [role="listbox"], [role="spinbutton"], [role="tree"], [role="grid"], [role="tablist"]',
+    ) ||
+    presentation.value?.querySelector(
+      'dialog[open], [aria-modal="true"], .gcc-navigation [aria-expanded="true"]',
+    )
+  )
+    return
+  const index = sections.findIndex((section) => section.id === currentSection.value.id)
+  const next = sections[index + (event.key === 'ArrowRight' ? 1 : -1)]
+  event.preventDefault()
+  if (!next) return
+  navigating = true
+  try {
+    await router.push({ path: route.path, query: { ...route.query, seccion: next.id } })
+    await nextTick()
+    presentation.value?.focus({ preventScroll: true })
+    presentation.value?.scrollIntoView({ block: 'start' })
+  } finally {
+    navigating = false
+  }
+}
+onMounted(() => document.addEventListener('keydown', navigateWithArrows))
+onBeforeUnmount(() => document.removeEventListener('keydown', navigateWithArrows))
 </script>
 
 <style scoped>
@@ -69,68 +126,8 @@ const currentSection = computed(
   font-family: 'Nunito Sans', sans-serif;
 }
 
-.gcc-navigation {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  height: var(--gcc-navigation-height);
-  padding-inline: var(--gcc-slide-padding-x);
-  border-bottom: 1px solid rgb(67 67 66 / 10%);
-  background: var(--gcc-background);
-}
-
-.comite-gcc--pai {
-  --gcc-navigation-accent: #276b53;
-}
-
-.gcc-navigation__list {
-  display: flex;
-  align-items: stretch;
-  gap: clamp(1.5rem, 3cqw, 3rem);
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  overflow-x: auto;
-}
-
-.gcc-navigation__list > li {
-  flex-shrink: 0;
-}
-
-.gcc-navigation__link {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 100%;
-  border-bottom: 2px solid transparent;
-  color: var(--gcc-ink);
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 150ms ease;
-}
-
-.gcc-navigation__number {
-  opacity: 0.6;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.gcc-navigation__link:hover,
-.gcc-navigation__link--active {
-  color: var(--gcc-navigation-accent, var(--gcc-purple));
-}
-
-.gcc-navigation__link--active {
-  border-bottom-color: var(--gcc-navigation-accent, var(--gcc-purple));
-}
-
-.gcc-navigation__link:focus-visible {
-  outline: 2px solid var(--gcc-navigation-accent, var(--gcc-purple));
-  outline-offset: -5px;
-  border-radius: 3px;
+.comite-gcc:focus {
+  outline: none;
 }
 
 @media (max-width: 767.98px) {
@@ -138,25 +135,6 @@ const currentSection = computed(
     --gcc-navigation-height: 3.5rem;
     --gcc-slide-padding-x: 7cqw;
     --gcc-slide-padding-y: 1.5rem;
-  }
-
-  .gcc-navigation {
-    padding-left: max(4.5rem, 7cqw);
-    padding-right: 7cqw;
-  }
-
-  .gcc-navigation__list {
-    gap: 1rem;
-  }
-
-  .gcc-navigation__number {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gcc-navigation__link {
-    transition: none;
   }
 }
 </style>

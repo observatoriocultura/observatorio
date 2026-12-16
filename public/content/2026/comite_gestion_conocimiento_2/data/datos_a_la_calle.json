@@ -1,0 +1,1009 @@
+{
+  "anio": 2026,
+  "fecha_consulta": "2026-12-16",
+  "fuente": {
+    "nombre": "2026 Datos a la Calle - Registro",
+    "url": "https://docs.google.com/spreadsheets/d/1w9WxJZZiv_udEYXNacoKsks-LVZvXVCG4yY0Sv97uIU/edit",
+    "hojas": {
+      "eventos": 718213626,
+      "preguntas": 383325481,
+      "eventos_preguntas": 837435957
+    }
+  },
+  "criterios": [
+    "Solo eventos del año 2026 y preguntas activas al momento de la consulta.",
+    "Los indicadores principales incluyen únicamente preguntas con al menos una opción cuantificada.",
+    "Los valores vacíos se conservan como null; los ceros son cantidades registradas.",
+    "Una respuesta no equivale a una persona única. Algunas sumas son parciales.",
+    "Las participaciones del registro de eventos se conservan separadas de las respuestas por pregunta."
+  ],
+  "eventos": [
+    {
+      "id": "15",
+      "nombre": "Joropo al Parque",
+      "anio": 2026,
+      "fecha_inicio": "2026-07-11",
+      "fecha_fin": "2026-07-11",
+      "cantidad_participaciones": 123,
+      "preguntas": [
+        {
+          "id": "1",
+          "clave": "habitantes_harian_trampa",
+          "titulo": "Crees que los habitantes de Bogotá harían trampa si supiera que nadie los va a ver",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "La mayoría sí haría trampa",
+              "cantidad": 69
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Algunos harían trampa",
+              "cantidad": 63
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Pocos harían trampa",
+              "cantidad": 6
+            },
+            {
+              "id": "opcion_4",
+              "texto": "Casi nadie haría trampa",
+              "cantidad": 3
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "clave": "enamorarse_alguien_opuesto",
+          "titulo": "¿Te enamorarías de alguien diametralmente opuesto a ti?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Muy probable",
+              "cantidad": 40
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Medio",
+              "cantidad": 50
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Nada probable",
+              "cantidad": 35
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "clave": "donde_escuchas_musica_en_vivo",
+          "titulo": "¿En dónde escuchas música en vivo?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Suba",
+              "cantidad": 2
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Usaquén",
+              "cantidad": 2
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Engativá",
+              "cantidad": 1
+            },
+            {
+              "id": "opcion_4",
+              "texto": "Fontibón",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_5",
+              "texto": "Kennedy",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_6",
+              "texto": "Bosa",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_7",
+              "texto": "Puente Aranda",
+              "cantidad": 3
+            },
+            {
+              "id": "opcion_8",
+              "texto": "Teusaquillo",
+              "cantidad": 6
+            },
+            {
+              "id": "opcion_9",
+              "texto": "Chapinero",
+              "cantidad": 5
+            },
+            {
+              "id": "opcion_10",
+              "texto": "Santa Fe",
+              "cantidad": 9
+            },
+            {
+              "id": "opcion_11",
+              "texto": "San Cristóbal",
+              "cantidad": 3
+            },
+            {
+              "id": "opcion_12",
+              "texto": "Rafael Uribe",
+              "cantidad": 2
+            },
+            {
+              "id": "opcion_13",
+              "texto": "Tunjuelito",
+              "cantidad": 0
+            },
+            {
+              "id": "opcion_14",
+              "texto": "Usme",
+              "cantidad": 5
+            },
+            {
+              "id": "opcion_15",
+              "texto": "Ciudad Bolívar",
+              "cantidad": 3
+            },
+            {
+              "id": "opcion_16",
+              "texto": "Sumapaz",
+              "cantidad": 3
+            },
+            {
+              "id": "opcion_17",
+              "texto": "Antonio Nariño",
+              "cantidad": 2
+            },
+            {
+              "id": "opcion_18",
+              "texto": "La Candelaria",
+              "cantidad": 9
+            },
+            {
+              "id": "opcion_19",
+              "texto": "Mártires",
+              "cantidad": 5
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "clave": "ia_terminar_relacion",
+          "titulo": "¿Dejarías que la IA escribiera un mensaje para terminar una relación por ti?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": 57
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": 98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "nombre": "Vallenato al Parque",
+      "anio": 2026,
+      "fecha_inicio": "2026-08-22",
+      "fecha_fin": "2026-08-23",
+      "cantidad_participaciones": 138,
+      "preguntas": [
+        {
+          "id": "2",
+          "clave": "enamorarse_alguien_opuesto",
+          "titulo": "¿Te enamorarías de alguien diametralmente opuesto a ti?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Muy probable",
+              "cantidad": 32
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Medio",
+              "cantidad": 27
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Nada probable",
+              "cantidad": 19
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "clave": "donde_escuchas_musica_en_vivo",
+          "titulo": "¿En dónde escuchas música en vivo?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Suba",
+              "cantidad": 2
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Usaquén",
+              "cantidad": 2
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Engativá",
+              "cantidad": 2
+            },
+            {
+              "id": "opcion_4",
+              "texto": "Fontibón",
+              "cantidad": 3
+            },
+            {
+              "id": "opcion_5",
+              "texto": "Kennedy",
+              "cantidad": 9
+            },
+            {
+              "id": "opcion_6",
+              "texto": "Bosa",
+              "cantidad": 11
+            },
+            {
+              "id": "opcion_7",
+              "texto": "Puente Aranda",
+              "cantidad": 0
+            },
+            {
+              "id": "opcion_8",
+              "texto": "Teusaquillo",
+              "cantidad": 24
+            },
+            {
+              "id": "opcion_9",
+              "texto": "Chapinero",
+              "cantidad": 3
+            },
+            {
+              "id": "opcion_10",
+              "texto": "Santa Fe",
+              "cantidad": 2
+            },
+            {
+              "id": "opcion_11",
+              "texto": "San Cristóbal",
+              "cantidad": 1
+            },
+            {
+              "id": "opcion_12",
+              "texto": "Rafael Uribe",
+              "cantidad": 3
+            },
+            {
+              "id": "opcion_13",
+              "texto": "Tunjuelito",
+              "cantidad": 0
+            },
+            {
+              "id": "opcion_14",
+              "texto": "Usme",
+              "cantidad": 1
+            },
+            {
+              "id": "opcion_15",
+              "texto": "Ciudad Bolívar",
+              "cantidad": 0
+            },
+            {
+              "id": "opcion_16",
+              "texto": "Sumapaz",
+              "cantidad": 0
+            },
+            {
+              "id": "opcion_17",
+              "texto": "Antonio Nariño",
+              "cantidad": 0
+            },
+            {
+              "id": "opcion_18",
+              "texto": "La Candelaria",
+              "cantidad": 0
+            },
+            {
+              "id": "opcion_19",
+              "texto": "Mártires",
+              "cantidad": 0
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "clave": "ia_terminar_relacion",
+          "titulo": "¿Dejarías que la IA escribiera un mensaje para terminar una relación por ti?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": 16
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": 58
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "nombre": "Jazz al Parque",
+      "anio": 2026,
+      "fecha_inicio": "2026-09-12",
+      "fecha_fin": "2026-09-13",
+      "cantidad_participaciones": 0,
+      "preguntas": []
+    },
+    {
+      "id": "18",
+      "nombre": "Festival Cordillera (opcional)",
+      "anio": 2026,
+      "fecha_inicio": "2026-09-12",
+      "fecha_fin": "2026-09-13",
+      "cantidad_participaciones": 202,
+      "preguntas": [
+        {
+          "id": "6",
+          "clave": "orgullo_bogota_que_mostrarias",
+          "titulo": "Si quieres mostrarle a alguien que no conoce Bogotá lo que más te enorgullece de la ciudad, ¿qué le mostrarías primero?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Su naturaleza",
+              "cantidad": 14
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Su infraestructura y sus espacios",
+              "cantidad": 14
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Sus barrios y su gente",
+              "cantidad": 17
+            },
+            {
+              "id": "opcion_4",
+              "texto": "Su cultura y su historia",
+              "cantidad": 25
+            },
+            {
+              "id": "opcion_5",
+              "texto": "Su comida y su tradición",
+              "cantidad": 17
+            }
+          ]
+        },
+        {
+          "id": "7",
+          "clave": "mapa_actividad_cultural",
+          "titulo": "Mapa: actividad cultural",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Espacio natural",
+              "cantidad": 11
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Un lugar del barrio",
+              "cantidad": 5
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Espacio comunitario",
+              "cantidad": 9
+            },
+            {
+              "id": "opcion_4",
+              "texto": "Un espacio cultural independiente",
+              "cantidad": 14
+            },
+            {
+              "id": "opcion_5",
+              "texto": "Un lugar de sabores y tradiciones",
+              "cantidad": 20
+            }
+          ]
+        },
+        {
+          "id": "8",
+          "clave": "quien_conto_historia",
+          "titulo": "¿Quién te contó una historia que, si esa persona dejara de contarla, nadie más podría contarla igual?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Amigos/as Cercanos",
+              "cantidad": 12
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Madre",
+              "cantidad": 15
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Padre",
+              "cantidad": 5
+            },
+            {
+              "id": "opcion_4",
+              "texto": "Abuelos/as",
+              "cantidad": 12
+            },
+            {
+              "id": "opcion_5",
+              "texto": "Hermanos/as",
+              "cantidad": 4
+            },
+            {
+              "id": "opcion_6",
+              "texto": "Tíos/as",
+              "cantidad": 2
+            },
+            {
+              "id": "opcion_7",
+              "texto": "Vecinos/as",
+              "cantidad": 1
+            }
+          ]
+        },
+        {
+          "id": "9",
+          "clave": "jajaja_sin_reirse",
+          "titulo": "¿Has escrito un \"jajaja\" a un chat sin haberte reído en la realidad?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": 51
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": 25
+            }
+          ]
+        },
+        {
+          "id": "10",
+          "clave": "like_antiguo_sin_querer",
+          "titulo": "¿Has dado \"like\" a una publicación antigua de alguien sin quererlo?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": 46
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": 30
+            }
+          ]
+        },
+        {
+          "id": "11",
+          "clave": "mensaje_chat_equivocado",
+          "titulo": "¿Has mandado un mensaje al chat equivocado?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": 52
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": 24
+            }
+          ]
+        },
+        {
+          "id": "12",
+          "clave": "ia_como_psicologo",
+          "titulo": "¿Has usado una IA como psicólogo/a contándole cosas que no le contarías a nadie...?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": 21
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": 55
+            }
+          ]
+        },
+        {
+          "id": "13",
+          "clave": "historia_para_persona_especifica",
+          "titulo": "¿Has publicado una historia en redes solo para que lo viera una persona específica?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": 49
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": 27
+            }
+          ]
+        },
+        {
+          "id": "14",
+          "clave": "pantalla_antes_que_persona",
+          "titulo": "¿Has preferido la compañía de una pantalla a la de una persona?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": 35
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": 41
+            }
+          ]
+        },
+        {
+          "id": "15",
+          "clave": "excusa_uno_por_ciento_bateria",
+          "titulo": "¿Has terminado una conversación excusándote en que te queda 1% de batería?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": 39
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": 37
+            }
+          ]
+        },
+        {
+          "id": "16",
+          "clave": "buscar_sintomas_salud",
+          "titulo": "¿Has buscado en un explorador o IA síntomas de salud y te convenciste de algo grave?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": 41
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "nombre": "Rock al Parque",
+      "anio": 2026,
+      "fecha_inicio": "2026-10-10",
+      "fecha_fin": "2026-10-12",
+      "cantidad_participaciones": null,
+      "preguntas": [
+        {
+          "id": "2",
+          "clave": "enamorarse_alguien_opuesto",
+          "titulo": "¿Te enamorarías de alguien diametralmente opuesto a ti?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Muy probable",
+              "cantidad": 39
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Medio",
+              "cantidad": 10
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Nada probable",
+              "cantidad": 13
+            }
+          ]
+        },
+        {
+          "id": "6",
+          "clave": "orgullo_bogota_que_mostrarias",
+          "titulo": "Si quieres mostrarle a alguien que no conoce Bogotá lo que más te enorgullece de la ciudad, ¿qué le mostrarías primero?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Su naturaleza",
+              "cantidad": 26
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Su infraestructura y sus espacios",
+              "cantidad": 9
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Sus barrios y su gente",
+              "cantidad": 14
+            },
+            {
+              "id": "opcion_4",
+              "texto": "Su cultura y su historia",
+              "cantidad": 29
+            },
+            {
+              "id": "opcion_5",
+              "texto": "Su comida y su tradición",
+              "cantidad": 26
+            }
+          ]
+        },
+        {
+          "id": "7",
+          "clave": "mapa_actividad_cultural",
+          "titulo": "Mapa: actividad cultural",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Espacio natural",
+              "cantidad": 29
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Un lugar del barrio",
+              "cantidad": 28
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Espacio comunitario",
+              "cantidad": 11
+            },
+            {
+              "id": "opcion_4",
+              "texto": "Un espacio cultural independiente",
+              "cantidad": 19
+            },
+            {
+              "id": "opcion_5",
+              "texto": "Un lugar de sabores y tradiciones",
+              "cantidad": 19
+            }
+          ]
+        },
+        {
+          "id": "8",
+          "clave": "quien_conto_historia",
+          "titulo": "¿Quién te contó una historia que, si esa persona dejara de contarla, nadie más podría contarla igual?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Amigos/as Cercanos",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Madre",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Padre",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_4",
+              "texto": "Abuelos/as",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_5",
+              "texto": "Hermanos/as",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_6",
+              "texto": "Tíos/as",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_7",
+              "texto": "Vecinos/as",
+              "cantidad": null
+            }
+          ]
+        },
+        {
+          "id": "9",
+          "clave": "jajaja_sin_reirse",
+          "titulo": "¿Has escrito un \"jajaja\" a un chat sin haberte reído en la realidad?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": null
+            }
+          ]
+        },
+        {
+          "id": "10",
+          "clave": "like_antiguo_sin_querer",
+          "titulo": "¿Has dado \"like\" a una publicación antigua de alguien sin quererlo?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": null
+            }
+          ]
+        },
+        {
+          "id": "11",
+          "clave": "mensaje_chat_equivocado",
+          "titulo": "¿Has mandado un mensaje al chat equivocado?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": null
+            }
+          ]
+        },
+        {
+          "id": "12",
+          "clave": "ia_como_psicologo",
+          "titulo": "¿Has usado una IA como psicólogo/a contándole cosas que no le contarías a nadie...?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": null
+            }
+          ]
+        },
+        {
+          "id": "13",
+          "clave": "historia_para_persona_especifica",
+          "titulo": "¿Has publicado una historia en redes solo para que lo viera una persona específica?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": null
+            }
+          ]
+        },
+        {
+          "id": "14",
+          "clave": "pantalla_antes_que_persona",
+          "titulo": "¿Has preferido la compañía de una pantalla a la de una persona?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": null
+            }
+          ]
+        },
+        {
+          "id": "15",
+          "clave": "excusa_uno_por_ciento_bateria",
+          "titulo": "¿Has terminado una conversación excusándote en que te queda 1% de batería?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": null
+            }
+          ]
+        },
+        {
+          "id": "16",
+          "clave": "buscar_sintomas_salud",
+          "titulo": "¿Has buscado en un explorador o IA síntomas de salud y te convenciste de algo grave?",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Sí",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_2",
+              "texto": "No",
+              "cantidad": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "nombre": "Hip Hop al Parque",
+      "anio": 2026,
+      "fecha_inicio": "2026-10-24",
+      "fecha_fin": "2026-10-25",
+      "cantidad_participaciones": null,
+      "preguntas": [
+        {
+          "id": "7",
+          "clave": "mapa_actividad_cultural",
+          "titulo": "Mapa: actividad cultural",
+          "opciones": [
+            {
+              "id": "opcion_1",
+              "texto": "Espacio natural",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_2",
+              "texto": "Un lugar del barrio",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_3",
+              "texto": "Espacio comunitario",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_4",
+              "texto": "Un espacio cultural independiente",
+              "cantidad": null
+            },
+            {
+              "id": "opcion_5",
+              "texto": "Un lugar de sabores y tradiciones",
+              "cantidad": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "nombre": "Salsa al Parque",
+      "anio": 2026,
+      "fecha_inicio": "2026-11-28",
+      "fecha_fin": "2026-11-29",
+      "cantidad_participaciones": null,
+      "preguntas": []
+    },
+    {
+      "id": "22",
+      "nombre": "Conversaciones no convencionales",
+      "anio": 2026,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "cantidad_participaciones": 5824,
+      "preguntas": []
+    }
+  ],
+  "carpeta_fotos": "content/divulgacion/datos-a-la-calle/demo/",
+  "fotos": [
+    {
+      "archivo": "20260828-a.jpeg",
+      "titulo": "Un encuentro en la ciudad",
+      "alt": "Personas conversan junto a los dispositivos morados y amarillos de Datos a la Calle, frente a una iglesia en una plaza"
+    },
+    {
+      "archivo": "2026-filbo-a.png",
+      "titulo": "Historias que merecen escribirse",
+      "alt": "Participantes escriben en un dispositivo que pregunta qué le escribirían a la persona que les enseñó a escribir"
+    },
+    {
+      "archivo": "2026-dalc-a.png",
+      "titulo": "Una historia para mantener viva",
+      "alt": "Tablero con tubos de participación, un dato de oralidad y una pregunta sobre las historias personales que queremos mantener vivas"
+    },
+    {
+      "archivo": "20261013-b.jpeg",
+      "titulo": "Una carta a la Bogotá del futuro",
+      "alt": "Ciudadanía y facilitadores se encuentran junto a un tablero que invita a escribirle una carta a Bogotá"
+    },
+    {
+      "archivo": "2026-dalc-b.png",
+      "titulo": "Escuchar también nos conecta",
+      "alt": "Dos personas usan un dispositivo móvil que pregunta qué prefieren escuchar mientras se mueven por la ciudad"
+    },
+    {
+      "archivo": "20261013-c.png",
+      "titulo": "¿Por gusto o por obligación?",
+      "alt": "Dos personas conversan en la calle junto a un dispositivo que pregunta por los motivos para escribir"
+    },
+    {
+      "archivo": "2026-dalc-c.png",
+      "titulo": "Un espacio para compartir historias",
+      "alt": "Dos fotografías de grupos de personas conversando y escuchándose dentro de un espacio con libros"
+    },
+    {
+      "archivo": "2026-dalc-d.png",
+      "titulo": "La música y lo que sentimos",
+      "alt": "Facilitador y participante junto a un tablero que pregunta por la última vez que escucharon una canción para cambiar su estado de ánimo"
+    },
+    {
+      "archivo": "20261013-a.jpeg",
+      "titulo": "La ciudad que imaginamos",
+      "alt": "Participantes escriben sobre una pizarra de Datos a la Calle en un espacio al aire libre"
+    },
+    {
+      "archivo": "2026-01a.jpg",
+      "titulo": "Datos para nuestra Bogotá",
+      "alt": "Conjunto de tableros participativos morados y amarillos y una pieza de Datos a la Calle para los 487 años de Bogotá"
+    },
+    {
+      "archivo": "202610-cefe-1.png",
+      "titulo": "Datos, preguntas y conversaciones",
+      "alt": "Imagen anotada de personas frente a tres dispositivos que identifica sus preguntas, datos y conversaciones"
+    },
+    {
+      "archivo": "20260525-a.jpg",
+      "titulo": "Preguntas al paso",
+      "alt": "Dos pizarras participativas de madera en una plaza, con mensajes escritos por la ciudadanía"
+    }
+  ]
+}

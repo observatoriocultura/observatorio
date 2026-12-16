@@ -1,170 +1,192 @@
+<script setup>
+import { RouterLink, useRoute } from 'vue-router'
+import { presentationSections } from '../presentationSections'
+
+const route = useRoute()
+const opening = presentationSections.filter((section) => !section.children)
+const chapters = presentationSections
+  .filter((section) => section.children)
+  .map((section) => ({
+    ...section,
+    children: section.children.filter((item) => !item.agendaHidden),
+  }))
+const destination = (id) => ({ path: route.path, query: { ...route.query, seccion: id } })
+</script>
+
 <template>
   <section class="gcc-agenda" aria-labelledby="gcc-agenda-titulo">
-    <header class="gcc-agenda__heading">
-      <h1 id="gcc-agenda-titulo" class="gcc-agenda__title">Agenda</h1>
-      <p class="gcc-agenda__subtitle">Comprender, conversar y decidir</p>
+    <header>
+      <h1 id="gcc-agenda-titulo">Agenda</h1>
+      <p class="gcc-agenda__subtitle">Lo que hicimos, lo que aprendimos y lo que viene</p>
     </header>
-
+    <nav class="gcc-agenda__opening" aria-label="Apertura de la presentación">
+      <span class="gcc-agenda__eyebrow">Apertura</span>
+      <template v-for="(section, index) in opening" :key="section.id">
+        <span v-if="index" aria-hidden="true">→</span>
+        <RouterLink :to="destination(section.id)">{{ section.label }}</RouterLink>
+      </template>
+    </nav>
     <ol class="gcc-agenda__chapters">
-      <li v-for="(chapter, index) in chapters" :key="chapter.title" class="gcc-agenda__chapter">
-        <span class="gcc-agenda__number" aria-hidden="true">
-          {{ String(index + 1).padStart(2, '0') }}
-        </span>
-        <h2 class="gcc-agenda__chapter-title">
-          <RouterLink
-            v-if="chapter.section"
-            :to="{ path: route.path, query: { ...route.query, seccion: chapter.section } }"
-            >{{ chapter.title }}</RouterLink
-          >
-          <template v-else>{{ chapter.title }}</template>
-        </h2>
+      <li v-for="(chapter, index) in chapters" :key="chapter.id" class="gcc-agenda__chapter">
+        <header class="gcc-agenda__chapter-heading">
+          <span class="gcc-agenda__number" aria-hidden="true">{{ index + 1 }}</span>
+          <h2>{{ chapter.label }}</h2>
+        </header>
         <p class="gcc-agenda__description">{{ chapter.description }}</p>
+        <ul class="gcc-agenda__destinations">
+          <li v-for="item in chapter.children" :key="item.id">
+            <span
+              v-if="item.pending"
+              class="gcc-agenda__destination is-pending"
+              aria-disabled="true"
+            >
+              {{ item.agendaLabel ?? item.label }}
+              <small class="gcc-agenda__pending">Pendiente</small>
+            </span>
+            <RouterLink v-else class="gcc-agenda__destination" :to="destination(item.id)">
+              {{ item.agendaLabel ?? item.label }}
+            </RouterLink>
+          </li>
+        </ul>
       </li>
     </ol>
   </section>
 </template>
 
-<script setup>
-import { RouterLink, useRoute } from 'vue-router'
-
-const route = useRoute()
-const chapters = [
-  {
-    title: 'Qué aportó el conocimiento en 2026',
-    section: 'pai',
-    description: 'Logros, mediciones y balance del PAI.',
-  },
-  {
-    title: 'Cómo afinamos el modelo de captura y divulgación',
-    section: 'operacion',
-    description: 'Capacidades y aprendizajes en el ciclo de trabajo.',
-  },
-  {
-    title: 'Publicaciones que prolongan la conversación',
-    description: 'Distintos lenguajes y públicos para compartir lo aprendido.',
-  },
-  {
-    title: 'La ciudad como interlocutora',
-    section: 'eventos',
-    description: 'Datos a la calle, eventos y encuentros con la ciudadanía.',
-  },
-  {
-    title: 'El alcance del año y lo que aprendimos',
-    description: 'Circulación, públicos y uso de los resultados.',
-  },
-  {
-    title: 'Qué preguntas debemos priorizar en 2027',
-    description: 'Criterios compartidos para orientar el próximo PAI.',
-  },
-]
-</script>
-
 <style scoped>
 .gcc-agenda {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: clamp(0.85rem, 2svh, 1.5rem);
   min-height: var(--gcc-slide-height, 100svh);
   padding: var(--gcc-slide-padding-y) var(--gcc-slide-padding-x);
 }
-
-.gcc-agenda__heading {
-  margin-bottom: var(--gcc-section-gap);
-}
-
-.gcc-agenda__title {
+h1 {
   margin: 0;
-  color: var(--gcc-ink);
   font-size: var(--gcc-title-size);
   font-weight: 1000;
-  letter-spacing: -0.025em;
   line-height: 1.1;
+  letter-spacing: -0.025em;
 }
-
 .gcc-agenda__subtitle {
-  margin: 0.3em 0 0;
-  color: var(--gcc-purple);
-  font-size: var(--gcc-subtitle-size);
-  font-weight: 900;
-  line-height: 1.3;
+  margin: 0.35rem 0 0;
+  color: #276b53;
+  font-size: clamp(1rem, 1.6cqw, 1.5rem);
+  font-weight: 800;
 }
-
+.gcc-agenda__opening {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  padding-block: 0.65rem;
+  border-block: 1px solid rgb(67 67 66 / 12%);
+  font-size: 0.875rem;
+}
+.gcc-agenda__eyebrow {
+  color: #716c65;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.gcc-agenda__opening a {
+  color: var(--gcc-ink);
+  font-weight: 800;
+  text-decoration: none;
+}
 .gcc-agenda__chapters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3svh, 2rem) clamp(1.5rem, 2.5cqw, 3rem);
+  align-items: stretch;
+  gap: 1rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gcc-agenda__chapter {
+  min-width: 0;
+  min-height: 22rem;
+  padding: clamp(1rem, 1.5cqw, 1.5rem);
+  border: 1px solid rgb(39 107 83 / 15%);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 40%);
+}
+.gcc-agenda__chapter-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.gcc-agenda__number {
+  color: #276b53;
+  font-size: clamp(3rem, 4.5cqw, 4.5rem);
+  line-height: 1;
+  font-weight: 1000;
+}
+h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2cqw, 1.875rem);
+  font-weight: 1000;
+  line-height: 1.2;
+}
+.gcc-agenda__description {
+  margin: 0.5rem 0 0.65rem;
+  color: #64615e;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.gcc-agenda__destinations {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
-.gcc-agenda__chapter {
-  padding-top: 0.75rem;
-  border-top: 1px solid rgb(67 67 66 / 20%);
+.gcc-agenda__destinations li {
+  max-width: 100%;
 }
-
-.gcc-agenda__number {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: var(--gcc-purple);
-  font-size: clamp(1rem, 1.45cqw, 1.5rem);
-  font-weight: 1000;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-}
-
-.gcc-agenda__chapter-title {
-  margin: 0;
+.gcc-agenda__destination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid rgb(39 107 83 / 18%);
+  border-radius: 0.4rem;
   color: var(--gcc-ink);
-  font-size: clamp(1.125rem, 1.75cqw, 1.875rem);
-  font-weight: 900;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  text-wrap: pretty;
-}
-
-.gcc-agenda__description {
-  margin: 0.5rem 0 0;
-  color: #64615e;
-  font-size: clamp(0.875rem, 1.15cqw, 1.125rem);
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.gcc-agenda__chapter-title a {
-  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
   text-decoration: none;
+  line-height: 1.3;
 }
-.gcc-agenda__chapter-title a:hover {
-  color: var(--gcc-purple);
+.is-pending {
+  color: #716c65;
 }
-.gcc-agenda__chapter-title a:focus-visible {
-  outline: 2px solid var(--gcc-purple);
-  outline-offset: 4px;
+.gcc-agenda__pending {
+  flex-shrink: 0;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid #c8c2b8;
+  border-radius: 0.3rem;
+  font-size: 0.625rem;
+  font-weight: 800;
 }
-
-@container (max-width: 900px) {
-  .gcc-agenda__chapters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+a:hover {
+  color: #276b53;
 }
-
-@container (max-width: 600px) {
-  .gcc-agenda {
-    justify-content: flex-start;
-  }
-
+a:focus-visible {
+  outline: 2px solid #276b53;
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+@container (max-width: 700px) {
   .gcc-agenda__chapters {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
   }
-
-  .gcc-agenda__chapter-title {
-    font-size: 1.375rem;
-  }
-
-  .gcc-agenda__description {
-    font-size: 1rem;
+  .gcc-agenda__chapter {
+    min-height: 0;
   }
 }
 </style>

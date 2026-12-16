@@ -1,0 +1,470 @@
+{
+  "anio": 2026,
+  "fecha_consulta": "2026-12-16",
+  "fuente": {
+    "nombre": "Tableros visualización de datos Observatorio",
+    "url": "https://docs.google.com/spreadsheets/d/1K4Ly_hU0j6-bIo-SAtXHMeBiizrUEsg4w8XE8o5Lpik/edit#gid=0",
+    "hoja": "tableros",
+    "campo_anio": "year_preparacion",
+    "campo_uso": "tipo_uso"
+  },
+  "filtros": {
+    "year_preparacion": 2026,
+    "tipo_uso": "Público"
+  },
+  "criterios": [
+    "Productos con año de elaboración 2026, independientemente del periodo de los datos.",
+    "Solo fichas cuyo campo tipo_uso es Público; este campo es independiente de la columna publico.",
+    "Se conservan los estados del catálogo, incluidos los productos en proceso y en pruebas.",
+    "Las fichas 70 y 59 apuntan al mismo tablero y se consolidan en un producto, conservando sus dos imágenes."
+  ],
+  "carpeta_imagenes": "content/dataviz/thumbnails/",
+  "visualizaciones": [
+    {
+      "id": "80",
+      "ids_catalogo": ["80"],
+      "titulo": "Datos del Convenio TransMilenio",
+      "descripcion": "Sitio interactivo que reúne productos de datos del Convenio Interadministrativo 625 de 2026 entre la SCRD, TRANSMILENIO S. A. e IDIPRON. Integra consultas de validaciones por estación y un tablero resumen con datos de julio a noviembre de 2026, resultados de la encuesta 2025 en 20 estaciones priorizadas y una exploración de escucha social en X, Instagram y TikTok.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Encuesta",
+      "tipo_uso": "Público",
+      "plataforma": "GitHub Pages",
+      "estado": "En Proceso",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2025",
+        "hasta": "2026"
+      },
+      "actualizado": "2026-12-13",
+      "tema": "Movilidad",
+      "publico": false,
+      "url": "https://observatoriocultura.github.io/transmilenio/",
+      "imagenes": [
+        {
+          "archivo": "80.jpg",
+          "alt": "Vista de Datos del Convenio TransMilenio"
+        }
+      ]
+    },
+    {
+      "id": "78",
+      "ids_catalogo": ["78"],
+      "titulo": "Red Iberoamericana de Gestión del Conocimiento Cultural — RIGCC",
+      "descripcion": "Prototipo de interfaz web para explorar las entidades y personas registradas en la Red Iberoamericana de Gestión del Conocimiento Cultural. Incluye un carrusel de participantes, búsqueda y exploración de entidades, mapa de ubicación y visualización de conexiones entre observatorios, centros de pensamiento y otras organizaciones.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Prototipo",
+      "tipo_uso": "Público",
+      "plataforma": "GitHub Pages",
+      "estado": "En Proceso",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2026",
+        "hasta": "2026"
+      },
+      "actualizado": "2026-10-22",
+      "tema": "Gestión del conocimiento",
+      "publico": false,
+      "url": "https://observatoriocultura.github.io/observatorio/#/test/demo-red-observatorios?tab=mapa",
+      "imagenes": [
+        {
+          "archivo": "78.jpg",
+          "alt": "Vista de Red Iberoamericana de Gestión del Conocimiento Cultural — RIGCC"
+        }
+      ]
+    },
+    {
+      "id": "77",
+      "ids_catalogo": ["77"],
+      "titulo": "Landing page Datos a la Calle",
+      "descripcion": "Primera versión de la página de divulgación de la estrategia Datos a la Calle del Observatorio. Organiza contenidos a partir de documentos y presentaciones existentes, junto con el banco de fotografías de las intervenciones realizadas, para facilitar la consulta y difusión de la estrategia.",
+      "tipo": "Tablero de control",
+      "tipo_informacion": "Divulgación",
+      "tipo_uso": "Público",
+      "plataforma": "GitHub Pages",
+      "estado": "En Proceso",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2025",
+        "hasta": "2026"
+      },
+      "actualizado": "2026-10-15",
+      "tema": "Divulgación",
+      "publico": true,
+      "url": "https://observatoriocultura.github.io/observatorio/#/divulgacion/datos-a-la-calle",
+      "imagenes": [
+        {
+          "archivo": "77.jpg",
+          "alt": "Vista de Landing page Datos a la Calle"
+        }
+      ]
+    },
+    {
+      "id": "75",
+      "ids_catalogo": ["75"],
+      "titulo": "Impactos de la transformación digital en la cultura",
+      "descripcion": "Informe web de visualización de datos que presenta un resumen de los resultados de la encuesta sobre impactos de la transformación digital en tres ciudades de Iberoamérica. El contenido fue adaptado y publicado en el repositorio institucional para facilitar su consulta en línea y divulgación.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Encuesta",
+      "tipo_uso": "Público",
+      "plataforma": "GitHub Pages",
+      "estado": "Aprobado",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2025",
+        "hasta": "2025"
+      },
+      "actualizado": "2026-05-05",
+      "tema": "Transformación digital",
+      "publico": true,
+      "url": "https://observatoriocultura.github.io/observatorio/#/2026/impactos-transformacion-digital-en-la-cultura",
+      "imagenes": [
+        {
+          "archivo": "75.jpg",
+          "alt": "Vista de Impactos de la transformación digital en la cultura"
+        }
+      ]
+    },
+    {
+      "id": "73",
+      "ids_catalogo": ["73"],
+      "titulo": "Directorio de Colectivos y agrupaciones teatrales (2026)",
+      "descripcion": "Directorio interactivo de 103 colectivos y agrupaciones teatrales de Bogotá identificados mediante una encuesta en 2026. Permite filtrar los registros por localidad y consultar cuántos colectivos se identificaron en cada una y qué porcentaje representan del total. Según la información reportada, el listado incluye las redes sociales, los años de trayectoria y los vínculos con otras agrupaciones teatrales",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Encuesta",
+      "tipo_uso": "Público",
+      "plataforma": "ArcGIS",
+      "estado": "Vigente",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2026",
+        "hasta": "2026"
+      },
+      "actualizado": "2026-12-03",
+      "tema": "Sector Cultura",
+      "publico": true,
+      "url": "https://experience.arcgis.com/experience/319e3e61565840ad8ea37892f269099b",
+      "imagenes": [
+        {
+          "archivo": "73.jpg",
+          "alt": "Vista de Directorio de Colectivos y agrupaciones teatrales (2026)"
+        }
+      ]
+    },
+    {
+      "id": "72",
+      "ids_catalogo": ["72"],
+      "titulo": "Consumo de agua en Bogotá 2024–2025",
+      "descripcion": "Informe interactivo de la evolución mensual del consumo de agua en Bogotá entre enero de 2024 y diciembre de 2025. Presenta consumo total en metros cúbicos, cantidad de cuentas y consumo promedio por cuenta. Permite filtrar y desglosar los resultados por clase de uso, estrato y localidad, mediante una gráfica de series temporales y una tabla de detalle mensual que puede copiarse a Excel o Google Sheets.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Datos",
+      "tipo_uso": "Público",
+      "plataforma": "GitHub Pages",
+      "estado": "Vigente",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2026",
+        "hasta": "2026"
+      },
+      "actualizado": "2026-11-30",
+      "tema": "Ambiente",
+      "publico": true,
+      "url": "https://observatoriocultura.github.io/observatorio/#/2026/consumo_agua_bogota",
+      "imagenes": [
+        {
+          "archivo": "72.jpg",
+          "alt": "Vista de Consumo de agua en Bogotá 2024–2025"
+        }
+      ]
+    },
+    {
+      "id": "71",
+      "ids_catalogo": ["71"],
+      "titulo": "Índice de Derechos Culturales e Índice de Horizontes de Bogotá",
+      "descripcion": "Tablero interactivo que presenta el Índice de Derechos Culturales (IDC), sus seis coordenadas y el Índice de Horizontes (IHC) del derecho a la ciudad y los derechos culturales, con diez horizontes. Permite comparar resultados de las 20 localidades y el total de Bogotá mediante matrices ordenables y mapas, en escala de 0 a 1. Construido con indicadores de la Encuesta Bienal de Culturas, en el marco del Plan de Cultura de Bogotá 2038.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Índice",
+      "tipo_uso": "Público",
+      "plataforma": "GitHub Pages",
+      "estado": "Vigente",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2024",
+        "hasta": "2025"
+      },
+      "actualizado": "2026-11-30",
+      "tema": "Sector Cultura",
+      "publico": true,
+      "url": "https://observatoriocultura.github.io/observatorio/#/2026/indice_derechos_culturales",
+      "imagenes": [
+        {
+          "archivo": "71.jpg",
+          "alt": "Vista de Índice de Derechos Culturales e Índice de Horizontes de Bogotá"
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "ids_catalogo": ["70", "59"],
+      "titulo": "Tablero EBC Encuesta de Cultura Ciudadana y Garantía de Derechos 2025",
+      "descripcion": "Encuesta de Cultura Ciudadana y Garantía de Derechos 2025, resultados del índice y subíndices de cultura ciudadana: Convivencia, espacio público, movilidad, participación y más.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Encuesta",
+      "tipo_uso": "Público",
+      "plataforma": "GitHub Pages",
+      "estado": "Vigente",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2025",
+        "hasta": "2025"
+      },
+      "actualizado": "2026-06-30",
+      "tema": "Cultura Ciudadana",
+      "publico": true,
+      "url": "https://observatoriocultura.github.io/observatorio/#/ebc/encuesta-cultura-ciudadana-2025?tab=inicio",
+      "imagenes": [
+        {
+          "archivo": "70.jpg",
+          "alt": "Vista de Tablero EBC Encuesta de Cultura Ciudadana y Garantía de Derechos 2025"
+        },
+        {
+          "archivo": "59.jpg",
+          "alt": "Vista de Tablero EBC Encuesta de Indicadores de Cultura Ciudadana y Garantía de Derechos 2025"
+        }
+      ]
+    },
+    {
+      "id": "64",
+      "ids_catalogo": ["64"],
+      "titulo": "Tablero EBC Encuesta de Prácticas Artísticas, Culturales, Creativas y Patrimoniales",
+      "descripcion": "Tablero interactivo de resultados de la encuesta de Prácticas Artísticas, Culturales, Creativas y Patrimoniales 2025, módulo de la Encuesta Bienal de Cultura, resultados por secciones, preguntas, detalle por localidad, sexo y grupos de edad. Investigación i113.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Encuesta",
+      "tipo_uso": "Público",
+      "plataforma": "GitHub Pages",
+      "estado": "Vigente",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2025",
+        "hasta": "2025"
+      },
+      "actualizado": "2026-05-26",
+      "tema": "Prácticas Culturales",
+      "publico": true,
+      "url": "https://observatoriocultura.github.io/observatorio/#/ebc/practicas-artisticas-culturales-creativas-patrimoniales-2025",
+      "imagenes": [
+        {
+          "archivo": "64.jpg",
+          "alt": "Vista de Tablero EBC Encuesta de Prácticas Artísticas, Culturales, Creativas y Patrimoniales"
+        }
+      ]
+    },
+    {
+      "id": "63",
+      "ids_catalogo": ["63"],
+      "titulo": "Tablero EBC Encuesta de Lectura, Escritura y Oralidad 2025",
+      "descripcion": "Tablero interactivo de resultados de la encuesta de Lectura Escritura y Oralidad, módulo de la Encuesta Bienal de Cultura, resultados por secciones, preguntas, detalle por localidad, sexo y grupos de edad. Investigación i113.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Encuesta",
+      "tipo_uso": "Público",
+      "plataforma": "GitHub Pages",
+      "estado": "Aprobado",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2025",
+        "hasta": "2025"
+      },
+      "actualizado": "2026-04-25",
+      "tema": "Lectura, Escritura, Oralidad",
+      "publico": true,
+      "url": "https://observatoriocultura.github.io/observatorio/#/ebc/lectura-escritura-y-oralidad-2025",
+      "imagenes": [
+        {
+          "archivo": "63.jpg",
+          "alt": "Vista de Tablero EBC Encuesta de Lectura, Escritura y Oralidad 2025"
+        }
+      ]
+    },
+    {
+      "id": "69",
+      "ids_catalogo": ["69"],
+      "titulo": "Seguimiento de avisos de recolección de residuos",
+      "descripcion": "Tablero para consultar y analizar el cumplimiento de los avisos realizados por los vehículos de recolección de residuos en barrios priorizados de Bogotá. Presenta un calendario temporal por barrio, filtros de fecha, indicadores de cumplimiento y tablas con los registros de avisos y la información operativa de los barrios.",
+      "tipo": "Tablero de control",
+      "tipo_informacion": "Mediciones",
+      "tipo_uso": "Público",
+      "plataforma": "GitHub Pages",
+      "estado": "Vigente",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2026",
+        "hasta": "2026"
+      },
+      "actualizado": "2026-08-26",
+      "tema": "Ambiente",
+      "publico": true,
+      "url": "https://observatoriocultura.github.io/observatorio/#/2026/avisos_residuos_seguimiento?tab=calendario",
+      "imagenes": [
+        {
+          "archivo": "69.jpg",
+          "alt": "Vista de Seguimiento de avisos de recolección de residuos"
+        }
+      ]
+    },
+    {
+      "id": "68",
+      "ids_catalogo": ["68"],
+      "titulo": "Caracterización de hacedoras y hacedores de oficios artesanales",
+      "descripcion": "Resultado de la encuesta de caracterización aplicada a 521 hacedoras y hacedores de oficios artesanales en Bogotá, incluye perfil sociodemográfico, prácticas del oficio, dinámicas territoriales, y valoración patrimonial.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Encuesta",
+      "tipo_uso": "Público",
+      "plataforma": "Power BI",
+      "estado": "Aprobado",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2026",
+        "hasta": "2026"
+      },
+      "actualizado": "2026-07-01",
+      "tema": "Artesanías",
+      "publico": true,
+      "url": "https://app.powerbi.com/view?r=eyJrIjoiNjllNGQ3MTItZTc4MC00MTNiLTlkZjYtMmZlMjU3NWE4Y2MyIiwidCI6IjRmNzkzOWM3LWFhNjAtNDliZC05YjdiLTZmODFjMzdkMWIzNyJ9",
+      "imagenes": [
+        {
+          "archivo": "68.jpg",
+          "alt": "Vista de Caracterización de hacedoras y hacedores de oficios artesanales"
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "ids_catalogo": ["65"],
+      "titulo": "Tablero 1 Contenidos Convenio Movilidad",
+      "descripcion": "Micrositio web interactivo diseñado para presentar y divulgar los contenidos, resultados y hallazgos derivados del convenio entre la Secretaría de Cultura, Recreación y Deporte y la Secretaría de Movilidad de Bogotá. La plataforma ofrece una experiencia de navegación tipo storytelling, organizada como una secuencia de diapositivas visuales, responsivas y de fácil recorrido.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Story Telling",
+      "tipo_uso": "Público",
+      "plataforma": "GitHub Pages",
+      "estado": "Vigente",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2025",
+        "hasta": "2026"
+      },
+      "actualizado": "2026-06-01",
+      "tema": "Movilidad",
+      "publico": true,
+      "url": "https://observatoriocultura.github.io/movilidad/",
+      "imagenes": [
+        {
+          "archivo": "65.jpg",
+          "alt": "Vista de Tablero 1 Contenidos Convenio Movilidad"
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "ids_catalogo": ["60"],
+      "titulo": "Tablero mediciones Transmilenio 2026",
+      "descripcion": "Tablero de resultados de las mediciones de asociadas al convenio con Transmilenio, entre noviembre de 2025 y 2026.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Encuesta",
+      "tipo_uso": "Público",
+      "plataforma": "Power BI",
+      "estado": "En Pruebas",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2025",
+        "hasta": "2026"
+      },
+      "actualizado": "2026-04-29",
+      "tema": "Transmilenio",
+      "publico": true,
+      "url": "https://app.powerbi.com/view?r=eyJrIjoiYmU4NGZiM2UtNjQ4Ny00M2IwLTkwOGYtZTM0NzkxZDc5NTljIiwidCI6IjRmNzkzOWM3LWFhNjAtNDliZC05YjdiLTZmODFjMzdkMWIzNyJ9",
+      "imagenes": [
+        {
+          "archivo": "60.jpg",
+          "alt": "Vista de Tablero mediciones Transmilenio 2026"
+        }
+      ]
+    },
+    {
+      "id": "67",
+      "ids_catalogo": ["67"],
+      "titulo": "i136 Mediciones Movilidad Cultura 2026",
+      "descripcion": "Tablero que consolida el seguimiento cuantitativo de mediciones, observaciones y encuestas sobre cultura y movilidad, con énfasis en motociclistas, empatía, embriaguez y mal parqueo, e incluye información sobre la actividad operativa de las estrategias asociadas a motociclistas y empatía.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Encuesta, Mediciones",
+      "tipo_uso": "Público",
+      "plataforma": "Power BI",
+      "estado": "Aprobado",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2026",
+        "hasta": "2026"
+      },
+      "actualizado": "2026-07-01",
+      "tema": "Movilidad",
+      "publico": true,
+      "url": "https://app.powerbi.com/view?r=eyJrIjoiZmNmOTY0YzQtYTZlMy00MDJmLWE3ZWYtZTkzMjBlMjkyZTlhIiwidCI6IjRmNzkzOWM3LWFhNjAtNDliZC05YjdiLTZmODFjMzdkMWIzNyJ9&pageName=c1e781f8ac9c7a22dcb1",
+      "imagenes": [
+        {
+          "archivo": "67.jpg",
+          "alt": "Vista de i136 Mediciones Movilidad Cultura 2026"
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "ids_catalogo": ["66"],
+      "titulo": "Experimentos Cultura Transmilenio 2026",
+      "descripcion": "Este tablero presenta los resultados de una medición sobre experiencias, percepciones y comportamientos de las personas usuarias de TransMilenio en Bogotá. Incluye información sobre los tiempos de espera y la frecuencia con que se realizan filas, la facilidad para identificar rutas y conectarse con otros medios de transporte, así como la percepción sobre comportamientos adecuados dentro del sistema. También analiza el ingreso con objetos voluminosos, la preocupación por incomodar a otras personas, la validación del pasaje con tarjeta, la intención de utilizarla correctamente y la percepción frente al cumplimiento de la promesa de servicio.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Mediciones",
+      "tipo_uso": "Público",
+      "plataforma": "Power BI",
+      "estado": "Vigente",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2026",
+        "hasta": "2026"
+      },
+      "actualizado": "2026-06-04",
+      "tema": "Movilidad",
+      "publico": true,
+      "url": "https://app.powerbi.com/view?r=eyJrIjoiMmUxNDJhY2YtNmYwOS00ZTkzLTgwYmItNzY1MzRkOWQzNWMwIiwidCI6IjRmNzkzOWM3LWFhNjAtNDliZC05YjdiLTZmODFjMzdkMWIzNyJ9&pageName=ea3d2eb01658d0d1ee0e",
+      "imagenes": [
+        {
+          "archivo": "66.jpg",
+          "alt": "Vista de Experimentos Cultura Transmilenio 2026"
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "ids_catalogo": ["62"],
+      "titulo": "Recorridos por el espacio público",
+      "descripcion": "StoryMap de visualización de resultados de la investigación de espacio público, incluyendo la ampliación de descripciones sobre puntos de grafitis y lugares de interés en el centro de la ciudad, la incorporación de material fotográfico y la mejora de estilos de visualización. Investigación i127.",
+      "tipo": "Informe interactivo de resultados",
+      "tipo_informacion": "Observaciones",
+      "tipo_uso": "Público",
+      "plataforma": "ArcGIS",
+      "estado": "En Pruebas",
+      "anio_elaboracion": 2026,
+      "periodo_datos": {
+        "desde": "2025",
+        "hasta": "2026"
+      },
+      "actualizado": null,
+      "tema": "",
+      "publico": true,
+      "url": "https://storymaps.arcgis.com/stories/6101f4396b1c4900beb2f28adcd5a5ca",
+      "imagenes": [
+        {
+          "archivo": "62.jpg",
+          "alt": "Vista de Recorridos por el espacio público"
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@
     aria-labelledby="gcc-pai-title"
   >
     <header class="gcc-pai__heading">
-      <p class="gcc-pai__eyebrow">Capítulo 01 · PAI 2026</p>
+      <p class="gcc-pai__eyebrow">PAI 2026 · Explorador de Investigaciones</p>
       <h1 id="gcc-pai-title">Logros, mediciones y balance del PAI</h1>
     </header>
 
@@ -98,7 +98,18 @@
               }}</span
             >
           </div>
-          <div class="gcc-pai__chart">
+          <div
+            class="gcc-pai__chart"
+            :style="
+              selectedGroup
+                ? {
+                    '--gcc-study-min-height':
+                      Math.max(304, Math.ceil(visibleStudies.length / 2) * 48 + 48) + 'px',
+                    '--gcc-study-mobile-height': visibleStudies.length * 62 + 110 + 'px',
+                  }
+                : undefined
+            "
+          >
             <ComiteGccBurbujas
               :nodes="graphNodes"
               :center="
@@ -237,6 +248,12 @@
       <p class="gcc-pai__footer">
         Los indicadores superiores muestran el total del PAI. Las líneas filtran la exploración.
         <a :href="sourceUrl" target="_blank" rel="noopener noreferrer">Ver seguimiento ↗</a>
+        <RouterLink :to="{ path: route.path, query: { ...route.query, seccion: 'conclusiones' } }"
+          >Explorar conclusiones →</RouterLink
+        >
+        <RouterLink :to="{ path: route.path, query: { ...route.query, seccion: 'dataviz' } }"
+          >Productos de visualización de datos →</RouterLink
+        >
       </p>
       <p class="visually-hidden" role="status">
         {{
@@ -261,8 +278,10 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 import ComiteGccBurbujas from '../components/ComiteGccBurbujas.vue'
 
+const route = useRoute()
 const PAI_URL =
   import.meta.env.BASE_URL + 'content/2026/comite_gestion_conocimiento_2/data/pai.json'
 const COLORS = { 'Sector Cultura': '#703ca5', 'Cultura Ciudadana': '#F3B300', Mixta: '#a36b24' }
@@ -373,6 +392,7 @@ const graphNodes = computed(() =>
     ? visibleStudies.value.map((study) => ({
         id: 'study:' + study.investigacion_id,
         label: String(study.investigacion_id),
+        name: (study.nombre_clave || study.nombre).replace(/^\d+\s+/, ''),
         color: lineColor(study.linea_investigacion),
         textColor: study.linea_investigacion === 'Cultura Ciudadana' ? '#434342' : '#fff',
         finished: study.estado === '5 Finalizada',
@@ -624,7 +644,7 @@ h1 {
 }
 .gcc-pai__workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(17rem, 28%);
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 34%);
   gap: clamp(1.25rem, 2.5cqw, 2.5rem);
   align-items: start;
 }
@@ -653,6 +673,7 @@ h1 {
 }
 .gcc-pai__chart {
   height: var(--gcc-pai-chart-height);
+  min-height: var(--gcc-study-min-height, 0px);
 }
 .gcc-pai__hint {
   margin: 0.25rem 0 0;
@@ -837,6 +858,9 @@ h1 {
   font-weight: 800;
   text-underline-offset: 0.2em;
 }
+.gcc-pai__footer a + a {
+  margin-left: 0.75rem;
+}
 .gcc-pai__footer {
   margin: 0.375rem 0 0;
   color: #64615e;
@@ -860,6 +884,11 @@ select:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--gcc-pai-accent, var(--gcc-ink));
   outline-offset: 2px;
+}
+@container (max-width: 600px) {
+  .gcc-pai__chart {
+    min-height: var(--gcc-study-mobile-height, var(--gcc-study-min-height, 0px));
+  }
 }
 @container (max-width: 800px) {
   .gcc-pai.gcc-pai--directions {
