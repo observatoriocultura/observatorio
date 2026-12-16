@@ -1,0 +1,239 @@
+
+
+        .clases-pelicula .main-nav .nav-link {
+            text-decoration: none;
+        }
+
+    
+
+
+        /* NAVEGACIÓN ENTRE INSTRUMENTOS */
+
+        .clases-pelicula .instrumentos-nav {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .clases-pelicula .instrumento-btn {
+            padding: 12px 24px;
+            border: 1px solid #dcd4e5;
+            border-radius: 8px;
+            background: #fff;
+            color: #503477;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .clases-pelicula .instrumento-btn:hover {
+            background: #f1edf5;
+        }
+
+        .clases-pelicula .instrumento-btn.is-active {
+            background: #503477;
+            color: white;
+            border-color: #503477;
+        }
+
+        .clases-pelicula .main-nav .nav-link {
+            text-decoration: none;
+        }
+
+        .clases-pelicula [hidden] {
+            display: none !important;
+        }
+
+    
+
+
+        .clases-pelicula #aportes-v2 {
+            width: 100%;
+            min-width: 0;
+            padding-top: 24px;
+            color: #302b36;
+        }
+
+        .clases-pelicula #av2-testimony-list {
+            display: grid;
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            min-width: 0;
+        }
+
+        @media (max-width: 700px) {
+
+            .clases-pelicula #aportes-v2 {
+                padding-top: 16px;
+            }
+
+            .clases-pelicula #av2-testimony-list {
+                grid-template-columns:
+                    minmax(0, 1fr);
+            }
+
+        }
+
+    
+
+      .clases-pelicula .instrumentos-nav {
+          display: flex;
+          gap: 12px;
+          margin: 25px 0;
+          flex-wrap: wrap;
+      }
+  
+      .clases-pelicula .instrumento-btn {
+          padding: 12px 24px;
+          border: 1px solid #dcd4e5;
+          border-radius: 8px;
+          background: #fff;
+          color: #503477;
+          font-size: 15px;
+          font-weight: 600;
+          text-decoration: none;
+          cursor: pointer;
+      }
+  
+      .clases-pelicula .instrumento-btn:hover {
+          background: #f1edf5;
+      }
+  
+      .clases-pelicula .instrumento-btn.is-active {
+          background: #503477;
+          color: white;
+          border-color: #503477;
+      }
+  
+
+        .clases-pelicula .instrumentos-nav {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .clases-pelicula .instrumento-btn {
+            padding: 12px 24px;
+            border: 1px solid #dcd4e5;
+            border-radius: 8px;
+            background: #fff;
+            color: #503477;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .clases-pelicula .instrumento-btn:hover {
+            background: #f1edf5;
+        }
+
+        .clases-pelicula .instrumento-btn.is-active {
+            background: #503477;
+            color: white;
+            border-color: #503477;
+        }
+
+        .clases-pelicula .main-nav .nav-link {
+            text-decoration: none;
+        }
+    
+
+
+        .clases-pelicula .instrumentos-nav {
+            display: flex;
+            gap: 12px;
+            margin: 28px 0;
+            flex-wrap: wrap;
+        }
+
+        .clases-pelicula .instrumento-btn {
+            padding: 12px 24px;
+            border: 1px solid #dcd4e5;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #503477;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .clases-pelicula .instrumento-btn:hover {
+            background: #f1edf5;
+        }
+
+        .clases-pelicula .instrumento-btn.is-active {
+            background: #503477;
+            color: #ffffff;
+            border-color: #503477;
+        }
+
+        .clases-pelicula .instrumento-btn:focus-visible {
+            outline: 2px solid #76549a;
+            outline-offset: 3px;
+        }
+
+        .clases-pelicula [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+
+            .clases-pelicula .instrumentos-nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .clases-pelicula .instrumento-btn {
+                width: 100%;
+            }
+
+        }
+
+    
+
+
+        .clases-pelicula .main-nav .nav-link {
+            text-decoration: none;
+        }
+
+    
+.clases-pelicula { font-weight: 400; min-height: 100vh; }
+.clases-pelicula:not(.portada-page) {
+  font-family: 'Nunito Sans', sans-serif;
+}
+.clases-pelicula:not(.portada-page) * {
+  font-family: inherit;
+}
+.clases-pelicula h1, .clases-pelicula h2, .clases-pelicula h3, .clases-pelicula h4 { font-family: inherit; line-height: 1.25; }
+.clases-pelicula h1 { font-weight: 800; }
+.clases-pelicula h2, .clases-pelicula h3 { font-weight: 700; }
+.clases-pelicula .feature-page { flex: 1; min-width: 0; }
+.clases-pelicula .feature-page > div { min-height: inherit; }
+.clases-pelicula.portada-page .feature-page > div { display:flex; flex-direction:column; min-height:calc(100dvh - 73px); }
+.clases-pelicula .brand { text-decoration: none; }
+@media (max-width: 700px) {
+  .clases-pelicula .header-container {
+    width: 100%;
+    min-height: 0;
+    padding: 12px 12px 12px 52px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .clases-pelicula .main-nav {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .clases-pelicula .main-nav .nav-link {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+}

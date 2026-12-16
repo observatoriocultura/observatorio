@@ -23,6 +23,7 @@
     "d3": "^7.9.2",
     "dayjs": "^1.11.21",
     "dompurify": "^3.4.12",
+    "echarts": "5.6.0",
     "highcharts": "^12.5.0",
     "maplibre-gl": "^6.11.2",
     "marked": "^18.0.7",

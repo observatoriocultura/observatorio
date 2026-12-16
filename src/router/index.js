@@ -53,6 +53,48 @@ import { supabase } from '../lib/supabase'
 
 const routes = [
   {
+    path: '/2026/clases-de-pelicula',
+    component: () => import('../views/2026/clases_de_pelicula/ClasesDePelicula.vue'),
+    children: [
+      {
+        path: '',
+        name: 'Clases de Película Inicio',
+        component: () => import('../views/2026/clases_de_pelicula/ClasesInicio.vue'),
+        meta: { title: 'Clases de Película | Resultados cualitativos' },
+      },
+      {
+        path: 'docentes',
+        name: 'Clases de Película Docentes',
+        component: () => import('../views/2026/clases_de_pelicula/ClasesDocentes.vue'),
+        meta: { title: 'Clases de Película | Docentes' },
+      },
+      {
+        path: 'mediadores',
+        name: 'Clases de Película Mediadores',
+        component: () => import('../views/2026/clases_de_pelicula/ClasesMediadores.vue'),
+        meta: { title: 'Clases de Película | Mediadores' },
+      },
+      {
+        path: 'mediadores/trayectoria',
+        name: 'Clases de Película MediadoresTrayectoria',
+        component: () => import('../views/2026/clases_de_pelicula/ClasesMediadoresTrayectoria.vue'),
+        meta: { title: 'Clases de Película | Trayectoria de mediadores' },
+      },
+      {
+        path: 'estudiantes',
+        name: 'Clases de Película Estudiantes',
+        component: () => import('../views/2026/clases_de_pelicula/ClasesEstudiantes.vue'),
+        meta: { title: 'Clases de Película | Estudiantes' },
+      },
+      {
+        path: 'informacion',
+        name: 'Clases de Película Informacion',
+        component: () => import('../views/2026/clases_de_pelicula/ClasesInformacion.vue'),
+        meta: { title: 'Clases de Película | Información' },
+      },
+    ],
+  },
+  {
     path: '/',
     name: 'Inicio',
     component: HomeView,
