@@ -1,7 +1,7 @@
 <template>
   <div
     class="comite-gcc"
-    :class="{ 'comite-gcc--pai': currentSection.id === 'pai' }"
+    :class="{ 'comite-gcc--pai': ['pai', 'operacion'].includes(currentSection.id) }"
     aria-label="Presentación del Comité de Gestión del Conocimiento Cultural"
   >
     <nav class="gcc-navigation" aria-label="Secciones de la presentación">
@@ -32,6 +32,7 @@ import ComiteGcc02Agenda from './secciones/ComiteGcc02Agenda.vue'
 import ComiteGcc03Invitados from './secciones/ComiteGcc03Invitados.vue'
 import ComiteGcc04Eventos from './secciones/ComiteGcc04Eventos.vue'
 import ComiteGcc05Pai from './secciones/ComiteGcc05Pai.vue'
+import ComiteGcc06Operacion from './secciones/ComiteGcc06Operacion.vue'
 
 const route = useRoute()
 const sections = [
@@ -39,7 +40,8 @@ const sections = [
   { id: 'agenda', number: '02', label: 'Agenda', component: ComiteGcc02Agenda },
   { id: 'invitados', number: '03', label: 'Quórum', component: ComiteGcc03Invitados },
   { id: 'pai', number: '04', label: 'PAI 2026', component: ComiteGcc05Pai },
-  { id: 'eventos', number: '05', label: 'Eventos', component: ComiteGcc04Eventos },
+  { id: 'operacion', number: '05', label: 'Analítica', component: ComiteGcc06Operacion },
+  { id: 'eventos', number: '06', label: 'Eventos', component: ComiteGcc04Eventos },
 ]
 const currentSection = computed(
   () => sections.find((section) => section.id === route.query.seccion) || sections[0],

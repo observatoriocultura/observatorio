@@ -36,6 +36,7 @@ const chapters = [
   },
   {
     title: 'Cómo afinamos el modelo de captura y divulgación',
+    section: 'operacion',
     description: 'Capacidades y aprendizajes en el ciclo de trabajo.',
   },
   {
