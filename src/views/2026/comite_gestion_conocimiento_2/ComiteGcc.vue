@@ -40,6 +40,7 @@ import ComiteGcc11DatosCalleMetodologia from './secciones/ComiteGcc11DatosCalleM
 import ComiteGcc12DatosCalleActivaciones from './secciones/ComiteGcc12DatosCalleActivaciones.vue'
 import ComiteGcc13Publicaciones from './secciones/ComiteGcc13Publicaciones.vue'
 import ComiteGcc14Pai2027 from './secciones/ComiteGcc14Pai2027.vue'
+import ComiteGcc15HallazgosPai from './secciones/ComiteGcc15HallazgosPai.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -60,6 +61,7 @@ const components = {
   dataviz: ComiteGcc09Dataviz,
   conclusiones: ComiteGcc10ConclusionesPai,
   'solicitudes-2027': ComiteGcc14Pai2027,
+  'hallazgos-pai': ComiteGcc15HallazgosPai,
 }
 const sections = slideSections.map((section) => ({
   ...section,

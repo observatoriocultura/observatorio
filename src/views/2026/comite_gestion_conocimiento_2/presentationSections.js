@@ -32,8 +32,10 @@ export const presentationSections = [
     label: 'PAI 2026',
     description: 'Investigaciones y aprendizajes para orientar las decisiones.',
     children: [
+      { id: 'hallazgos-pai', label: 'Hallazgos más significativos' },
       { id: 'pai', label: 'Explorador de Investigaciones' },
-      { id: 'conclusiones', label: 'Conclusiones PAI' },
+      // Cambiar hidden a false para recuperar la vista en la presentación.
+      { id: 'conclusiones', label: 'Conclusiones PAI', hidden: true },
       { id: 'operacion', label: 'Operación de Analítica en 2026' },
       { id: 'dataviz', label: 'Contenidos y Dataviz' },
     ],
@@ -75,7 +77,11 @@ export const navigationSections = [
         ? { ...section, label: 'Solicitudes 2027' }
         : section,
   ),
-]
+].map((section) =>
+  section.children
+    ? { ...section, children: section.children.filter((item) => !item.hidden) }
+    : section,
+)
 
 export const slideSections = navigationSections
   .flatMap((section) => section.children ?? [section])

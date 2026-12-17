@@ -248,9 +248,6 @@
       <p class="gcc-pai__footer">
         Los indicadores superiores muestran el total del PAI. Las líneas filtran la exploración.
         <a :href="sourceUrl" target="_blank" rel="noopener noreferrer">Ver seguimiento ↗</a>
-        <RouterLink :to="{ path: route.path, query: { ...route.query, seccion: 'conclusiones' } }"
-          >Explorar conclusiones →</RouterLink
-        >
         <RouterLink :to="{ path: route.path, query: { ...route.query, seccion: 'dataviz' } }"
           >Productos de visualización de datos →</RouterLink
         >
