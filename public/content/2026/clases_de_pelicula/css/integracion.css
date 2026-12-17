@@ -206,6 +206,9 @@
 
     
 .clases-pelicula { font-weight: 400; min-height: 100vh; }
+.clases-pelicula .site-header {
+  font-family: 'Nunito Sans', sans-serif;
+}
 .clases-pelicula:not(.portada-page) {
   font-family: 'Nunito Sans', sans-serif;
 }
