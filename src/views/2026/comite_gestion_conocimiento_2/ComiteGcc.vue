@@ -36,6 +36,9 @@ import ComiteGcc07DatosCalle from './secciones/ComiteGcc07DatosCalle.vue'
 import ComiteGcc08DatosCalleCifras from './secciones/ComiteGcc08DatosCalleCifras.vue'
 import ComiteGcc09Dataviz from './secciones/ComiteGcc09Dataviz.vue'
 import ComiteGcc10ConclusionesPai from './secciones/ComiteGcc10ConclusionesPai.vue'
+import ComiteGcc11DatosCalleMetodologia from './secciones/ComiteGcc11DatosCalleMetodologia.vue'
+import ComiteGcc12DatosCalleActivaciones from './secciones/ComiteGcc12DatosCalleActivaciones.vue'
+import ComiteGcc13Publicaciones from './secciones/ComiteGcc13Publicaciones.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -46,10 +49,13 @@ const components = {
   agenda: ComiteGcc02Agenda,
   invitados: ComiteGcc03Invitados,
   eventos: ComiteGcc04Eventos,
+  publicaciones: ComiteGcc13Publicaciones,
   pai: ComiteGcc05Pai,
   operacion: ComiteGcc06Operacion,
   'datos-calle': ComiteGcc07DatosCalle,
+  'datos-calle-metodologia': ComiteGcc11DatosCalleMetodologia,
   'datos-calle-cifras': ComiteGcc08DatosCalleCifras,
+  'datos-calle-activaciones': ComiteGcc12DatosCalleActivaciones,
   dataviz: ComiteGcc09Dataviz,
   conclusiones: ComiteGcc10ConclusionesPai,
 }

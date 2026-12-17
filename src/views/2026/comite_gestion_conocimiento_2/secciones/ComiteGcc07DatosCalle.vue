@@ -12,11 +12,8 @@ const imageFailed = ref(false)
 const photos = computed(() => data.value?.fotos ?? [])
 const photo = computed(() => photos.value[index.value] ?? photos.value[0])
 const device = computed(() => photos.value.find((item) => item.archivo === '2026-dalc-a.png'))
-const actions = [
-  { icon: 'bi-bar-chart', title: 'Acercar los datos a la vida cotidiana' },
-  { icon: 'bi-chat-square-text', title: 'Abrir conversaciones y conectar historias' },
-  { icon: 'bi-lightbulb', title: 'Recoger aprendizajes y nuevas preguntas' },
-]
+const axes = computed(() => data.value?.enfoque?.ejes ?? [])
+const sources = computed(() => data.value?.enfoque?.fuentes ?? [])
 function movePhoto(step) {
   if (photos.value.length)
     index.value = (index.value + step + photos.value.length) % photos.value.length
@@ -45,8 +42,8 @@ onBeforeUnmount(() => dialog.value?.close())
         <p class="gcc-calle__eyebrow">¿Qué hicimos? · Datos a la calle</p>
         <h1 id="gcc-calle-title">Datos a la <span>Calle.</span></h1>
       </div>
-      <span class="gcc-calle__page" aria-label="Diapositiva 1 de 2 de Datos a la Calle"
-        >01 / 02</span
+      <span class="gcc-calle__page" aria-label="Diapositiva 2 de 4 de Datos a la Calle"
+        >02 / 04</span
       >
     </header>
 
@@ -58,16 +55,19 @@ onBeforeUnmount(() => dialog.value?.close())
     <template v-else>
       <div class="gcc-calle-intro__body">
         <div class="gcc-calle-intro__copy">
-          <h2>La ciudad tiene datos.<br /><strong>Tú tienes historias.</strong></h2>
+          <h2>Cuatro ejes de investigación.<br /><strong>Un diálogo con la ciudad.</strong></h2>
           <p>
-            Llevamos los datos de Bogotá a espacios cotidianos para ponerlos en conversación con las
-            experiencias de la ciudadanía. Con dispositivos participativos, invitamos a reflexionar,
-            compartir historias y formular nuevas preguntas para la investigación.
+            Enfocamos la estrategia en tres módulos de la Encuesta Bienal de Culturas (EBC) y en los
+            impactos de la transformación digital. Sus hallazgos se convierten en preguntas y
+            dispositivos para conversar con la ciudadanía y recoger sus experiencias.
           </p>
-          <ul>
-            <li v-for="action in actions" :key="action.icon">
-              <i :class="['bi', action.icon]" aria-hidden="true"></i>
-              <span>{{ action.title }}</span>
+          <ul class="gcc-calle-intro__axes" aria-label="Cuatro ejes de investigación">
+            <li v-for="axis in axes" :key="axis.id">
+              <p class="gcc-calle-intro__axis-tag">
+                <i :class="['bi', axis.icono]" aria-hidden="true"></i>{{ axis.sigla }}
+              </p>
+              <h3>{{ axis.titulo }}</h3>
+              <p>{{ axis.descripcion }}</p>
             </li>
           </ul>
         </div>
@@ -131,20 +131,21 @@ onBeforeUnmount(() => dialog.value?.close())
         </div>
       </div>
 
-      <ol class="gcc-calle-intro__ribbon" aria-label="Del dato al aprendizaje">
-        <li
-          v-for="(step, stepIndex) in ['Dato', 'Pregunta', 'Participación', 'Aprendizaje']"
-          :key="step"
-        >
-          <span>{{ step }}</span
-          ><i v-if="stepIndex < 3" class="bi bi-arrow-right" aria-hidden="true"></i>
-        </li>
-      </ol>
       <footer class="gcc-calle__footer">
-        <span>Los datos son el punto de partida. La conversación es lo que sigue.</span>
+        <span class="gcc-calle-intro__sources"
+          >Fuentes:
+          <a
+            v-for="source in sources"
+            :key="source.id"
+            :href="source.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ source.id === 'ebc' ? 'Módulos EBC' : 'Transformación digital' }} ↗</a
+          >
+        </span>
         <RouterLink
-          :to="{ path: route.path, query: { ...route.query, seccion: 'datos-calle-cifras' } }"
-          >Ver el alcance de 2026 →</RouterLink
+          :to="{ path: route.path, query: { ...route.query, seccion: 'datos-calle-activaciones' } }"
+          >Ver las activaciones →</RouterLink
         >
       </footer>
 
@@ -199,13 +200,13 @@ h1 > span {
 }
 .gcc-calle-intro__body {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(1.5rem, 3cqw, 3rem);
+  gap: clamp(1.25rem, 2.5cqw, 2.5rem);
 }
 .gcc-calle-intro__copy h2 {
   margin: 0 0 0.75rem;
-  font-size: clamp(1.25rem, 2.05cqw, 1.875rem);
+  font-size: clamp(1.25rem, 1.8cqw, 1.75rem);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.025em;
@@ -216,34 +217,48 @@ h1 > span {
 }
 .gcc-calle-intro__copy p {
   margin: 0;
-  font-size: clamp(0.9375rem, 1.2cqw, 1.125rem);
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.5;
 }
-.gcc-calle-intro__copy ul {
+.gcc-calle-intro__axes {
   display: grid;
-  gap: 0.6rem;
-  margin: 1rem 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0.85rem 0 0;
   padding: 0;
   list-style: none;
 }
-.gcc-calle-intro__copy li {
-  display: flex;
-  gap: 0.7rem;
-  align-items: center;
-  font-size: 0.875rem;
-  font-weight: 800;
+.gcc-calle-intro__axes li {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid rgb(39 107 83 / 18%);
+  border-radius: 0.65rem;
+  background: rgb(255 255 255 / 45%);
 }
-.gcc-calle-intro__copy li i {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.6rem;
-  background: #f6e4ae;
-  color: #735400;
-  font-size: 1.1rem;
+.gcc-calle-intro__axes h3 {
+  margin: 0.35rem 0;
+  font-size: 1rem;
+  font-weight: 1000;
+  line-height: 1.2;
+}
+.gcc-calle-intro__axes p {
+  font-size: 0.75rem;
+  color: #5a5855;
+  line-height: 1.4;
+}
+.gcc-calle-intro__axes .gcc-calle-intro__axis-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--calle-accent);
+  font-size: 0.6875rem;
+  font-weight: 900;
+}
+.gcc-calle-intro__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 .gcc-calle-intro__gallery {
   position: relative;
@@ -330,28 +345,6 @@ h1 > span {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-.gcc-calle-intro__ribbon {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 0;
-  padding: 0.6rem 1rem;
-  border-radius: 0.6rem;
-  background: #f6e4ae;
-  list-style: none;
-}
-.gcc-calle-intro__ribbon li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex: 1;
-  gap: 1rem;
-  font-size: 0.875rem;
-  font-weight: 900;
-}
-.gcc-calle-intro__ribbon li:last-child {
-  flex: 0;
-}
 .gcc-calle-intro__dialog > img {
   display: block;
   width: 100%;
@@ -362,18 +355,12 @@ h1 > span {
   .gcc-calle-intro__body {
     grid-template-columns: minmax(0, 1fr);
   }
-  .gcc-calle-intro__copy ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .gcc-calle-intro__copy li {
-    align-items: flex-start;
-  }
   .gcc-calle-intro__photo button {
     height: 24rem;
   }
 }
 @container (max-width: 520px) {
-  .gcc-calle-intro__copy ul {
+  .gcc-calle-intro__axes {
     grid-template-columns: minmax(0, 1fr);
   }
   .gcc-calle-intro__gallery {
@@ -387,14 +374,6 @@ h1 > span {
   }
   .gcc-calle-intro__photo button {
     height: 21rem;
-  }
-  .gcc-calle-intro__ribbon {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-  .gcc-calle-intro__ribbon li {
-    font-size: 0.8125rem;
   }
 }
 </style>

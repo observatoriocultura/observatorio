@@ -7,14 +7,24 @@ export const presentationSections = [
     label: '¿Qué hicimos?',
     description: 'Encuentros, divulgación y capacidades del Observatorio durante 2026.',
     children: [
-      { id: 'eventos', label: 'Eventos' },
+      { id: 'eventos', label: 'Espacios clave de difusión' },
+      {
+        id: 'datos-calle-metodologia',
+        label: 'Datos a la calle — Metodología',
+        agendaLabel: 'Datos a la calle',
+      },
       {
         id: 'datos-calle',
         label: 'Datos a la calle — Estrategia',
-        agendaLabel: 'Datos a la calle',
+        agendaHidden: true,
+      },
+      {
+        id: 'datos-calle-activaciones',
+        label: 'Datos a la calle — Activaciones',
+        agendaHidden: true,
       },
       { id: 'datos-calle-cifras', label: 'Datos a la calle — Cifras 2026', agendaHidden: true },
-      { id: 'publicaciones', label: 'Publicaciones', pending: true },
+      { id: 'publicaciones', label: 'Publicaciones' },
       { id: 'operacion', label: 'Operación de Analítica en 2026' },
       { id: 'dataviz', label: 'Contenidos y Dataviz' },
     ],
@@ -40,10 +50,31 @@ export const presentationSections = [
 
 export const agendaSection = { id: 'agenda', label: 'Agenda' }
 
+const activitySection = presentationSections.find((section) => section.id === 'que-hicimos')
+const isDatosCalle = (section) => section.id.startsWith('datos-calle')
+const datosCalleNavigation = {
+  id: 'datos-calle-menu',
+  label: 'Datos a la calle',
+  children: activitySection.children.filter(isDatosCalle).map((section) => ({
+    ...section,
+    label: section.label.replace('Datos a la calle — ', ''),
+  })),
+}
+
 export const navigationSections = [
   presentationSections[0],
   agendaSection,
-  ...presentationSections.slice(1),
+  presentationSections[1],
+  datosCalleNavigation,
+  ...presentationSections.slice(2).map((section) =>
+    section.id === 'que-hicimos'
+      ? {
+          ...section,
+          label: 'Publicaciones y Difusión',
+          children: section.children.filter((item) => !isDatosCalle(item)),
+        }
+      : section,
+  ),
 ]
 
 export const slideSections = navigationSections

@@ -1005,5 +1005,55 @@
       "titulo": "Preguntas al paso",
       "alt": "Dos pizarras participativas de madera en una plaza, con mensajes escritos por la ciudadanía"
     }
-  ]
+  ],
+  "enfoque": {
+    "fecha_consulta": "2026-12-17",
+    "fuentes": [
+      {
+        "id": "ebc",
+        "nombre": "Módulos de la EBC · Glosario del Observatorio",
+        "url": "https://docs.google.com/spreadsheets/d/1WvwyBJbpUZfQo12Krdg4mUYNRFimyeDGlLHhrczQ9t8/edit?gid=452136362#gid=452136362",
+        "rango": "glosario!C52:H54"
+      },
+      {
+        "id": "digital",
+        "nombre": "Impactos de la transformación digital en la cultura",
+        "url": "https://observatoriocultura.github.io/observatorio/#/2026/impactos-transformacion-digital-en-la-cultura"
+      }
+    ],
+    "ejes": [
+      {
+        "id": "leo",
+        "sigla": "EBC · LEO",
+        "titulo": "Lectura, escritura y oralidad",
+        "descripcion": "Hábitos, formatos, motivaciones y barreras para leer, escribir y compartir la palabra.",
+        "icono": "bi-book",
+        "fuente": "ebc"
+      },
+      {
+        "id": "paccp",
+        "sigla": "EBC · PACCP",
+        "titulo": "Prácticas culturales y patrimonio",
+        "descripcion": "Creación, participación, formación y barreras de acceso a las expresiones artísticas, culturales y patrimoniales.",
+        "icono": "bi-palette",
+        "fuente": "ebc"
+      },
+      {
+        "id": "icc",
+        "sigla": "EBC · ICC",
+        "titulo": "Cultura ciudadana y garantía de derechos",
+        "descripcion": "Confianza, convivencia, diversidad y participación para comprender el ejercicio de los derechos.",
+        "icono": "bi-people",
+        "fuente": "ebc"
+      },
+      {
+        "id": "digital",
+        "sigla": "Transformación digital",
+        "titulo": "Impactos de la transformación digital",
+        "descripcion": "Usos digitales, consumo y creación cultural, bienestar, cohesión social y ciudadanía digital.",
+        "icono": "bi-phone",
+        "fuente": "digital"
+      }
+    ]
+  }
 }
