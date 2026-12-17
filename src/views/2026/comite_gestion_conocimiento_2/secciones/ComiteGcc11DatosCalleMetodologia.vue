@@ -179,19 +179,19 @@ const selected = computed(() => steps[active.value - 1])
 }
 .gcc-method__paths {
   fill: none;
-  stroke: #799386;
+  stroke: var(--gcc-green-muted);
   stroke-width: 2;
 }
 .gcc-method__map marker path {
   fill: none;
-  stroke: #799386;
+  stroke: var(--gcc-green-muted);
   stroke-width: 1.5;
 }
 .gcc-method__return {
   stroke-dasharray: 5 7;
 }
 .gcc-method__map text {
-  fill: #576c61;
+  fill: var(--gcc-green-dark);
   font-size: 16px;
   font-weight: 700;
 }
@@ -200,19 +200,19 @@ const selected = computed(() => steps[active.value - 1])
   transform: translate(-50%, -50%);
   width: 8.5%;
   aspect-ratio: 1;
-  border: 1px solid #8bb29c;
+  border: 1px solid var(--gcc-green-border);
   border-radius: 50%;
-  background: #e1eadf;
-  color: #276b53;
+  background: var(--gcc-green-soft);
+  color: var(--gcc-green-dark);
   font: inherit;
   font-size: clamp(1.25rem, 2.4cqw, 2rem);
   font-weight: 1000;
   cursor: pointer;
 }
 .gcc-method__node.is-active {
-  background: #276b53;
+  background: var(--gcc-green-dark);
   color: white;
-  outline: 2px solid #85d59c;
+  outline: 2px solid var(--gcc-green);
   outline-offset: 4px;
 }
 .gcc-method__label {
@@ -279,13 +279,13 @@ const selected = computed(() => steps[active.value - 1])
 }
 .gcc-method__learning {
   margin: 0;
-  color: #276b53;
+  color: var(--gcc-green-dark);
   font-size: 0.8125rem;
   font-weight: 800;
   text-align: center;
 }
 .gcc-method__detail {
-  border-left: 2px solid #85d59c;
+  border-left: 2px solid var(--gcc-green);
   padding: 1rem 0 1rem 1.25rem;
 }
 .gcc-method__detail h2 {
@@ -306,7 +306,7 @@ const selected = computed(() => steps[active.value - 1])
 }
 .gcc-method__detail dt {
   margin-bottom: 0.2rem;
-  color: #276b53;
+  color: var(--gcc-green-dark);
   font-size: 0.6875rem;
   font-weight: 900;
 }

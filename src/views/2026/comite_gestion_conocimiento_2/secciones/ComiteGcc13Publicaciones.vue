@@ -134,7 +134,7 @@ onBeforeUnmount(() => {
 }
 .gcc-books__eyebrow {
   margin: 0 0 0.4rem;
-  color: #276b53;
+  color: var(--gcc-green-dark);
   font-size: 0.75rem;
   font-weight: 900;
 }
@@ -146,7 +146,7 @@ h1 {
   letter-spacing: -0.03em;
 }
 .gcc-books__balance {
-  color: #276b53;
+  color: var(--gcc-green-dark);
   font-size: 0.8125rem;
   font-weight: 800;
 }
@@ -170,7 +170,7 @@ h1 {
   height: clamp(10rem, 27svh, 15rem);
   padding: 0.5rem;
   margin-bottom: 0.9rem;
-  border-bottom: 1px solid rgb(39 107 83 / 18%);
+  border-bottom: 1px solid rgb(var(--gcc-green-dark-rgb) / 18%);
   background: rgb(255 255 255 / 30%);
   border-radius: 0.5rem 0.5rem 0 0;
 }
@@ -192,7 +192,7 @@ h1 {
 }
 .gcc-books__missing i {
   font-size: 2rem;
-  color: #276b53;
+  color: var(--gcc-green-dark);
 }
 h2 {
   margin: 0 0 0.6rem;
@@ -211,7 +211,7 @@ h2 {
 .gcc-books__link {
   margin-top: auto;
   padding-block: 0.4rem;
-  color: #276b53;
+  color: var(--gcc-green-dark);
   font-size: 0.75rem;
   font-weight: 800;
   text-underline-offset: 3px;
@@ -227,22 +227,22 @@ h2 {
   font-size: 0.6875rem;
 }
 .gcc-books__footer a {
-  color: #276b53;
+  color: var(--gcc-green-dark);
   font-weight: 800;
   text-underline-offset: 3px;
 }
 .gcc-books__retry {
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #8bb29c;
+  border: 1px solid var(--gcc-green-border);
   border-radius: 0.4rem;
   background: transparent;
-  color: #276b53;
+  color: var(--gcc-green-dark);
   font: inherit;
   cursor: pointer;
 }
 .gcc-books :is(a, button):focus-visible {
-  outline: 2px solid #276b53;
+  outline: 2px solid var(--gcc-green-dark);
   outline-offset: 3px;
 }
 @container (max-width: 700px) {

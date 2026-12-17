@@ -222,7 +222,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .gcc-conclusions {
-  --conclusions-accent: #276b53;
+  --conclusions-accent: var(--gcc-green-dark);
   --line-color: #703ca5;
   display: flex;
   flex-direction: column;
@@ -301,7 +301,7 @@ h1 {
   position: relative;
   min-width: 0;
   padding: clamp(0.9rem, 1.3cqw, 1.25rem);
-  border: 1px solid rgb(39 107 83 / 15%);
+  border: 1px solid rgb(var(--gcc-green-dark-rgb) / 15%);
   border-radius: 0.75rem;
   background: rgb(255 255 255 / 45%);
 }
@@ -349,8 +349,8 @@ h1 {
 }
 .gcc-conclusions__card--selectable:hover,
 .gcc-conclusions__card--selectable:focus-within {
-  border-color: rgb(39 107 83 / 45%);
-  background: #e9eee5;
+  border-color: rgb(var(--gcc-green-dark-rgb) / 45%);
+  background: var(--gcc-green-soft);
 }
 .gcc-conclusions__select:focus-visible {
   outline: none;
@@ -366,7 +366,7 @@ h1 {
   gap: 0.35rem;
   min-height: 2.75rem;
   padding: 0.45rem 0.75rem;
-  border: 1px solid rgb(39 107 83 / 25%);
+  border: 1px solid rgb(var(--gcc-green-dark-rgb) / 25%);
   border-radius: 0.5rem;
   background: transparent;
   color: var(--conclusions-accent);
@@ -376,7 +376,7 @@ h1 {
   cursor: pointer;
 }
 .gcc-conclusions__button:hover {
-  background: rgb(39 107 83 / 8%);
+  background: rgb(var(--gcc-green-rgb) / 8%);
 }
 .gcc-conclusions__current {
   padding: 0.75rem 0 0 1rem;

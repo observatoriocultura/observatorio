@@ -295,8 +295,8 @@ svg {
   fill: transparent;
 }
 .gcc-bubbles__circle {
-  fill: #e7ebe7;
-  stroke: rgb(39 107 83 / 15%);
+  fill: var(--gcc-green-surface);
+  stroke: rgb(var(--gcc-green-dark-rgb) / 15%);
   stroke-width: 1;
   transition:
     stroke-width 150ms ease,
@@ -354,7 +354,7 @@ text {
 }
 .gcc-bubbles__center circle {
   fill: var(--gcc-background);
-  stroke: rgb(39 107 83 / 22%);
+  stroke: rgb(var(--gcc-green-dark-rgb) / 22%);
   stroke-width: 1.5;
 }
 .gcc-bubbles__center-name {

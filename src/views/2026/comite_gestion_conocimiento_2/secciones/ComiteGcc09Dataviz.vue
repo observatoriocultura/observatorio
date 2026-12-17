@@ -383,7 +383,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .gcc-dataviz {
-  --dv-accent: #276b53;
+  --dv-accent: var(--gcc-green-dark);
   --dv-stage-height: clamp(20rem, calc(100svh - 18rem), 34rem);
   display: flex;
   flex-direction: column;
@@ -425,7 +425,7 @@ h1 {
 }
 .gcc-dataviz__metrics > div {
   padding-left: 0.75rem;
-  border-left: 2px solid #85d59c;
+  border-left: 2px solid var(--gcc-green);
 }
 .gcc-dataviz__metrics dd {
   margin: 0;
@@ -451,16 +451,16 @@ h1 {
   height: var(--dv-stage-height);
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgb(39 107 83 / 16%);
+  border: 1px solid rgb(var(--gcc-green-dark-rgb) / 16%);
   border-radius: 0.85rem;
-  background: #e7ebe7;
+  background: var(--gcc-green-surface);
 }
 .gcc-dataviz__preview-heading {
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.6rem 0.85rem;
-  border-bottom: 1px solid rgb(39 107 83 / 12%);
+  border-bottom: 1px solid rgb(var(--gcc-green-dark-rgb) / 12%);
   color: var(--dv-accent);
   font-size: 0.75rem;
   font-weight: 800;
@@ -494,7 +494,7 @@ h1 {
   right: 0.75rem;
   bottom: 0.75rem;
   padding: 0.35rem 0.6rem;
-  border: 1px solid rgb(39 107 83 / 15%);
+  border: 1px solid rgb(var(--gcc-green-dark-rgb) / 15%);
   border-radius: 0.4rem;
   background: rgb(243 240 235 / 92%);
   color: var(--dv-accent);
@@ -518,7 +518,7 @@ h1 {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #b8c7be transparent;
+  scrollbar-color: var(--gcc-green-border) transparent;
 }
 .gcc-dataviz__tags {
   display: flex;
@@ -529,7 +529,7 @@ h1 {
 .gcc-dataviz__tags > span {
   padding: 0.25rem 0.6rem;
   border-radius: 2rem;
-  background: #e4ede4;
+  background: var(--gcc-green-soft);
   color: var(--dv-accent);
   font-size: 0.6875rem;
   font-weight: 900;
@@ -605,7 +605,7 @@ h2 {
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding: 0.45rem 0.7rem;
-  border: 1px solid rgb(39 107 83 / 25%);
+  border: 1px solid rgb(var(--gcc-green-dark-rgb) / 25%);
   border-radius: 0.5rem;
   background: transparent;
   color: var(--dv-accent);
@@ -615,14 +615,14 @@ h2 {
   cursor: pointer;
 }
 .gcc-dataviz__button:hover {
-  background: rgb(39 107 83 / 8%);
+  background: rgb(var(--gcc-green-rgb) / 8%);
 }
 .gcc-dataviz__button:disabled {
   opacity: 0.5;
   cursor: default;
 }
 .gcc-dataviz__button--play {
-  background: #e4ede4;
+  background: var(--gcc-green-soft);
 }
 .gcc-dataviz__position {
   min-width: 3rem;

@@ -291,9 +291,9 @@ onBeforeUnmount(() => requestController?.abort())
 }
 
 .gcc-invitados__item--present {
-  border-top-color: #bbd4bd;
-  background: #e2eddf;
-  box-shadow: inset 3px 0 #598765;
+  border-top-color: var(--gcc-green-border);
+  background: var(--gcc-green-soft);
+  box-shadow: inset 3px 0 var(--gcc-green);
 }
 
 .gcc-invitados__item--absent {
@@ -327,8 +327,8 @@ onBeforeUnmount(() => requestController?.abort())
 }
 
 .gcc-invitados__attendance-button--yes[aria-pressed='true'] {
-  border-color: #32613f;
-  background: #32613f;
+  border-color: var(--gcc-green-dark);
+  background: var(--gcc-green-dark);
   color: #fff;
 }
 

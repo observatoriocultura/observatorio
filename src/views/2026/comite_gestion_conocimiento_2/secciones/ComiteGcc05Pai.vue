@@ -520,7 +520,7 @@ onBeforeUnmount(() => requestController?.abort())
 
 <style scoped>
 .gcc-pai {
-  --gcc-pai-accent: #276b53;
+  --gcc-pai-accent: var(--gcc-green-dark);
   --gcc-pai-chart-height: clamp(19rem, calc(100svh - 22rem), 31rem);
   min-height: var(--gcc-slide-height, 100svh);
   padding: var(--gcc-slide-padding-y) var(--gcc-slide-padding-x);
@@ -632,8 +632,8 @@ h1 {
   color: white;
 }
 .gcc-pai__legend button[aria-pressed='true'] {
-  border-color: rgb(39 107 83 / 30%);
-  background: rgb(39 107 83 / 7%);
+  border-color: rgb(var(--gcc-green-dark-rgb) / 30%);
+  background: rgb(var(--gcc-green-rgb) / 7%);
 }
 .gcc-pai__dot {
   display: inline-block;
@@ -689,7 +689,7 @@ h1 {
   overscroll-behavior: contain;
   border-left: 2px solid var(--gcc-green);
   scrollbar-width: thin;
-  scrollbar-color: #b8c7be transparent;
+  scrollbar-color: var(--gcc-green-border) transparent;
 }
 .gcc-pai__panel h2 {
   margin: 0 0 0.625rem;

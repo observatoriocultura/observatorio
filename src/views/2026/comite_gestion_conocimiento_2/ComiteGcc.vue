@@ -39,6 +39,7 @@ import ComiteGcc10ConclusionesPai from './secciones/ComiteGcc10ConclusionesPai.v
 import ComiteGcc11DatosCalleMetodologia from './secciones/ComiteGcc11DatosCalleMetodologia.vue'
 import ComiteGcc12DatosCalleActivaciones from './secciones/ComiteGcc12DatosCalleActivaciones.vue'
 import ComiteGcc13Publicaciones from './secciones/ComiteGcc13Publicaciones.vue'
+import ComiteGcc14Pai2027 from './secciones/ComiteGcc14Pai2027.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -58,6 +59,7 @@ const components = {
   'datos-calle-activaciones': ComiteGcc12DatosCalleActivaciones,
   dataviz: ComiteGcc09Dataviz,
   conclusiones: ComiteGcc10ConclusionesPai,
+  'solicitudes-2027': ComiteGcc14Pai2027,
 }
 const sections = slideSections.map((section) => ({
   ...section,
@@ -116,7 +118,16 @@ onBeforeUnmount(() => document.removeEventListener('keydown', navigateWithArrows
   --gcc-background: #f3f0eb;
   --gcc-ink: #434342;
   --gcc-purple: #703ca5;
-  --gcc-green: #85d59c;
+  --gcc-green: #50c878;
+  --gcc-green-rgb: 80 200 120;
+  --gcc-green-dark: #23733f;
+  --gcc-green-dark-rgb: 35 115 63;
+  --gcc-green-deep: #19572f;
+  --gcc-green-strong: #2e8b4f;
+  --gcc-green-soft: #e1f2e6;
+  --gcc-green-surface: #ebf6ee;
+  --gcc-green-border: #93c7a4;
+  --gcc-green-muted: #689d79;
   --gcc-navigation-height: 3rem;
   --gcc-slide-height: calc(100svh - var(--gcc-navigation-height));
   --gcc-slide-padding-x: clamp(1.25rem, 3.2cqw, 3.5rem);

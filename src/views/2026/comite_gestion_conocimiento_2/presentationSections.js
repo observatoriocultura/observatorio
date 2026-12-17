@@ -25,8 +25,6 @@ export const presentationSections = [
       },
       { id: 'datos-calle-cifras', label: 'Datos a la calle — Cifras 2026', agendaHidden: true },
       { id: 'publicaciones', label: 'Publicaciones' },
-      { id: 'operacion', label: 'Operación de Analítica en 2026' },
-      { id: 'dataviz', label: 'Contenidos y Dataviz' },
     ],
   },
   {
@@ -36,15 +34,15 @@ export const presentationSections = [
     children: [
       { id: 'pai', label: 'Explorador de Investigaciones' },
       { id: 'conclusiones', label: 'Conclusiones PAI' },
+      { id: 'operacion', label: 'Operación de Analítica en 2026' },
+      { id: 'dataviz', label: 'Contenidos y Dataviz' },
     ],
   },
   {
     id: 'pai-2027',
     label: 'PAI 2027',
     description: 'Próximas preguntas y necesidades de conocimiento.',
-    children: [
-      { id: 'solicitudes-2027', label: 'Apertura de recepción de solicitudes', pending: true },
-    ],
+    children: [{ id: 'solicitudes-2027', label: 'Apertura de recepción de solicitudes' }],
   },
 ]
 
@@ -73,7 +71,9 @@ export const navigationSections = [
           label: 'Publicaciones y Difusión',
           children: section.children.filter((item) => !isDatosCalle(item)),
         }
-      : section,
+      : section.id === 'pai-2027'
+        ? { ...section, label: 'Solicitudes 2027' }
+        : section,
   ),
 ]
 

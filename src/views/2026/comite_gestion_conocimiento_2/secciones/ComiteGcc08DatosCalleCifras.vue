@@ -317,11 +317,11 @@ onBeforeUnmount(() => dialog.value?.close())
   font-variant-numeric: tabular-nums;
 }
 .gcc-calle-reach__metric--green {
-  background: #e4ede4;
+  background: var(--gcc-green-soft);
 }
 .gcc-calle-reach__metric--green dd,
 .gcc-calle-reach__metric--green i {
-  color: #276b53;
+  color: var(--gcc-green-dark);
 }
 .gcc-calle-reach__metric--yellow {
   background: #f6e4ae;
@@ -406,13 +406,13 @@ onBeforeUnmount(() => dialog.value?.close())
   height: 0.4rem;
   margin-top: 0.4rem;
   border-radius: 1rem;
-  background: rgb(39 107 83 / 8%);
+  background: rgb(var(--gcc-green-rgb) / 8%);
 }
 .gcc-calle-reach__bar > span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #276b53;
+  background: var(--gcc-green);
 }
 .gcc-calle-reach__events li:nth-child(even) .gcc-calle-reach__bar > span {
   background: #b37c00;
@@ -434,7 +434,7 @@ onBeforeUnmount(() => dialog.value?.close())
 .gcc-calle-reach__applications {
   position: relative;
   padding: 0.75rem 1rem;
-  border-left: 2px solid #85d59c;
+  border-left: 2px solid var(--gcc-green);
 }
 .gcc-calle-reach__applications > i {
   position: absolute;
@@ -519,7 +519,7 @@ onBeforeUnmount(() => dialog.value?.close())
 }
 .gcc-calle-reach__detail-layout nav button[aria-pressed='true'] {
   border-color: var(--calle-accent);
-  background: #e4ede4;
+  background: var(--gcc-green-soft);
 }
 .gcc-calle-reach__detail-layout nav small {
   display: block;

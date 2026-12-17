@@ -140,9 +140,9 @@
               v-for="event in orderedEvents"
               :key="event.evento_id"
               :value="event.evento_id"
-              :disabled="event.cantidad_galeria === 0 || !event.fotos.length"
+              :disabled="!event.fotos.length"
             >
-              {{ event.nombre }}{{ event.cantidad_galeria === 0 ? ' · Sin fotografías' : '' }}
+              {{ event.nombre }}{{ !event.fotos.length ? ' · Sin fotografías visibles' : '' }}
             </option>
           </select>
         </div>
@@ -170,6 +170,9 @@ const DATA_URL = import.meta.env.BASE_URL + 'content/2026/comite_gestion_conocim
 const SLIDE_DURATION = 3000
 const eventos = ref([])
 const galeria = ref([])
+const visiblePhotos = computed(() =>
+  galeria.value.filter((photo) => photo.display !== 0 && photo.display !== '0'),
+)
 const slideIndex = ref(0)
 const paused = ref(false)
 const dialogOpen = ref(false)
@@ -187,7 +190,7 @@ const dateFormatter = new Intl.DateTimeFormat('es-CO', {
 const formatDate = (date) => dateFormatter.format(new Date(date + 'T12:00:00Z'))
 const orderedEvents = computed(() => {
   const photos = new Map()
-  for (const photo of galeria.value) {
+  for (const photo of visiblePhotos.value) {
     if (!photos.has(photo.evento_id)) photos.set(photo.evento_id, [])
     photos.get(photo.evento_id).push(photo)
   }
@@ -208,7 +211,7 @@ const eventsById = computed(
 )
 // El recorrido parte exclusivamente de las fotos; no se crean diapositivas para eventos sin imágenes.
 const slides = computed(() => {
-  const playlist = galeria.value
+  const playlist = visiblePhotos.value
     .filter((foto) => eventsById.value.has(foto.evento_id))
     .map((foto) => {
       const evento = eventsById.value.get(foto.evento_id)
@@ -422,8 +425,8 @@ onBeforeUnmount(() => {
   line-height: 1.3;
 }
 .gcc-eventos__category.is-active {
-  border-color: #276b53;
-  background: #276b53;
+  border-color: var(--gcc-green-dark);
+  background: var(--gcc-green-dark);
   color: white;
   font-weight: 900;
 }

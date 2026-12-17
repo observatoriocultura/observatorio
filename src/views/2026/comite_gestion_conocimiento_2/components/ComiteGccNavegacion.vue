@@ -184,10 +184,10 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
 }
 .gcc-navigation__link:hover,
 .gcc-navigation__link.is-active {
-  color: #276b53;
+  color: var(--gcc-green-dark);
 }
 .gcc-navigation__link.is-active {
-  border-bottom-color: #276b53;
+  border-bottom-color: var(--gcc-green);
 }
 .gcc-navigation__link .bi-chevron-down {
   font-size: 0.65rem;
@@ -204,7 +204,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
   max-height: calc(100svh - var(--gcc-navigation-height) - 1.5rem);
   overflow-y: auto;
   padding: 0.4rem;
-  border: 1px solid rgb(39 107 83 / 18%);
+  border: 1px solid rgb(var(--gcc-green-dark-rgb) / 18%);
   border-radius: 0.65rem;
   background: #f8f6f2;
   box-shadow: 0 12px 30px rgb(40 43 38 / 12%);
@@ -224,8 +224,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
 }
 a.gcc-navigation__destination:hover,
 .gcc-navigation__destination.is-current {
-  color: #276b53;
-  background: #e6ede5;
+  color: var(--gcc-green-dark);
+  background: var(--gcc-green-soft);
 }
 .is-pending {
   color: #716c65;
@@ -240,7 +240,7 @@ a.gcc-navigation__destination:hover,
 }
 .gcc-navigation a:focus-visible,
 .gcc-navigation button:focus-visible {
-  outline: 2px solid #276b53;
+  outline: 2px solid var(--gcc-green-dark);
   outline-offset: -3px;
   border-radius: 0.3rem;
 }
@@ -264,7 +264,7 @@ a.gcc-navigation__destination:hover,
     max-height: calc(100svh - var(--gcc-navigation-height) - 1rem);
     overflow-y: auto;
     background: #f8f6f2;
-    border: 1px solid #d5d9cd;
+    border: 1px solid var(--gcc-green-border);
     border-radius: 0.5rem;
     box-shadow: 0 12px 30px rgb(40 43 38 / 12%);
   }
@@ -285,7 +285,7 @@ a.gcc-navigation__destination:hover,
     overflow: visible;
     box-shadow: none;
     border: 0;
-    border-left: 2px solid #85d59c;
+    border-left: 2px solid var(--gcc-green);
     border-radius: 0;
   }
 }

@@ -232,7 +232,7 @@ h1 > span {
 .gcc-calle-intro__axes li {
   min-width: 0;
   padding: 0.75rem;
-  border: 1px solid rgb(39 107 83 / 18%);
+  border: 1px solid rgb(var(--gcc-green-dark-rgb) / 18%);
   border-radius: 0.65rem;
   background: rgb(255 255 255 / 45%);
 }
@@ -278,7 +278,7 @@ h1 > span {
   padding: 0;
   border: 0;
   border-radius: 0.75rem 3rem 0.75rem 0.75rem;
-  background: #e3e6dd;
+  background: var(--gcc-green-soft);
   cursor: zoom-in;
 }
 .gcc-calle-intro__backdrop {

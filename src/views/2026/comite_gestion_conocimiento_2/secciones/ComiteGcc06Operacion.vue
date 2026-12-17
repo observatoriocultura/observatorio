@@ -50,7 +50,7 @@ const metrics = [
     label: 'Encuestas efectivas aplicadas',
     value: 66205,
     icon: 'bi-person-check',
-    color: '#276b53',
+    color: 'var(--gcc-green-dark)',
     featured: true,
     note: 'Personas consultadas',
   },
@@ -68,7 +68,7 @@ const metrics = [
     label: 'Instrumentos de recolección diseñados',
     value: 114,
     icon: 'bi-clipboard-check',
-    color: '#527438',
+    color: 'var(--gcc-green-deep)',
   },
   {
     id: 'conteos',
@@ -82,7 +82,7 @@ const metrics = [
     label: 'Ejercicios de observación de comportamientos ciudadanos',
     value: 5,
     icon: 'bi-eye',
-    color: '#347c70',
+    color: 'var(--gcc-green-strong)',
   },
   {
     id: 'registros',
@@ -137,7 +137,7 @@ onUnmounted(() => {
 
 <style scoped>
 .gcc-operation {
-  --operation-accent: #276b53;
+  --operation-accent: var(--gcc-green-dark);
 
   display: flex;
   flex-direction: column;
@@ -176,7 +176,7 @@ onUnmounted(() => {
   flex-direction: column;
   min-width: 0;
   padding: clamp(1rem, 1.6cqw, 1.5rem);
-  border: 1px solid rgb(39 107 83 / 14%);
+  border: 1px solid rgb(var(--gcc-green-dark-rgb) / 14%);
   border-radius: 1rem;
   background: rgb(255 255 255 / 44%);
 }
@@ -233,7 +233,7 @@ onUnmounted(() => {
 
 .gcc-operation__card--featured {
   grid-column: span 2;
-  background: linear-gradient(115deg, #e4ede4, #f1f2e9);
+  background: linear-gradient(115deg, var(--gcc-green-soft), var(--gcc-green-surface));
 }
 
 .gcc-operation__card--featured dd > span:not(.visually-hidden) {
