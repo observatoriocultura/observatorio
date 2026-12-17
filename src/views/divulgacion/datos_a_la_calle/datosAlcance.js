@@ -22,6 +22,20 @@ function indexById(rows) {
 
 export function summarizeAlcance(eventRows, questionRows, answerRows) {
   const events = indexById(eventRows)
+  // Read the measure by header: its spreadsheet column can move when columns are inserted.
+  const participationYears = ['2025', '2026']
+  const participationsByYear = Object.fromEntries(participationYears.map((year) => [year, null]))
+  for (const event of events.values()) {
+    const year = clean(event['año'])
+    const raw = clean(event.cantidad_participaciones)
+    if (!participationYears.includes(year) || raw === '') continue
+    const count = Number(raw)
+    if (!/^\d+$/.test(raw) || !Number.isSafeInteger(count)) {
+      throw new Error('Hay una cantidad de participaciones no válida.')
+    }
+    participationsByYear[year] = (participationsByYear[year] ?? 0) + count
+  }
+  const participationCounts = Object.values(participationsByYear).filter((count) => count !== null)
   const questions = indexById(questionRows)
   const pairs = new Set()
   const joined = new Map()
@@ -101,6 +115,11 @@ export function summarizeAlcance(eventRows, questionRows, answerRows) {
     repeated.set(q.id, entry)
   }
   return {
+    recordedParticipations: participationCounts.length
+      ? participationCounts.reduce((sum, count) => sum + count, 0)
+      : null,
+    participationsByYear,
+    participationYears,
     events: allEvents,
     measuredEvents: measuredEvents.length,
     questions: new Set(measuredQuestions.map((q) => q.id)).size,
@@ -121,7 +140,14 @@ export async function loadAlcance() {
     fetchGoogleSheetCsv({
       fileId,
       gid: '718213626',
-      requiredHeaders: ['id', 'nombre_evento', 'fecha_inicio', 'fecha_fin', 'año'],
+      requiredHeaders: [
+        'id',
+        'nombre_evento',
+        'fecha_inicio',
+        'fecha_fin',
+        'año',
+        'cantidad_participaciones',
+      ],
     }),
     fetchGoogleSheetCsv({
       fileId,

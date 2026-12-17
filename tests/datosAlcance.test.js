@@ -88,3 +88,38 @@ test('impide publicar sumas duplicadas, referencias rotas y cantidades inválida
   )
   assert.throws(() => summarizeAlcance([...events, events[0]], questions, []), /repetido/)
 })
+
+test('el KPI de participaciones suma eventos de 2025 y 2026 aunque no tengan preguntas cuantificadas', () => {
+  const result = summarizeAlcance(
+    [
+      { id: '1', año: '2025', cantidad_participaciones: '774' },
+      { id: '2', año: '2026', cantidad_participaciones: '803' },
+      { id: '3', año: '2026', cantidad_participaciones: '5824' },
+      { id: '4', año: '2026', cantidad_participaciones: '' },
+      { id: '5', año: '2025', cantidad_participaciones: '0' },
+      { id: '6', año: '2024', cantidad_participaciones: '900' },
+      { id: '7', año: '2027', cantidad_participaciones: '1000' },
+    ],
+    questions,
+    [{ evento_id: '1', pregunta_id: '1', opcion_1: '5' }],
+  )
+  assert.equal(result.recordedParticipations, 7401)
+  assert.deepEqual(result.participationsByYear, { 2025: 774, 2026: 6627 })
+  assert.equal(result.responses, 5)
+  assert.equal(result.measuredEvents, 1)
+})
+
+test('las participaciones faltantes no se convierten en cero y se rechazan cantidades inválidas', () => {
+  assert.equal(summarizeAlcance(events, questions, []).recordedParticipations, null)
+  assert.equal(
+    summarizeAlcance([{ id: '1', año: '2025', cantidad_participaciones: '0' }], [], [])
+      .recordedParticipations,
+    0,
+  )
+  for (const value of ['-1', '2.5', 'texto']) {
+    assert.throws(
+      () => summarizeAlcance([{ id: '1', año: '2025', cantidad_participaciones: value }], [], []),
+      /participaciones no válida/,
+    )
+  }
+})

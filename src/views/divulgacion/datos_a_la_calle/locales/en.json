@@ -211,7 +211,7 @@
     "text014": "Try again",
     "text015": "There are no quantified responses for active questions in the register yet.",
     "text016": "Documented reach",
-    "text017": "These are available responses, including some partial counts. One person may answer several questions: this figure does not represent unique people or individual conversations.",
+    "text017": "Participations add up the quantities recorded for events in 2025 and 2026. The event and question indicators, and the details below, reflect available quantified responses. These are different measures and do not represent unique people.",
     "text018": "Ask, listen, ask again",
     "text019": "ways to open a dialogue",
     "text020": "Event–question combinations with recorded results. The same question can travel to different encounters and gather new perspectives.",
@@ -234,7 +234,9 @@
     "text037": "View the source register",
     "text038": "Last consulted:",
     "text039": "(Bogotá time). This is not the date the data was updated.",
-    "conversation": "a conversation."
+    "conversation": "a conversation.",
+    "participationsLabel": "recorded participations",
+    "participationsNote": "2025–2026 total from the event register."
   },
   "common": {
     "all": "All",

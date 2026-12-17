@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import content from '../../../divulgacion/datos_a_la_calle/locales/es.json'
 import '../styles/datosCalle.css'
@@ -26,6 +26,26 @@ const steps = positions.map(([x, y], index) => ({
   output: text(index * 5 + 5),
 }))
 const selected = computed(() => steps[active.value - 1])
+const isPlaying = ref(true)
+let cycleTimer
+
+function pauseCycle() {
+  clearInterval(cycleTimer)
+  isPlaying.value = false
+}
+function resumeCycle() {
+  clearInterval(cycleTimer)
+  isPlaying.value = true
+  cycleTimer = setInterval(() => {
+    active.value = (active.value % steps.length) + 1
+  }, 4000)
+}
+function selectStep(id) {
+  pauseCycle()
+  active.value = id
+}
+onMounted(resumeCycle)
+onBeforeUnmount(() => clearInterval(cycleTimer))
 </script>
 
 <template>
@@ -43,7 +63,17 @@ const selected = computed(() => steps[active.value - 1])
 
     <div class="gcc-method__workspace">
       <div>
-        <p class="gcc-method__hint">Selecciona una etapa para conocer su lógica.</p>
+        <div class="gcc-method__controls">
+          <p class="gcc-method__hint">Selecciona una etapa para explorar y pausar el ciclo.</p>
+          <button
+            class="gcc-method__playback"
+            type="button"
+            @click="isPlaying ? pauseCycle() : resumeCycle()"
+          >
+            <i :class="isPlaying ? 'bi bi-pause-fill' : 'bi bi-play-fill'" aria-hidden="true"></i>
+            {{ isPlaying ? 'Pausar ciclo' : 'Reanudar ciclo' }}
+          </button>
+        </div>
         <div
           class="gcc-method__map"
           role="group"
@@ -93,7 +123,7 @@ const selected = computed(() => steps[active.value - 1])
               :aria-label="step.id + '. ' + step.title"
               :aria-pressed="active === step.id"
               aria-controls="gcc-method-detail"
-              @click="active = step.id"
+              @click="selectStep(step.id)"
             >
               {{ step.id }}
             </button>
@@ -111,26 +141,28 @@ const selected = computed(() => steps[active.value - 1])
         id="gcc-method-detail"
         class="gcc-method__detail"
         aria-label="Detalle de la etapa seleccionada"
-        aria-live="polite"
+        :aria-live="isPlaying ? 'off' : 'polite'"
         aria-atomic="true"
       >
-        <p class="gcc-calle__eyebrow">Etapa {{ selected.id }} de 6</p>
-        <h2>{{ selected.title }}</h2>
-        <p class="gcc-method__summary">{{ selected.summary }}</p>
-        <dl>
-          <div>
-            <dt>{{ text(42) }}</dt>
-            <dd>{{ selected.input }}</dd>
-          </div>
-          <div>
-            <dt>{{ text(43) }}</dt>
-            <dd>{{ selected.action }}</dd>
-          </div>
-          <div>
-            <dt>{{ text(44) }}</dt>
-            <dd>{{ selected.output }}</dd>
-          </div>
-        </dl>
+        <div :key="selected.id" class="gcc-method__detail-content">
+          <p class="gcc-calle__eyebrow">Etapa {{ selected.id }} de 6</p>
+          <h2>{{ selected.title }}</h2>
+          <p class="gcc-method__summary">{{ selected.summary }}</p>
+          <dl>
+            <div>
+              <dt>{{ text(42) }}</dt>
+              <dd>{{ selected.input }}</dd>
+            </div>
+            <div>
+              <dt>{{ text(43) }}</dt>
+              <dd>{{ selected.action }}</dd>
+            </div>
+            <div>
+              <dt>{{ text(44) }}</dt>
+              <dd>{{ selected.output }}</dd>
+            </div>
+          </dl>
+        </div>
       </section>
     </div>
     <footer class="gcc-calle__footer">
@@ -166,6 +198,49 @@ const selected = computed(() => steps[active.value - 1])
   margin: 0;
   font-size: 0.75rem;
   color: #64615e;
+}
+.gcc-method__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.gcc-method__playback {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--gcc-green-border);
+  border-radius: 0.4rem;
+  background: var(--gcc-green-surface);
+  color: var(--gcc-green-dark);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.gcc-method__playback:hover {
+  background: var(--gcc-green-soft);
+}
+.gcc-method__playback:focus-visible,
+.gcc-method__node:focus-visible {
+  outline: 2px solid var(--gcc-green-dark);
+  outline-offset: 4px;
+}
+.gcc-method__detail-content {
+  animation: gcc-method-detail-enter 300ms ease-out;
+}
+@keyframes gcc-method-detail-enter {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 .gcc-method__map {
   position: relative;
@@ -208,6 +283,10 @@ const selected = computed(() => steps[active.value - 1])
   font-size: clamp(1.25rem, 2.4cqw, 2rem);
   font-weight: 1000;
   cursor: pointer;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    outline-color 250ms ease;
 }
 .gcc-method__node.is-active {
   background: var(--gcc-green-dark);
@@ -354,6 +433,14 @@ const selected = computed(() => steps[active.value - 1])
   }
   .gcc-method__detail {
     padding-left: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gcc-method__detail-content {
+    animation: none;
+  }
+  .gcc-method__node {
+    transition: none;
   }
 }
 </style>

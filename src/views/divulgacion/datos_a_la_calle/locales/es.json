@@ -211,7 +211,7 @@
     "text014": "Volver a intentar",
     "text015": "Aún no hay respuestas cuantificadas para las preguntas activas del registro.",
     "text016": "Alcance documentado",
-    "text017": "Son respuestas disponibles, con algunos conteos parciales. Una persona puede responder varias preguntas: esta cifra no equivale a personas únicas ni a conversaciones individuales.",
+    "text017": "Las participaciones suman las cantidades registradas en eventos de 2025 y 2026. Los indicadores de eventos y preguntas, y el detalle inferior, corresponden a las respuestas cuantificadas disponibles. Son medidas distintas y no equivalen a personas únicas.",
     "text018": "Preguntar, escuchar, volver a preguntar",
     "text019": "maneras de abrir el diálogo",
     "text020": "Combinaciones de evento y pregunta con resultados registrados. Una misma pregunta puede recorrer distintos encuentros y recoger nuevas miradas.",
@@ -234,7 +234,9 @@
     "text037": "Consultar el registro fuente",
     "text038": "Última consulta:",
     "text039": "(hora de Bogotá). No indica la fecha de actualización de los datos.",
-    "conversation": "una conversación."
+    "conversation": "una conversación.",
+    "participationsLabel": "participaciones registradas",
+    "participationsNote": "Acumulado 2025–2026 del registro de eventos."
   },
   "common": {
     "all": "Todas",

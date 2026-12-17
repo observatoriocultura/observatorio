@@ -19,7 +19,11 @@ const consultedAt = computed(() =>
     : '',
 )
 const number = (value) => new Intl.NumberFormat(intlLocale.value).format(value)
-const period = computed(() => data.value?.years.join(' · ') || t('common.register'))
+const period = computed(() =>
+  data.value
+    ? [...new Set([...data.value.years, ...data.value.participationYears])].sort().join(' · ')
+    : t('common.register'),
+)
 const largest = computed(() =>
   Math.max(1, ...(data.value?.events.map((event) => event.total ?? 0) ?? [])),
 )
@@ -29,19 +33,19 @@ const metrics = computed(() =>
         {
           value: data.value.measuredEvents,
           label: t('reach.text001'),
-          note: t('reach.text002'),
+          note: `${t('reach.text002')} (${data.value.years.join('–')})`,
           icon: 'bi-geo-alt',
         },
         {
           value: data.value.questions,
           label: t('reach.text003'),
-          note: t('reach.text004'),
+          note: `${t('reach.text004')} (${data.value.years.join('–')})`,
           icon: 'bi-chat-square-quote',
         },
         {
-          value: data.value.responses,
-          label: t('reach.text005'),
-          note: t('reach.text006'),
+          value: data.value.recordedParticipations,
+          label: t('reach.participationsLabel'),
+          note: t('reach.participationsNote'),
           icon: 'bi-chat-dots',
         },
       ]
@@ -120,7 +124,11 @@ onMounted(refresh)
           {{ t('reach.text014') }} <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
         </button>
       </div>
-      <div v-else-if="!data.measuredEvents" class="reach-state" role="status">
+      <div
+        v-else-if="!data.measuredEvents && data.recordedParticipations === null"
+        class="reach-state"
+        role="status"
+      >
         {{ t('reach.text015') }}
       </div>
       <template v-else>
@@ -136,7 +144,12 @@ onMounted(refresh)
             :class="`metric-${index}`"
           >
             <i :class="['bi', metric.icon]" aria-hidden="true"></i>
-            <p class="metric-number"><DatosContador :value="metric.value" /></p>
+            <p class="metric-number">
+              <DatosContador v-if="metric.value !== null" :value="metric.value" />
+              <span v-else
+                >—<span class="sr-only">{{ t('common.noData') }}</span></span
+              >
+            </p>
             <h3>{{ metric.label }}</h3>
             <p>{{ metric.note }}</p>
           </article>

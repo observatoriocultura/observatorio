@@ -6,6 +6,8 @@ import { number, useDatosCalle } from '../composables/useDatosCalle.js'
 import '../styles/datosCalle.css'
 
 const route = useRoute()
+// Cifra fija del informe 2026; no se calcula a partir de las respuestas por encuentro.
+const participations2026 = 6627
 const { data, summary, loading, error, load } = useDatosCalle()
 const dialog = ref(null)
 const selectedId = ref(null)
@@ -31,8 +33,9 @@ const metrics = computed(() =>
           tone: 'yellow',
         },
         {
-          value: summary.value.responses,
-          label: 'respuestas registradas',
+          value: participations2026,
+          label: 'participaciones de la ciudadanía en 2026',
+          fixed: true,
           icon: 'bi-chat-dots',
           tone: 'blue',
         },
@@ -96,7 +99,10 @@ onBeforeUnmount(() => dialog.value?.close())
           :class="'gcc-calle-reach__metric--' + metric.tone"
         >
           <dt><i :class="['bi', metric.icon]" aria-hidden="true"></i>{{ metric.label }}</dt>
-          <dd><DatosContador :value="metric.value" /></dd>
+          <dd>
+            <template v-if="metric.fixed">{{ number(metric.value) }}</template>
+            <DatosContador v-else :value="metric.value" />
+          </dd>
         </div>
       </dl>
 
@@ -153,20 +159,6 @@ onBeforeUnmount(() => dialog.value?.close())
               preguntas con resultados
             </p>
             <small>Una misma pregunta puede recorrer varios encuentros.</small>
-          </div>
-          <div
-            v-if="
-              summary.conversations?.cantidad_participaciones !== null &&
-              summary.conversations?.cantidad_participaciones !== undefined
-            "
-            class="gcc-calle-reach__conversations"
-          >
-            <p class="gcc-calle__eyebrow">Conversaciones no convencionales</p>
-            <strong
-              ><DatosContador :value="summary.conversations.cantidad_participaciones"
-            /></strong>
-            <p>participaciones registradas</p>
-            <small>Registro independiente del total de respuestas por pregunta.</small>
           </div>
         </aside>
       </div>
@@ -461,24 +453,6 @@ onBeforeUnmount(() => dialog.value?.close())
   color: #64615e;
   font-size: 0.75rem;
   line-height: 1.35;
-}
-.gcc-calle-reach__conversations {
-  padding: 0.9rem 1rem;
-  border: 1px solid rgb(67 67 66 / 10%);
-  border-radius: 0.75rem;
-  background: rgb(255 255 255 / 40%);
-}
-.gcc-calle-reach__conversations > strong {
-  color: #256b83;
-  font-size: clamp(2rem, 3.3cqw, 3rem);
-  font-weight: 1000;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-}
-.gcc-calle-reach__conversations > p:not(.gcc-calle__eyebrow) {
-  margin: 0.2rem 0 0;
-  font-size: 0.875rem;
-  font-weight: 800;
 }
 .gcc-calle-reach__scope {
   display: flex;

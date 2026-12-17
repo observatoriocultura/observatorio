@@ -299,5 +299,33 @@
     "evento_id": 5,
     "consecutivo_letra": "c",
     "display": 1
+  },
+  {
+    "archivo_id": 44,
+    "nombre_archivo": "33-a.jpg",
+    "evento_id": 33,
+    "consecutivo_letra": "a",
+    "display": 1
+  },
+  {
+    "archivo_id": 45,
+    "nombre_archivo": "33-b.jpg",
+    "evento_id": 33,
+    "consecutivo_letra": "b",
+    "display": 1
+  },
+  {
+    "archivo_id": 46,
+    "nombre_archivo": "34-a.jpg",
+    "evento_id": 34,
+    "consecutivo_letra": "a",
+    "display": 1
+  },
+  {
+    "archivo_id": 47,
+    "nombre_archivo": "34-b.jpg",
+    "evento_id": 34,
+    "consecutivo_letra": "b",
+    "display": 1
   }
 ]
