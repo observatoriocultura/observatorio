@@ -1856,8 +1856,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6716508.7009389745,
-        "cantidad_respuestas":5578
+        "suma_factor":894307.7965150455,
+        "cantidad_respuestas":709
     },
     {
         "codigo_variable":"P12_0",
@@ -1876,8 +1876,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6614441.1015382651,
-        "cantidad_respuestas":5477
+        "suma_factor":792240.197114336,
+        "cantidad_respuestas":608
     },
     {
         "codigo_variable":"P12_1",
@@ -1896,8 +1896,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6637041.9215281149,
-        "cantidad_respuestas":5512
+        "suma_factor":814841.0171041861,
+        "cantidad_respuestas":643
     },
     {
         "codigo_variable":"P12_2",
@@ -1916,8 +1916,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6687740.8647338757,
-        "cantidad_respuestas":5571
+        "suma_factor":865539.9603099463,
+        "cantidad_respuestas":702
     },
     {
         "codigo_variable":"P12_3",
@@ -1936,8 +1936,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6720371.4326128801,
-        "cantidad_respuestas":5588
+        "suma_factor":898170.528188951,
+        "cantidad_respuestas":719
     },
     {
         "codigo_variable":"P12_4",
@@ -1953,21 +1953,21 @@
         "codigo_variable":"P12_5",
         "indice_pregunta":62,
         "indice_variable":93,
-        "respuesta":0,
-        "respuesta_v2":"No",
-        "respuesta_number":0.0,
-        "suma_factor":6251334.9775668196,
-        "cantidad_respuestas":5213
-    },
-    {
-        "codigo_variable":"P12_5",
-        "indice_pregunta":62,
-        "indice_variable":93,
         "respuesta":1,
         "respuesta_v2":"Sí",
         "respuesta_number":1.0,
         "suma_factor":511929.7912838247,
         "cantidad_respuestas":409
+    },
+    {
+        "codigo_variable":"P12_5",
+        "indice_pregunta":62,
+        "indice_variable":93,
+        "respuesta":0,
+        "respuesta_v2":"No",
+        "respuesta_number":0.0,
+        "suma_factor":429134.0731428905,
+        "cantidad_respuestas":344
     },
     {
         "codigo_variable":"P12_6",
@@ -1976,8 +1976,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6717579.9449379519,
-        "cantidad_respuestas":5588
+        "suma_factor":895379.0405140228,
+        "cantidad_respuestas":719
     },
     {
         "codigo_variable":"P12_6",
@@ -1996,8 +1996,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6725959.8108696193,
-        "cantidad_respuestas":5591
+        "suma_factor":903758.9064456902,
+        "cantidad_respuestas":722
     },
     {
         "codigo_variable":"P12_7",
@@ -2016,8 +2016,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6737711.0821778458,
-        "cantidad_respuestas":5595
+        "suma_factor":915510.1777539162,
+        "cantidad_respuestas":726
     },
     {
         "codigo_variable":"P12_8",
@@ -2036,8 +2036,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6759041.5083321789,
-        "cantidad_respuestas":5617
+        "suma_factor":936840.6039082496,
+        "cantidad_respuestas":748
     },
     {
         "codigo_variable":"P12_9",
@@ -2056,8 +2056,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6643043.6379388217,
-        "cantidad_respuestas":5524
+        "suma_factor":820842.7335148924,
+        "cantidad_respuestas":655
     },
     {
         "codigo_variable":"P12_10",
@@ -2076,8 +2076,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6680901.7541727191,
-        "cantidad_respuestas":5548
+        "suma_factor":858700.8497487904,
+        "cantidad_respuestas":679
     },
     {
         "codigo_variable":"P12_11",
@@ -2096,8 +2096,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6746828.796972678,
-        "cantidad_respuestas":5613
+        "suma_factor":924627.8925487484,
+        "cantidad_respuestas":744
     },
     {
         "codigo_variable":"P12_12",
@@ -2116,8 +2116,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6741083.8614952713,
-        "cantidad_respuestas":5593
+        "suma_factor":918882.9570713424,
+        "cantidad_respuestas":724
     },
     {
         "codigo_variable":"P12_13",
@@ -2136,8 +2136,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6733773.5170004582,
-        "cantidad_respuestas":5591
+        "suma_factor":911572.612576529,
+        "cantidad_respuestas":722
     },
     {
         "codigo_variable":"P12_14",
@@ -2156,8 +2156,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6720840.7304329816,
-        "cantidad_respuestas":5576
+        "suma_factor":898639.8260090526,
+        "cantidad_respuestas":707
     },
     {
         "codigo_variable":"P12_15",
@@ -4833,7 +4833,7 @@
         "codigo_variable":"P20.1",
         "indice_pregunta":79,
         "indice_variable":153,
-        "respuesta":11,
+        "respuesta":31.0,
         "respuesta_v2":null,
         "respuesta_number":null,
         "suma_factor":339.0067747217,
@@ -4843,7 +4843,7 @@
         "codigo_variable":"P20.1",
         "indice_pregunta":79,
         "indice_variable":153,
-        "respuesta":31.0,
+        "respuesta":11,
         "respuesta_v2":null,
         "respuesta_number":null,
         "suma_factor":339.0067747217,
@@ -4863,7 +4863,7 @@
         "codigo_variable":"P20.1",
         "indice_pregunta":79,
         "indice_variable":153,
-        "respuesta":2,
+        "respuesta":3,
         "respuesta_v2":null,
         "respuesta_number":null,
         "suma_factor":102.4639937651,
@@ -4873,7 +4873,7 @@
         "codigo_variable":"P20.1",
         "indice_pregunta":79,
         "indice_variable":153,
-        "respuesta":3,
+        "respuesta":2,
         "respuesta_v2":null,
         "respuesta_number":null,
         "suma_factor":102.4639937651,
@@ -7336,8 +7336,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6540365.4568501581,
-        "cantidad_respuestas":5441
+        "suma_factor":994268.0458862546,
+        "cantidad_respuestas":841
     },
     {
         "codigo_variable":"P27_2_1",
@@ -7353,16 +7353,6 @@
         "codigo_variable":"P27_2_2",
         "indice_pregunta":92,
         "indice_variable":201,
-        "respuesta":0,
-        "respuesta_v2":"No",
-        "respuesta_number":0.0,
-        "suma_factor":6011896.951539251,
-        "cantidad_respuestas":5015
-    },
-    {
-        "codigo_variable":"P27_2_2",
-        "indice_pregunta":92,
-        "indice_variable":201,
         "respuesta":1,
         "respuesta_v2":"Sí",
         "respuesta_number":1.0,
@@ -7370,14 +7360,14 @@
         "cantidad_respuestas":601
     },
     {
-        "codigo_variable":"P27_2_3",
+        "codigo_variable":"P27_2_2",
         "indice_pregunta":92,
-        "indice_variable":202,
+        "indice_variable":201,
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6039714.896217607,
-        "cantidad_respuestas":5004
+        "suma_factor":465799.5405753475,
+        "cantidad_respuestas":415
     },
     {
         "codigo_variable":"P27_2_3",
@@ -7390,14 +7380,24 @@
         "cantidad_respuestas":612
     },
     {
+        "codigo_variable":"P27_2_3",
+        "indice_pregunta":92,
+        "indice_variable":202,
+        "respuesta":0,
+        "respuesta_v2":"No",
+        "respuesta_number":0.0,
+        "suma_factor":493617.4852537039,
+        "cantidad_respuestas":404
+    },
+    {
         "codigo_variable":"P27_2_4",
         "indice_pregunta":92,
         "indice_variable":203,
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6552125.7714521475,
-        "cantidad_respuestas":5409
+        "suma_factor":1006028.3604882439,
+        "cantidad_respuestas":809
     },
     {
         "codigo_variable":"P27_2_4",
@@ -7416,8 +7416,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6704869.2145626256,
-        "cantidad_respuestas":5565
+        "suma_factor":1158771.8035987224,
+        "cantidad_respuestas":965
     },
     {
         "codigo_variable":"P27_2_5",
@@ -7526,8 +7526,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6718449.7358328775,
-        "cantidad_respuestas":5573
+        "suma_factor":1172352.3248689736,
+        "cantidad_respuestas":973
     },
     {
         "codigo_variable":"P27_6_1",
@@ -7546,8 +7546,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6650591.5740305195,
-        "cantidad_respuestas":5538
+        "suma_factor":1104494.1630666163,
+        "cantidad_respuestas":938
     },
     {
         "codigo_variable":"P27_6_2",
@@ -7566,8 +7566,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6736428.2628854793,
-        "cantidad_respuestas":5591
+        "suma_factor":1190330.8519215763,
+        "cantidad_respuestas":991
     },
     {
         "codigo_variable":"P27_6_3",
@@ -7586,8 +7586,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6731077.3563218741,
-        "cantidad_respuestas":5584
+        "suma_factor":1184979.9453579702,
+        "cantidad_respuestas":984
     },
     {
         "codigo_variable":"P27_6_4",
@@ -7606,8 +7606,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6707352.4756051684,
-        "cantidad_respuestas":5559
+        "suma_factor":1161255.0646412645,
+        "cantidad_respuestas":959
     },
     {
         "codigo_variable":"P27_6_5",
@@ -7626,8 +7626,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6745225.0457251156,
-        "cantidad_respuestas":5589
+        "suma_factor":1199127.6347612119,
+        "cantidad_respuestas":989
     },
     {
         "codigo_variable":"P27_6_6",
@@ -7646,8 +7646,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6725463.7321170829,
-        "cantidad_respuestas":5579
+        "suma_factor":1179366.3211531795,
+        "cantidad_respuestas":979
     },
     {
         "codigo_variable":"P27_6_7",
@@ -7666,8 +7666,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6730502.733363851,
-        "cantidad_respuestas":5577
+        "suma_factor":1184405.3223999476,
+        "cantidad_respuestas":977
     },
     {
         "codigo_variable":"P27_6_8",
@@ -7686,8 +7686,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6736811.7109472677,
-        "cantidad_respuestas":5591
+        "suma_factor":1190714.2999833643,
+        "cantidad_respuestas":991
     },
     {
         "codigo_variable":"P27_6.1.1",
@@ -7706,8 +7706,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6755610.3122957852,
-        "cantidad_respuestas":5606
+        "suma_factor":1209512.9013318815,
+        "cantidad_respuestas":1006
     },
     {
         "codigo_variable":"P27_6.1.2",
@@ -7726,8 +7726,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6755077.8753224136,
-        "cantidad_respuestas":5607
+        "suma_factor":1208980.46435851,
+        "cantidad_respuestas":1007
     },
     {
         "codigo_variable":"P27_6.1.3",
@@ -7746,8 +7746,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6761377.7734339116,
-        "cantidad_respuestas":5613
+        "suma_factor":1215280.3624700084,
+        "cantidad_respuestas":1013
     },
     {
         "codigo_variable":"P27_6.1.4",
@@ -7766,8 +7766,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6733552.2352098161,
-        "cantidad_respuestas":5593
+        "suma_factor":1187454.824245913,
+        "cantidad_respuestas":993
     },
     {
         "codigo_variable":"P27_7_0",
@@ -7786,8 +7786,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6711923.7180747706,
-        "cantidad_respuestas":5570
+        "suma_factor":1165826.3071108677,
+        "cantidad_respuestas":970
     },
     {
         "codigo_variable":"P27_7_1",
@@ -7806,8 +7806,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6733151.2771052141,
-        "cantidad_respuestas":5583
+        "suma_factor":1187053.8661413102,
+        "cantidad_respuestas":983
     },
     {
         "codigo_variable":"P27_7_2",
@@ -7836,8 +7836,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6658061.7150649689,
-        "cantidad_respuestas":5533
+        "suma_factor":1111964.3041010653,
+        "cantidad_respuestas":933
     },
     {
         "codigo_variable":"P27_7_3",
@@ -7856,8 +7856,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6723842.7537323162,
-        "cantidad_respuestas":5579
+        "suma_factor":1177745.342768413,
+        "cantidad_respuestas":979
     },
     {
         "codigo_variable":"P27_7_4",
@@ -7876,8 +7876,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6692466.848104706,
-        "cantidad_respuestas":5555
+        "suma_factor":1146369.4371408029,
+        "cantidad_respuestas":955
     },
     {
         "codigo_variable":"P27_7_5",
@@ -7896,8 +7896,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6754605.0166470883,
-        "cantidad_respuestas":5606
+        "suma_factor":1208507.6056831845,
+        "cantidad_respuestas":1006
     },
     {
         "codigo_variable":"P27_7_6",
@@ -7916,8 +7916,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6736946.1119169053,
-        "cantidad_respuestas":5589
+        "suma_factor":1190848.7009530021,
+        "cantidad_respuestas":989
     },
     {
         "codigo_variable":"P27_7_7",
@@ -18533,7 +18533,7 @@
         "codigo_variable":"P63.1",
         "indice_pregunta":159,
         "indice_variable":505,
-        "respuesta":5,
+        "respuesta":6,
         "respuesta_v2":null,
         "respuesta_number":null,
         "suma_factor":770.8639535475,
@@ -18543,7 +18543,7 @@
         "codigo_variable":"P63.1",
         "indice_pregunta":159,
         "indice_variable":505,
-        "respuesta":6,
+        "respuesta":5,
         "respuesta_v2":null,
         "respuesta_number":null,
         "suma_factor":770.8639535475,
@@ -19893,7 +19893,7 @@
         "codigo_variable":"P72.1",
         "indice_pregunta":171,
         "indice_variable":539,
-        "respuesta":32.0,
+        "respuesta":34.0,
         "respuesta_v2":null,
         "respuesta_number":null,
         "suma_factor":961.734382099,
@@ -19903,7 +19903,7 @@
         "codigo_variable":"P72.1",
         "indice_pregunta":171,
         "indice_variable":539,
-        "respuesta":34.0,
+        "respuesta":32.0,
         "respuesta_v2":null,
         "respuesta_number":null,
         "suma_factor":961.734382099,
@@ -20003,7 +20003,7 @@
         "codigo_variable":"P72.1",
         "indice_pregunta":171,
         "indice_variable":539,
-        "respuesta":39.0,
+        "respuesta":51.0,
         "respuesta_v2":null,
         "respuesta_number":null,
         "suma_factor":1.2413038892,
@@ -20013,7 +20013,7 @@
         "codigo_variable":"P72.1",
         "indice_pregunta":171,
         "indice_variable":539,
-        "respuesta":51.0,
+        "respuesta":39.0,
         "respuesta_v2":null,
         "respuesta_number":null,
         "suma_factor":1.2413038892,
@@ -20816,8 +20816,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6697200.995715091,
-        "cantidad_respuestas":5562
+        "suma_factor":1591434.0221420557,
+        "cantidad_respuestas":1253
     },
     {
         "codigo_variable":"P77_1",
@@ -20836,8 +20836,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6695241.2579623936,
-        "cantidad_respuestas":5547
+        "suma_factor":1589474.284389358,
+        "cantidad_respuestas":1238
     },
     {
         "codigo_variable":"P77_2",
@@ -20856,8 +20856,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6416207.7790493807,
-        "cantidad_respuestas":5331
+        "suma_factor":1310440.8054763447,
+        "cantidad_respuestas":1022
     },
     {
         "codigo_variable":"P77_3",
@@ -20876,8 +20876,8 @@
         "respuesta":0,
         "respuesta_v2":"No",
         "respuesta_number":0.0,
-        "suma_factor":6378380.1585417455,
-        "cantidad_respuestas":5270
+        "suma_factor":1272613.1849687104,
+        "cantidad_respuestas":961
     },
     {
         "codigo_variable":"P77_4",
@@ -22863,61 +22863,11 @@
         "codigo_variable":"D3_1",
         "indice_pregunta":200,
         "indice_variable":593,
-        "respuesta":4,
-        "respuesta_v2":"d. 25 a 35 años",
-        "respuesta_number":4.0,
-        "suma_factor":1517967.9962812916,
-        "cantidad_respuestas":1333
-    },
-    {
-        "codigo_variable":"D3_1",
-        "indice_pregunta":200,
-        "indice_variable":593,
-        "respuesta":5,
-        "respuesta_v2":"e. 36 a 45 años",
-        "respuesta_number":5.0,
-        "suma_factor":1203514.6942984741,
-        "cantidad_respuestas":1333
-    },
-    {
-        "codigo_variable":"D3_1",
-        "indice_pregunta":200,
-        "indice_variable":593,
-        "respuesta":6,
-        "respuesta_v2":"f. 46 a 55 años",
-        "respuesta_number":6.0,
-        "suma_factor":910823.527991969,
-        "cantidad_respuestas":905
-    },
-    {
-        "codigo_variable":"D3_1",
-        "indice_pregunta":200,
-        "indice_variable":593,
-        "respuesta":7,
-        "respuesta_v2":"g. 56 a 65 años",
-        "respuesta_number":7.0,
-        "suma_factor":905100.1751670608,
-        "cantidad_respuestas":765
-    },
-    {
-        "codigo_variable":"D3_1",
-        "indice_pregunta":200,
-        "indice_variable":593,
         "respuesta":3,
         "respuesta_v2":"c. 18 a 24 años",
         "respuesta_number":3.0,
-        "suma_factor":877782.6234550778,
-        "cantidad_respuestas":582
-    },
-    {
-        "codigo_variable":"D3_1",
-        "indice_pregunta":200,
-        "indice_variable":593,
-        "respuesta":8,
-        "respuesta_v2":"h. Mayores de 65 años",
-        "respuesta_number":8.0,
-        "suma_factor":799653.7257915357,
-        "cantidad_respuestas":580
+        "suma_factor":3489065.5058501898,
+        "cantidad_respuestas":3437
     },
     {
         "codigo_variable":"D3_1",
@@ -22926,8 +22876,18 @@
         "respuesta":2,
         "respuesta_v2":"b. 13 a 17 años",
         "respuesta_number":2.0,
-        "suma_factor":548422.0258652352,
-        "cantidad_respuestas":124
+        "suma_factor":1943329.8471082605,
+        "cantidad_respuestas":1152
+    },
+    {
+        "codigo_variable":"D3_1",
+        "indice_pregunta":200,
+        "indice_variable":593,
+        "respuesta":4,
+        "respuesta_v2":"d. 25 a 35 años",
+        "respuesta_number":4.0,
+        "suma_factor":1330869.415892194,
+        "cantidad_respuestas":1033
     },
     {
         "codigo_variable":"D4",

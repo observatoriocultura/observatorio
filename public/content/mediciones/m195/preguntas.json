@@ -1373,7 +1373,7 @@
         "codigo":"P12",
         "etiqueta_1":12,
         "enunciado_1":"Esa(s) actividad(es) artística(s) o creativa(s), ¿Dónde la(s) realiza principalmente?",
-        "instruccion":"Respuesta espontánea",
+        "instruccion":"Quienes respondieron Sí en la pregunta 2",
         "url_imagen":null,
         "palabras_clave":"lugares de práctica artística, espacios culturales, espacio público, hogar, instituciones educativas, espacios de trabajo, centros Crea, programa Nidos, centros filarmónicos, espacios comunitarios",
         "cantidad_variables":16.0,
@@ -3903,7 +3903,7 @@
         "codigo":"P77",
         "etiqueta_1":77,
         "enunciado_1":"Si ve canales de televisión por internet o redes sociales, ¿a través de qué dispositivos lo hace?",
-        "instruccion":null,
+        "instruccion":"(Se toma como base los que respondieron \"Internet\" y \"Redes sociales\" en la pregunta 73)",
         "url_imagen":null,
         "palabras_clave":"dispositivos para ver televisión, televisión por internet, redes sociales, computador, tableta, celular, smartphone, televisor inteligente",
         "cantidad_variables":4.0,
@@ -4224,7 +4224,7 @@
         "dataviz_max":null
     },
     {
-        "num_seccion":9,
+        "num_seccion":8,
         "indice_pregunta":192,
         "num_seccion.1":8,
         "nombre":"Consumo de Canal Capital en redes",
