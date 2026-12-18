@@ -9,6 +9,7 @@
     "cantidad_galeria": 1,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones en espacios no convencionales",
+    "categoria_2": "conversaciones-en-espacios-no-convencionales",
     "notas": "Nombre de carpeta de origen:\n2026_04_15 EBC LEO_Matorral",
     "url_carpeta": "https://drive.google.com/drive/folders/14SZOkmq-QdS4A4mOXvK6YJa8nAoqieKT",
     "url_streaming": ""
@@ -23,6 +24,7 @@
     "cantidad_galeria": 3,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "conversaciones-en-espacios-convencionales",
     "notas": "Nombre de carpeta de origen:\n2026_04_25 Lanzamiento EBC LEO",
     "url_carpeta": "https://drive.google.com/drive/folders/1UIZ1Cnw0r5-_4FH0iEIdHtpq5_Hc2Zku",
     "url_streaming": ""
@@ -37,6 +39,7 @@
     "cantidad_galeria": 1,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "posicionamiento-internaciona-y-nacional",
     "notas": "Nombre de carpeta de origen:\n2026_04_27 LANZAMIENTO LIBRO Y LIBRILLOS",
     "url_carpeta": "https://drive.google.com/drive/folders/1tDVn1aZ40M-RTtfeOINgUY7h6DPajmIf",
     "url_streaming": ""
@@ -48,9 +51,10 @@
     "fecha": "2026-04-30",
     "lugar": "Corferias",
     "equipo": "Sector Cultura",
-    "cantidad_galeria": 4,
+    "cantidad_galeria": 5,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "conversaciones-en-espacios-convencionales",
     "notas": "Nombre de carpeta de origen:\n2026_04_30 Transformación digital_Filbo",
     "url_carpeta": "https://drive.google.com/drive/folders/1hFbYnieZ89Gy0yHAXLBCZSVqGduhPTgH",
     "url_streaming": ""
@@ -65,20 +69,22 @@
     "cantidad_galeria": 3,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "conversaciones-en-espacios-convencionales",
     "notas": "Nombre de carpeta de origen:\n2026_05_07 EBC - Cultura Ciudadana\n\nTransmisión oficial de Cultura En Bogotá: https://www.youtube.com/watch?v=O4yWmYt5tlQ\nTítulo del video: Presentación de resultados Encuesta Bienal de Culturas 2025.\nEmitido en directo el 7 de mayo de 2026. Lugar confirmado en la descripción y la apertura (17:26–18:26).\nSe integra la transmisión al registro existente de la misma fecha y temática, conservando su ID y carpeta de respaldo.",
     "url_carpeta": "https://drive.google.com/drive/folders/146i1NfVomnEEulIhtLZAPgxk8p5qNR7i",
     "url_streaming": "https://www.youtube.com/watch?v=O4yWmYt5tlQ"
   },
   {
     "evento_id": 6,
-    "nombre": "Evento de transformaciones digitales",
-    "descripcion": "",
+    "nombre": "Impacto de Transformaciones digitales en la Cultura",
+    "descripcion": "Presentación de resultados",
     "fecha": "2026-05-15",
     "lugar": "Universidad de Salle",
     "equipo": "Sector Cultura",
     "cantidad_galeria": 2,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "conversaciones-en-espacios-convencionales",
     "notas": "Nombre de carpeta de origen:\n2026_05_15 Evento de Transformaciones digitales - Salle",
     "url_carpeta": "https://drive.google.com/drive/folders/1g5tKvxt_0ZTQKQDXOrgH5opKBHZ44zCD",
     "url_streaming": ""
@@ -93,6 +99,7 @@
     "cantidad_galeria": 1,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones en espacios no convencionales",
+    "categoria_2": "conversaciones-en-espacios-no-convencionales",
     "notas": "Nombre de carpeta de origen:\n2026_05_24 Verbena - LEO - Datos a la calle",
     "url_carpeta": "https://drive.google.com/drive/folders/1PYOTZtYv_gVusm0BuqoJZx2u6gF__xOu",
     "url_streaming": ""
@@ -104,9 +111,10 @@
     "fecha": "2026-05-28",
     "lugar": "Casa Fuego",
     "equipo": "Sector Cultura",
-    "cantidad_galeria": 2,
+    "cantidad_galeria": 3,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones en espacios no convencionales",
+    "categoria_2": "conversaciones-en-espacios-no-convencionales",
     "notas": "Nombre de carpeta de origen:\n2026_05_28 Casa Fuego - TD- Datos a la calle",
     "url_carpeta": "https://drive.google.com/drive/folders/1iyMXIwqAyz90eDBPClOOhGzmbOZMvNrV",
     "url_streaming": ""
@@ -121,6 +129,7 @@
     "cantidad_galeria": 0,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones en espacios no convencionales",
+    "categoria_2": "conversaciones-en-espacios-no-convencionales",
     "notas": "Nombre de carpeta de origen:\n2026_06_25 Casa Fuego - PACCP - Datos a la calle",
     "url_carpeta": "https://drive.google.com/drive/folders/1WYJhIU0LaeukecZD_OdRCSWlUMoRNfum",
     "url_streaming": ""
@@ -135,6 +144,7 @@
     "cantidad_galeria": 3,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones en espacios no convencionales",
+    "categoria_2": "conversaciones-en-espacios-no-convencionales",
     "notas": "Nombre de carpeta de origen:\n2026_06_26 CEFE - Cultura Ciudadana - Datos a la calle",
     "url_carpeta": "https://drive.google.com/drive/folders/1HKcBvV4sxcwO4ZE4Q1Ans74dhgh98MYs",
     "url_streaming": ""
@@ -149,6 +159,7 @@
     "cantidad_galeria": 1,
     "es_datos_a_la_calle": "Sí",
     "categoria_1": "Conversaciones en espacio público",
+    "categoria_2": "datos-a-la-calle",
     "notas": "Nombre de carpeta de origen:\n2026_07_11 Joropo al Parque -Datos a la calle\n\nFuente Datos a la calle: https://docs.google.com/spreadsheets/d/1w9WxJZZiv_udEYXNacoKsks-LVZvXVCG4yY0Sv97uIU/edit?gid=718213626#gid=718213626&range=A17:L17\nID en la fuente: 15; nombre: Joropo al Parque.\nPeriodo registrado en la fuente: 2026-07-11.\nParticipaciones reportadas en la fuente: 123.",
     "url_carpeta": "https://drive.google.com/drive/folders/1WoNhonODdKgfGAmN4Rncsxg_Brpt_mZx\nhttps://drive.google.com/drive/folders/17G_JEea5E86-DRRds2ciydB9EAHJ6jFM",
     "url_streaming": ""
@@ -163,6 +174,7 @@
     "cantidad_galeria": 3,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "espacios-clave-de-difusion",
     "notas": "Nombre de carpeta de origen:\n2026_07_15 Inauguración Encuentro Iberoamericano de Cultura",
     "url_carpeta": "https://drive.google.com/drive/folders/1RU3xaJYZcmmzEMJy6cLUg-_ZyoVGAixp",
     "url_streaming": ""
@@ -177,6 +189,7 @@
     "cantidad_galeria": 1,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "espacios-clave-de-difusion",
     "notas": "Nombre de carpeta de origen:\n2026_07_15 Jornada e inducción y reinducción",
     "url_carpeta": "https://drive.google.com/drive/folders/1FWi3FlTMf1qt1p7UX_qY-YYksWgC_hL3",
     "url_streaming": ""
@@ -191,6 +204,7 @@
     "cantidad_galeria": 1,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "espacios-clave-de-difusion",
     "notas": "Nombre de carpeta de origen:\n2026_07_25 Festival Gabo - Taller Virgilio",
     "url_carpeta": "https://drive.google.com/drive/folders/1OSFAljw6LkBPCMvogJ3Z_vVpRGeyWMce",
     "url_streaming": ""
@@ -205,6 +219,7 @@
     "cantidad_galeria": 2,
     "es_datos_a_la_calle": "Sí",
     "categoria_1": "Conversaciones en espacio público",
+    "categoria_2": "datos-a-la-calle",
     "notas": "Nombre de carpeta de origen:\n2026_08_23 Datos a la calle Vallenato Al Parque\n\nFuente Datos a la calle: https://docs.google.com/spreadsheets/d/1w9WxJZZiv_udEYXNacoKsks-LVZvXVCG4yY0Sv97uIU/edit?gid=718213626#gid=718213626&range=A18:L18\nID en la fuente: 16; nombre: Vallenato al Parque.\nPeriodo registrado en la fuente: 2026-08-22 a 2026-08-23.\nParticipaciones reportadas en la fuente: 138.\nSe conserva 2026-08-23 en fecha, que está dentro del periodo de esta fuente. La fuente también señala discrepancias de fechas en sus insumos.",
     "url_carpeta": "https://drive.google.com/drive/folders/1CyD1B5y_eDmqcjZsLE2gPi0WToyrIW87\nhttps://drive.google.com/drive/folders/1pdKTrR2Ffm_367Uhvhp2GejemDcmk5NP",
     "url_streaming": ""
@@ -219,6 +234,7 @@
     "cantidad_galeria": 2,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones en espacio público",
+    "categoria_2": "espacios-clave-de-difusion",
     "notas": "Nombre de carpeta de origen:\n2026_08_27 Sesión Clases de película - Cinemateca",
     "url_carpeta": "https://drive.google.com/drive/folders/1AOezJQSDdN5W2Na7LWFvYQzuhIw90S7T",
     "url_streaming": ""
@@ -233,6 +249,7 @@
     "cantidad_galeria": 0,
     "es_datos_a_la_calle": "Sí",
     "categoria_1": "Conversaciones en espacio público",
+    "categoria_2": "",
     "notas": "Fuente Datos a la calle: https://docs.google.com/spreadsheets/d/1w9WxJZZiv_udEYXNacoKsks-LVZvXVCG4yY0Sv97uIU/edit?gid=718213626#gid=718213626&range=A19:L19\nID en la fuente: 17; nombre: Jazz al Parque.\nPeriodo registrado en la fuente: 2026-09-12 a 2026-09-13.\nParticipaciones reportadas en la fuente: 0.",
     "url_carpeta": "",
     "url_streaming": ""
@@ -247,6 +264,7 @@
     "cantidad_galeria": 0,
     "es_datos_a_la_calle": "Sí",
     "categoria_1": "Conversaciones en espacio público",
+    "categoria_2": "",
     "notas": "Nombre de carpeta de origen:\n2026_09_14 Datos a la Calle - Cordillera\n\nFuente Datos a la calle: https://docs.google.com/spreadsheets/d/1w9WxJZZiv_udEYXNacoKsks-LVZvXVCG4yY0Sv97uIU/edit?gid=718213626#gid=718213626&range=A20:L20\nID en la fuente: 18; nombre: Festival Cordillera (opcional).\nPeriodo registrado en la fuente: 2026-09-12 a 2026-09-13.\nParticipaciones reportadas en la fuente: 202.\nDiferencia de fechas: la carpeta original indica 2026-09-14 y esta fuente indica 2026-09-12 a 2026-09-13. Se conserva la fecha original en la columna fecha, pendiente de contraste.",
     "url_carpeta": "https://drive.google.com/drive/folders/1_CECB6vqwDDx17JPBg85yXOxkStD8MCi\nhttps://drive.google.com/drive/folders/1B4JvIRenxugA1Buud9AeQnNODo5tP0rn",
     "url_streaming": ""
@@ -261,6 +279,7 @@
     "cantidad_galeria": 0,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "",
     "notas": "Nombre de carpeta de origen:\n2026_09_27 Rendición de cuentas",
     "url_carpeta": "https://drive.google.com/drive/folders/1mZ1kIWPlAEL2ND3ZTdCQH1z71DPTVmeR",
     "url_streaming": ""
@@ -275,6 +294,7 @@
     "cantidad_galeria": 0,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones en espacio público",
+    "categoria_2": "",
     "notas": "Nombre de carpeta de origen:\n2026_10_01_Cuenta Satelite_Datos a la calle - Teatro Nacional",
     "url_carpeta": "https://drive.google.com/drive/folders/1P9lP55If72IpT2DUW7QVBY2HOU02nARF",
     "url_streaming": ""
@@ -289,6 +309,7 @@
     "cantidad_galeria": 0,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones en espacios no convencionales",
+    "categoria_2": "",
     "notas": "Nombre de carpeta de origen:\n2026_10_02_Desayuno EBC LEO - CEFE",
     "url_carpeta": "https://drive.google.com/drive/folders/1wRRtQjiGEY52nZQd-Ql0rlzUWmVLbHLg",
     "url_streaming": ""
@@ -303,6 +324,7 @@
     "cantidad_galeria": 1,
     "es_datos_a_la_calle": "Sí",
     "categoria_1": "Conversaciones en espacio público",
+    "categoria_2": "datos-a-la-calle",
     "notas": "Nombre de carpeta de origen:\n2026_10_11_Datos a la calle Rock Al Parque\n\nFuente Datos a la calle: https://docs.google.com/spreadsheets/d/1w9WxJZZiv_udEYXNacoKsks-LVZvXVCG4yY0Sv97uIU/edit?gid=718213626#gid=718213626&range=A21:L21\nID en la fuente: 19; nombre: Rock al Parque.\nPeriodo registrado en la fuente: 2026-10-10 a 2026-10-12.\nSe conserva 2026-10-11 en fecha, que está dentro del periodo de esta fuente. La fuente señala discrepancias de octubre/noviembre entre sus insumos.",
     "url_carpeta": "https://drive.google.com/drive/folders/1MRkYv_SxBFMHVU4At2ms4vF7ohhLzXY6",
     "url_streaming": ""
@@ -317,6 +339,7 @@
     "cantidad_galeria": 0,
     "es_datos_a_la_calle": "Sí",
     "categoria_1": "Conversaciones en espacio público",
+    "categoria_2": "",
     "notas": "Fuente Datos a la calle: https://docs.google.com/spreadsheets/d/1w9WxJZZiv_udEYXNacoKsks-LVZvXVCG4yY0Sv97uIU/edit?gid=718213626#gid=718213626&range=A22:L22\nID en la fuente: 20; nombre: Hip Hop al Parque.\nPeriodo registrado en la fuente: 2026-10-24 a 2026-10-25.",
     "url_carpeta": "",
     "url_streaming": ""
@@ -331,6 +354,7 @@
     "cantidad_galeria": 0,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "",
     "notas": "Nombre de carpeta de origen:\n2026_10_27 Comité Primario octubre\n2026_10_27_ Comité Primario\nSe consolidan por coincidencia de fecha y nombre; se conservan ambos enlaces de respaldo.",
     "url_carpeta": "https://drive.google.com/drive/folders/119KGfsC58_xgWSrhg2YGiEGjBYRBUU2u\nhttps://drive.google.com/drive/folders/1em9IO4E7tMcAhxMKRu4nhSd3OTxtrJdp",
     "url_streaming": ""
@@ -345,6 +369,7 @@
     "cantidad_galeria": 3,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "conversaciones-en-espacios-convencionales",
     "notas": "Nombre de carpeta de origen:\n2026_10_27_Lanzamiento EBC PACCP - Planetario",
     "url_carpeta": "https://drive.google.com/drive/folders/1tl8Gfxbhhy4VeLr37JD35mPHRR7HW0Q7",
     "url_streaming": ""
@@ -359,6 +384,7 @@
     "cantidad_galeria": 0,
     "es_datos_a_la_calle": "Sí",
     "categoria_1": "Conversaciones en espacio público",
+    "categoria_2": "",
     "notas": "Nombre de carpeta de origen:\n2026_11_28 Datos a la calle_Salsa al Parque\n\nFuente Datos a la calle: https://docs.google.com/spreadsheets/d/1w9WxJZZiv_udEYXNacoKsks-LVZvXVCG4yY0Sv97uIU/edit?gid=718213626#gid=718213626&range=A23:L23\nID en la fuente: 21; nombre: Salsa al Parque.\nPeriodo registrado en la fuente: 2026-11-28 a 2026-11-29.",
     "url_carpeta": "https://drive.google.com/drive/folders/1xie0R_Jw2j4sHThOmz0-1h4AfoueWVLX",
     "url_streaming": ""
@@ -373,6 +399,7 @@
     "cantidad_galeria": 1,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "espacios-clave-de-difusion",
     "notas": "Nombre de carpeta de origen:\n2026_12_11 EBC_LEO_La Vuelta - Biblioteca Virgilio Barco",
     "url_carpeta": "https://drive.google.com/drive/folders/1aQXG-9hcDAd7fr4saQrkWUlfkP6kS3Ht",
     "url_streaming": ""
@@ -387,6 +414,7 @@
     "cantidad_galeria": 1,
     "es_datos_a_la_calle": "Sí",
     "categoria_1": "Conversaciones en espacios no convencionales",
+    "categoria_2": "datos-a-la-calle",
     "notas": "Fuente Datos a la calle: https://docs.google.com/spreadsheets/d/1w9WxJZZiv_udEYXNacoKsks-LVZvXVCG4yY0Sv97uIU/edit?gid=718213626#gid=718213626&range=A24:L24\nID en la fuente: 22; nombre: Conversaciones no convencionales.\nAño registrado: 2026. Sin fecha de inicio o fin; no permite identificar una jornada única.\nParticipaciones reportadas en la fuente: 5824.\nMaterial adicional: https://docs.google.com/presentation/d/1yWtrhJEjzmjCpgraoNbdBjWHfxNlKSTK/edit?usp=drive_web&ouid=107526872733362245480&rtpof=true",
     "url_carpeta": "https://drive.google.com/drive/folders/1w22hU8KyHPZna4HRXp0jM_v9jLPxdfIL",
     "url_streaming": ""
@@ -401,6 +429,7 @@
     "cantidad_galeria": 2,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "espacios-clave-de-difusion",
     "notas": "Primera jornada del Seminario Internacional Cultura, Mente y Acción.\nTítulo en YouTube: Seminario Internacional «Cultura, cognición y cambio social».\nCanal: Cultura En Bogotá. Emitido en directo el 6 de octubre de 2026; lugar confirmado en la descripción.\nLa apertura (16:43–17:03 y 29:06–29:56) confirma la denominación del seminario y su relación con la Semana de la Cultura Ciudadana.\nFuentes: https://www.youtube.com/watch?v=tkrwm1yWICE\nhttps://culturamenteyaccion.framer.website/\nSe registra esta jornada por separado de la del 7 de octubre.",
     "url_carpeta": "",
     "url_streaming": "https://www.youtube.com/watch?v=tkrwm1yWICE"
@@ -415,6 +444,7 @@
     "cantidad_galeria": 2,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "espacios-clave-de-difusion",
     "notas": "Segunda jornada del Seminario Internacional Cultura, Mente y Acción.\nTítulo en YouTube: Día 2 Seminario Internacional «Cultura, cognición y cambio social».\nCanal: Cultura En Bogotá. Emitido en directo el 7 de octubre de 2026; lugar confirmado en la descripción.\nEnlace compartido: https://www.youtube.com/watch?v=ye-0Er7D0V0&t=24279s (inicia en 6:44:39). En url_streaming se conserva el enlace a la transmisión completa.\nReferencias de contenido en la transcripción: cognición y políticas públicas al inicio; cooperación en 2:40:45 y confianza en 3:05:22.\nFuentes: https://www.youtube.com/watch?v=ye-0Er7D0V0\nhttps://culturamenteyaccion.framer.website/\nSe registra esta jornada por separado de la del 6 de octubre.",
     "url_carpeta": "",
     "url_streaming": "https://www.youtube.com/watch?v=ye-0Er7D0V0"
@@ -429,6 +459,7 @@
     "cantidad_galeria": 1,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "posicionamiento-internaciona-y-nacional",
     "notas": "Fuente: descripción compartida por el usuario, apartado 9.2 (2026-08-20).\nParticipación del Observatorio de Cultura.\nEl enlace de streaming inicia en 51:28 (3088 segundos).",
     "url_carpeta": "",
     "url_streaming": "https://www.youtube.com/live/8lwRrcyVeWU?t=3088s"
@@ -443,6 +474,7 @@
     "cantidad_galeria": 2,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "espacios-clave-de-difusion",
     "notas": "Fuente: descripción compartida por el usuario, apartado 7.1 (2026-09-16).\nModalidad: presencial.\nPendientes: equipo, lugar y enlaces de respaldo.",
     "url_carpeta": "https://drive.google.com/drive/folders/1AdEEW0QSgYtgGA_9NAT3R5xsowQvRyUm",
     "url_streaming": ""
@@ -454,23 +486,25 @@
     "fecha": "2026-11-21",
     "lugar": "Manchester",
     "equipo": "Observatorio",
-    "cantidad_galeria": 2,
+    "cantidad_galeria": 3,
     "es_datos_a_la_calle": "No",
     "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "posicionamiento-internaciona-y-nacional",
     "notas": "Fuente: reporte compartido por el usuario: «Beyond Conference Manchester». Pendientes: fecha, edición, modalidad, nombre oficial completo, rol de participación/apoyo, equipo y enlaces de respaldo. No se asigna una fecha por inferencia.",
     "url_carpeta": "",
     "url_streaming": ""
   },
   {
     "evento_id": 34,
-    "nombre": "Evento en Fortaleza — nombre por confirmar",
+    "nombre": "Foro Cultura en Red",
     "descripcion": "La Secretaría y Observatorio invitado por parte de la Secretaria de Cultura del estado de Ceará de Brasil, el Instituto Mirante y el Instituto Dragão Du Mar",
     "fecha": "2026-06-09",
     "lugar": "Fortaleza",
     "equipo": "Observatorio",
-    "cantidad_galeria": 2,
+    "cantidad_galeria": 5,
     "es_datos_a_la_calle": "No",
-    "categoria_1": "",
+    "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "posicionamiento-internaciona-y-nacional",
     "notas": "Fuente: reporte compartido por el usuario: «a lo que fui a Fortaleza». Pendientes: nombre oficial, fecha, modalidad, alcance de la participación/apoyo, equipo, categoría y enlaces. Verificar identidad del evento antes de contabilizarlo como actividad independiente.",
     "url_carpeta": "",
     "url_streaming": ""
@@ -482,9 +516,10 @@
     "fecha": "2026-04-24",
     "lugar": "Medellín",
     "equipo": "Observatorio",
-    "cantidad_galeria": 0,
+    "cantidad_galeria": 1,
     "es_datos_a_la_calle": "No",
-    "categoria_1": "",
+    "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "posicionamiento-internaciona-y-nacional",
     "notas": "Fuente: reporte compartido por el usuario: «a lo que fui a Medellín». Pendientes: nombre oficial, fecha, modalidad, alcance de la participación/apoyo, equipo, categoría y enlaces. Revisar posible coincidencia con el evento_id 32, ponencia «Dinámicas Culturales Frente al Cambio Generacional», cuyo lugar no está registrado. No asumir que son actividades distintas antes de confirmarlo.",
     "url_carpeta": "",
     "url_streaming": ""
@@ -495,11 +530,42 @@
     "descripcion": "Participación y/o apoyo reportado en el curso Ciudades Conectadas con la OEI.",
     "fecha": "",
     "lugar": "",
-    "equipo": "",
+    "equipo": "Sector Cultura",
     "cantidad_galeria": 0,
     "es_datos_a_la_calle": "No",
-    "categoria_1": "",
+    "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "",
     "notas": "Fuente: reporte compartido por el usuario: «El curso ciudades conectadas con la OEI». Pendientes: denominación oficial, edición, fecha o periodo, modalidad, lugar, rol de participación/apoyo, equipo, categoría y enlaces. Se deja la categoría sin asignar hasta confirmar la modalidad.",
+    "url_carpeta": "",
+    "url_streaming": ""
+  },
+  {
+    "evento_id": 37,
+    "nombre": "Red de Observatorios Iberoamericanos",
+    "descripcion": "",
+    "fecha": "2026-11-29",
+    "lugar": "Ciudades de Iberoamérica",
+    "equipo": "Datos a la calle",
+    "cantidad_galeria": 2,
+    "es_datos_a_la_calle": "Sí",
+    "categoria_1": "Conversaciones en espacio público",
+    "categoria_2": "posicionamiento-internaciona-y-nacional",
+    "notas": "",
+    "url_carpeta": "",
+    "url_streaming": ""
+  },
+  {
+    "evento_id": 38,
+    "nombre": "Observatorios Culturales en Iberoamérica",
+    "descripcion": "Publicación de artículo sobre la metodología y estrategias del Observatorio de Cultura de Bogotá",
+    "fecha": "2026-08-10",
+    "lugar": "Iberoamérica",
+    "equipo": "Observatorio",
+    "cantidad_galeria": 1,
+    "es_datos_a_la_calle": "No",
+    "categoria_1": "Conversaciones convencionales",
+    "categoria_2": "posicionamiento-internaciona-y-nacional",
+    "notas": "",
     "url_carpeta": "",
     "url_streaming": ""
   }

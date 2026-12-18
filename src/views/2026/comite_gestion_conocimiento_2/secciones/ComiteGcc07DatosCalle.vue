@@ -55,13 +55,14 @@ onBeforeUnmount(() => dialog.value?.close())
     <template v-else>
       <div class="gcc-calle-intro__body">
         <div class="gcc-calle-intro__copy">
-          <h2>Cuatro ejes de investigación.<br /><strong>Un diálogo con la ciudad.</strong></h2>
+          <h2>Cinco ejes de conversación.<br /><strong>Un diálogo con la ciudad.</strong></h2>
           <p>
             Enfocamos la estrategia en tres módulos de la Encuesta Bienal de Culturas (EBC) y en los
-            impactos de la transformación digital. Sus hallazgos se convierten en preguntas y
-            dispositivos para conversar con la ciudadanía y recoger sus experiencias.
+            impactos de la transformación digital, junto con el orgullo, la cultura y la ciudad a la
+            salida de los festivales Al Parque. Estos temas se convierten en preguntas y dispositivos
+            para conversar con la ciudadanía y recoger sus experiencias.
           </p>
-          <ul class="gcc-calle-intro__axes" aria-label="Cuatro ejes de investigación">
+          <ul class="gcc-calle-intro__axes" :aria-label="axes.length + ' ejes de conversación'">
             <li v-for="axis in axes" :key="axis.id">
               <p class="gcc-calle-intro__axis-tag">
                 <i :class="['bi', axis.icono]" aria-hidden="true"></i>{{ axis.sigla }}
@@ -235,6 +236,9 @@ h1 > span {
   border: 1px solid rgb(var(--gcc-green-dark-rgb) / 18%);
   border-radius: 0.65rem;
   background: rgb(255 255 255 / 45%);
+}
+.gcc-calle-intro__axes li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .gcc-calle-intro__axes h3 {
   margin: 0.35rem 0;

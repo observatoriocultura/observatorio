@@ -2,11 +2,15 @@
   <section
     class="gcc-eventos"
     :class="{ 'gcc-eventos--categories': mostrarCategorias }"
+    :style="colorSeccion ? { '--gcc-event-section-color': colorSeccion } : undefined"
     aria-labelledby="gcc-eventos-titulo"
   >
     <header class="gcc-eventos__heading">
-      <h1 id="gcc-eventos-titulo" class="gcc-eventos__title">{{ titulo }}</h1>
-      <p class="gcc-eventos__subtitle">{{ subtitulo }}</p>
+      <i v-if="icono" class="bi gcc-eventos__section-icon" :class="icono" aria-hidden="true"></i>
+      <div class="gcc-eventos__heading-text">
+        <h1 id="gcc-eventos-titulo" class="gcc-eventos__title">{{ titulo }}</h1>
+        <p class="gcc-eventos__subtitle">{{ subtitulo }}</p>
+      </div>
     </header>
 
     <p v-if="loading" class="gcc-eventos__status" role="status">Cargando eventos…</p>
@@ -156,6 +160,9 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import ComiteGccGaleria from './ComiteGccGaleria.vue'
 
 const props = defineProps({
+  icono: { type: String, default: '' },
+  colorSeccion: { type: String, default: '' },
+  filtroCategoria2: { type: String, default: '' },
   mostrarCategorias: { type: Boolean, default: false },
   titulo: { type: String, default: 'Eventos' },
   subtitulo: { type: String, default: 'La ciudad como interlocutora' },
@@ -195,7 +202,11 @@ const orderedEvents = computed(() => {
     photos.get(photo.evento_id).push(photo)
   }
   return eventos.value
-    .filter((event) => event.es_datos_a_la_calle === props.filtroDatosCalle)
+    .filter((event) =>
+      props.filtroCategoria2
+        ? event.categoria_2 === props.filtroCategoria2
+        : event.es_datos_a_la_calle === props.filtroDatosCalle,
+    )
     .map((event) => ({
       ...event,
       fotos: (photos.get(event.evento_id) || []).sort((a, b) =>
@@ -373,7 +384,20 @@ onBeforeUnmount(() => {
   padding: var(--gcc-slide-padding-y) var(--gcc-slide-padding-x);
 }
 .gcc-eventos__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1rem;
   margin-bottom: var(--gcc-section-gap);
+}
+.gcc-eventos__heading-text {
+  min-width: 0;
+}
+.gcc-eventos__section-icon {
+  flex-shrink: 0;
+  color: var(--gcc-event-section-color, var(--gcc-purple));
+  font-size: clamp(2.5rem, 4.5cqw, 4rem);
+  line-height: 1;
 }
 .gcc-eventos__title {
   margin: 0;
@@ -384,7 +408,7 @@ onBeforeUnmount(() => {
 }
 .gcc-eventos__subtitle {
   margin: 0.3em 0 0;
-  color: var(--gcc-purple);
+  color: var(--gcc-event-section-color, var(--gcc-purple));
   font-size: var(--gcc-subtitle-size);
   font-weight: 900;
   line-height: 1.3;

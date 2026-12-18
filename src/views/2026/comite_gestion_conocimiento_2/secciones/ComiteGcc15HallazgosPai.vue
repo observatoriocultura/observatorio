@@ -13,8 +13,9 @@ ACTUALIZAR LOS HALLAZGOS CUANDO SE COMPLETEN LOS REPORTES:
 2. Consolidar los párrafos de una misma investigación y línea en un hallazgo
    ejecutivo: título breve, idea principal y dos o tres viñetas cortas.
    Conservar las cifras, periodos, población y alcance del reporte.
-   No generar hallazgos para investigaciones sin información ni usar F
-   (html_mostrar) como sustituto de la lectura actualizada de E.
+   No generar hallazgos para investigaciones sin información. Para Sector
+   Cultura, sincronizar los cinco hallazgos de F (html_mostrar), preparados
+   desde E, conservando párrafos y viñetas como texto plano en el JSON.
 3. Reemplazar "hallazgos" en:
    public/content/2026/comite_gestion_conocimiento_2/data/hallazgos_pai.json
    Cada registro contiene exactamente:

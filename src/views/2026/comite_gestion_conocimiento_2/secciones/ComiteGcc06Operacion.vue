@@ -5,6 +5,8 @@
       <h1 id="gcc-operation-title">Operación de Analítica en 2026</h1>
     </header>
 
+    <p v-if="loadError" role="alert">{{ loadError }}</p>
+    <p v-else-if="loading" role="status">Cargando indicadores...</p>
     <div class="gcc-operation__workspace">
       <dl class="gcc-operation__metrics" aria-label="Indicadores de operación de 2026">
         <div
@@ -61,7 +63,7 @@
 </template>
 
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, reactive, ref } from 'vue'
 
 const photoDirectory =
   import.meta.env.BASE_URL +
@@ -78,15 +80,17 @@ onMounted(() => {
   }, 2000)
 })
 
-const sourceUrl =
-  'https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=2102022508#gid=2102022508'
+const sourceUrl = ref('')
+const loading = ref(true)
+const loadError = ref('')
+const controller = new AbortController()
 
-// Datos de la columna 2026 de la hoja operacion_mediciones.
-const metrics = [
+// La presentación se mantiene aquí; los valores se leen del JSON local.
+const metricDefinitions = [
   {
     id: 'encuestas',
+    variable: 'encuestas_efectivas_aplicadas_personas',
     label: 'Encuestas efectivas aplicadas',
-    value: 66205,
     icon: 'bi-person-check',
     color: 'var(--gcc-green-dark)',
     featured: true,
@@ -94,8 +98,8 @@ const metrics = [
   },
   {
     id: 'asistencias',
+    variable: 'asistencias_festivales_al_parque',
     label: 'Asistencias a festivales al parque',
-    value: 872044,
     icon: 'bi-people',
     color: '#256b83',
     featured: true,
@@ -103,35 +107,35 @@ const metrics = [
   },
   {
     id: 'instrumentos',
+    variable: 'encuestas',
     label: 'Instrumentos de recolección diseñados',
-    value: 114,
     icon: 'bi-clipboard-check',
     color: 'var(--gcc-green-deep)',
   },
   {
     id: 'conteos',
+    variable: 'conteos',
     label: 'Operativos de conteo en eventos masivos culturales',
-    value: 8,
     icon: 'bi-123',
     color: '#a45b32',
   },
   {
     id: 'observaciones',
+    variable: 'observaciones',
     label: 'Ejercicios de observación de comportamientos ciudadanos',
-    value: 5,
     icon: 'bi-eye',
     color: 'var(--gcc-green-strong)',
   },
   {
     id: 'registros',
+    variable: 'registros_informacion_recolectada',
     label: 'Registros con información recolectada',
-    value: 1409,
     icon: 'bi-database',
     color: '#546c83',
-    pending: true,
-    note: 'Pendiente de confirmación',
   },
 ]
+
+const metrics = reactive([])
 
 const formatter = new Intl.NumberFormat('es-CO')
 const formatNumber = (value) => formatter.format(value)
@@ -146,7 +150,32 @@ const handleMotionChange = (event) => {
   if (event.matches) finishAnimation()
 }
 
-onMounted(() => {
+onMounted(async () => {
+  try {
+    const response = await fetch(
+      import.meta.env.BASE_URL + 'content/2026/comite_gestion_conocimiento_2/data/operacion_mediciones.json',
+      { signal: controller.signal },
+    )
+    if (!response.ok) throw new Error('No se pudieron cargar los indicadores')
+    const data = await response.json()
+    const indicators = new Map(data.indicadores.map((item) => [item.variable, item]))
+    const loadedMetrics = metricDefinitions.map((metric) => {
+      const indicator = indicators.get(metric.variable)
+      if (!Number.isSafeInteger(indicator?.valor) || indicator.valor < 0) {
+        throw new Error('Indicador ausente o no válido: ' + metric.variable)
+      }
+      return { ...metric, value: indicator.valor, note: indicator.notas || metric.note }
+    })
+    if (controller.signal.aborted) return
+    metrics.push(...loadedMetrics)
+    sourceUrl.value = data.fuente
+    values.value = metrics.map(() => 0)
+  } catch (error) {
+    if (error.name !== 'AbortError') loadError.value = 'No se pudieron cargar los indicadores de operación.'
+    return
+  } finally {
+    loading.value = false
+  }
   motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
   motionPreference.addEventListener('change', handleMotionChange)
   if (motionPreference.matches) {
@@ -168,6 +197,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  controller.abort()
   clearInterval(photoTimer)
   cancelAnimationFrame(frameId)
   motionPreference?.removeEventListener('change', handleMotionChange)

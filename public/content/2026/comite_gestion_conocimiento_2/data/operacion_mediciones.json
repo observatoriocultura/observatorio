@@ -1,0 +1,14 @@
+{
+  "anio": 2026,
+  "fecha_consulta": "2026-12-18",
+  "fuente": "https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=2102022508",
+  "hoja": "operacion_mediciones",
+  "indicadores": [
+    { "variable": "encuestas", "descripcion": "Instrumentos de recolección diseñados", "valor": 114, "notas": "" },
+    { "variable": "encuestas_efectivas_aplicadas_personas", "descripcion": "Encuestas efectivas aplicadas (personas consultadas)", "valor": 66205, "notas": "" },
+    { "variable": "conteos", "descripcion": "Operativos de conteos en eventos masivos culturales", "valor": 8, "notas": "" },
+    { "variable": "observaciones", "descripcion": "Ejercicios de Observación de comportamientos ciudadanos", "valor": 24, "notas": "" },
+    { "variable": "registros_informacion_recolectada", "descripcion": "Registros con información recolectada", "valor": 516, "notas": "Dato de 2026 ya confirmado" },
+    { "variable": "asistencias_festivales_al_parque", "descripcion": "Conteo de personas que ingresan a los festivales al parque", "valor": 872044, "notas": "" }
+  ]
+}

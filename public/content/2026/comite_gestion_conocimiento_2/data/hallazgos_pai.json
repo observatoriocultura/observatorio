@@ -1,50 +1,69 @@
 {
   "anio": 2026,
-  "fecha_consulta": "2026-12-17",
+  "fecha_consulta": "2026-12-18",
   "fuente": {
     "url": "https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=1981862949#gid=1981862949",
     "hoja": "impacto_pai",
-    "columna_origen": "E"
+    "columna_origen": "E",
+    "columnas_por_linea": {
+      "Sector Cultura": "F",
+      "Cultura Ciudadana": "E"
+    }
   },
   "hallazgos": [
     {
       "linea_investigacion": "Sector Cultura",
-      "investigacion": "Grandes eventos · FIAV y Festival Centro",
-      "titulo_hallazgo": "Los festivales movilizan economía y participación cultural",
-      "texto_hallazgo": "El FIAV movilizó actividad económica estimada y ambos festivales generaron una disposición favorable a seguir participando en la oferta cultural de Bogotá.",
+      "investigacion": "Grandes eventos · FIAV,  Festival Centro y Festivales al Parque",
+      "titulo_hallazgo": "Los eventos culturales movilizan economía y nuevos públicos",
+      "texto_hallazgo": "Los eventos culturales atraen nuevos públicos, despiertan el interés por otras experiencias culturales y movilizan la economía de la ciudad a través del consumo de sus asistentes.",
       "lista": [
-        "FIAV: $31.361 millones de actividad económica total estimada y multiplicador 3,07; incluye la inversión inicial, no equivale a rentabilidad financiera.",
-        "Motivación para asistir a otros eventos: 96,9 % en FIAV y 98,1 % en Festival Centro, entre asistentes consultados."
+        "Por cada $100 que gastan los asistentes en un evento, se estiman, en promedio, $33 adicionales de actividad económica en Bogotá, según las mediciones de los Festivales al Parque, el FIAV y el Festival Centro.",
+        "Entre 2024 y 2026, los ocho Festivales al Parque acumularon 2.072.699 asistencias. En este periodo, su convocatoria creció un 46,4%, al pasar de 595.759 a 872.044 asistencias anuales.",
+        "El 69,1% de los asistentes al FIAV y el 62,3% al Festival Centro acudieron por primera vez. Tras la experiencia, el 95,9% y el 99,1%, respectivamente, manifestaron mayor interés en participar en la vida cultural de Bogotá."
       ]
     },
     {
       "linea_investigacion": "Sector Cultura",
-      "investigacion": "Índice de Derechos Culturales",
-      "titulo_hallazgo": "Una referencia para seguir los derechos culturales de Bogotá",
-      "texto_hallazgo": "Los índices permiten seguir los derechos culturales y su relación con el derecho a la ciudad en el marco del Plan de Cultura Bogotá 2038. Ambos resultados se ubican en el rango intermedio de la escala definida.",
+      "investigacion": "Índice de derechos Culturales e Índice de Formación Artística, Cultural y Patrimonial",
+      "titulo_hallazgo": "Los índices revelan retos de participación y acceso a la formación",
+      "texto_hallazgo": "Las primeras mediciones del Plan de Cultura de Bogotá 2038 y del SIDFAC evidencian retos en la participación ciudadana y el acceso a la formación, pese a la alta valoración de sus aportes al desarrollo humano.",
       "lista": [
-        "Índice de Derechos Culturales (IDC): 0,501; Derecho a la Ciudad y Derechos Culturales (DCDC): 0,481.",
-        "Se construyeron 27 indicadores para el IDC y 29 para el DCDC, a partir de cuatro módulos de la EBC."
+        "El Índice de Derechos Culturales alcanzó 0,501 sobre 1. La gobernanza cultural y la participación incidente registraron el menor puntaje (0,389).",
+        "El Índice de Derecho a la Ciudad y Derechos Culturales alcanzó 0,481 sobre 1. El bienestar y el cuidado obtuvieron el mayor puntaje (0,784).",
+        "El Índice de Formación Artística, Cultural y Patrimonial alcanzó 26,8 sobre 100. Solo el 18,2% de la población ha recibido formación alguna vez en su vida. Quienes accedieron valoraron sus aportes al desarrollo humano con 84,0 puntos sobre 100."
       ]
     },
     {
       "linea_investigacion": "Sector Cultura",
-      "investigacion": "Formación artística, cultural y patrimonial",
-      "titulo_hallazgo": "Ampliar el acceso a una formación cuyos aportes se reconocen",
-      "texto_hallazgo": "La ciudad está en el nivel inicial del índice de formación. Quienes reportaron experiencias formativas valoran sus aportes al desarrollo humano: el reto es ampliar las oportunidades de acceso.",
+      "investigacion": "Caracterización de Hacedores de Oficios Artesanales y Teatro de Creación Colectiva",
+      "titulo_hallazgo": "La continuidad de los oficios y el teatro enfrenta incertidumbre económica",
+      "texto_hallazgo": "La continuidad de los oficios artesanales y del teatro de creación colectiva depende, en buena medida, de la capacidad de sus protagonistas para gestionar recursos, combinar fuentes de ingresos y sostener sus procesos creativos en condiciones de incertidumbre económica.",
       "lista": [
-        "Índice de Formación Artística, Cultural y Patrimonial: 26,8 puntos sobre 100.",
-        "Desarrollo humano: 84/100 entre quienes reportaron formación, el 3,1 % de la muestra; no representa al conjunto de Bogotá."
+        "El 93,1% de los hacedores encuestados considera que su oficio es patrimonio cultural de Bogotá. Sin embargo, para el 67,9%, la elaboración y venta de artesanías apenas permite sostener su oficio o resulta insuficiente.",
+        "En el teatro de creación colectiva, algunas agrupaciones recurren a fondos comunes, aportes personales y trabajo no remunerado para mantener sus proyectos.",
+        "Algunos procesos de investigación y creación teatral requieren entre uno y dos años, mientras que determinados estímulos establecen plazos de ejecución de apenas dos o tres meses."
       ]
     },
     {
       "linea_investigacion": "Sector Cultura",
-      "investigacion": "Hacedores de oficios artesanales",
-      "titulo_hallazgo": "Sostener los oficios y transmitir sus saberes son retos centrales",
-      "texto_hallazgo": "La continuidad de los saberes artesanales enfrenta dificultades económicas y una baja participación de personas jóvenes en la población caracterizada.",
+      "investigacion": "Percepción de bibliotecas y consumo audiovisual",
+      "titulo_hallazgo": "Bibliotecas y televisión pública fortalecen diversidad y pertenencia",
+      "texto_hallazgo": "Las bibliotecas públicas son percibidas como espacios de libre expresión, convivencia y respeto por las diferencias. Por su parte, la televisión pública contribuye al reconocimiento de la diversidad y al sentido de pertenencia a la ciudad.",
       "lista": [
-        "Para el 67,9 % de las personas encuestadas, los ingresos apenas sostienen el oficio, lo sostienen parcialmente o no permiten sostenerlo.",
-        "El 63,8 % tiene 46 años o más; el 6,7 %, entre 19 y 30 años."
+        "El 94,7% de las personas usuarias de las bibliotecas considera que puede expresar libremente sus ideas, el 94,6% reconoce que se respeta la diversidad y el 92,5% considera que estos espacios contribuyen a reducir las brechas sociales.",
+        "El 83,5% de quienes conocen Canal Capital considera que su programación les permite identificarse y sentir orgullo por Bogotá. El 84,2% reconoce en sus contenidos la vida cultural de la ciudad, sus barrios y su cotidianidad.",
+        "El 62,5% de quienes conocen Canal Capital y el 63,4% de quienes conocen Eureka consideran que su programación permite reconocer la diversidad de las poblaciones de Bogotá."
+      ]
+    },
+    {
+      "linea_investigacion": "Sector Cultura",
+      "investigacion": "EBC - Prácticas Artísticas, Creativas, Culturales y Patrimoniales - LEO",
+      "titulo_hallazgo": "Las prácticas culturales contribuyen al bienestar y los vínculos sociales",
+      "texto_hallazgo": "Las prácticas artísticas, creativas y culturales se relacionan con el bienestar emocional, el aprendizaje y la construcción de vínculos sociales.",
+      "lista": [
+        "El 78,6% de las personas se siente feliz o muy feliz cuando realiza o asiste a actividades artísticas, culturales o creativas y el 82,2% reconoce que puede expresar emociones a través de su cuerpo.",
+        "El entretenimiento (32,0%) y el interés por aprender cosas nuevas (18,7%) son las principales motivaciones para leer.",
+        "El 65,4% considera que escribir le ayuda a organizar sus ideas y el 94,9% reconoce la oralidad como una forma de construcción de tejido social."
       ]
     },
     {

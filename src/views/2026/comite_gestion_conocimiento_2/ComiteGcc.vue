@@ -42,6 +42,10 @@ import ComiteGcc13Publicaciones from './secciones/ComiteGcc13Publicaciones.vue'
 import ComiteGcc14Pai2027 from './secciones/ComiteGcc14Pai2027.vue'
 import ComiteGcc15HallazgosPai from './secciones/ComiteGcc15HallazgosPai.vue'
 import ComiteGcc16DatoMoviliza from './secciones/ComiteGcc16DatoMoviliza.vue'
+import ComiteGcc17EspaciosConvencionales from './secciones/ComiteGcc17EspaciosConvencionales.vue'
+import ComiteGcc18EspaciosNoConvencionales from './secciones/ComiteGcc18EspaciosNoConvencionales.vue'
+import ComiteGcc19Posicionamiento from './secciones/ComiteGcc19Posicionamiento.vue'
+import ComiteGcc20DatosPantallas from './secciones/ComiteGcc20DatosPantallas.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -52,6 +56,9 @@ const components = {
   agenda: ComiteGcc02Agenda,
   invitados: ComiteGcc03Invitados,
   eventos: ComiteGcc04Eventos,
+  'espacios-convencionales': ComiteGcc17EspaciosConvencionales,
+  'espacios-no-convencionales': ComiteGcc18EspaciosNoConvencionales,
+  posicionamiento: ComiteGcc19Posicionamiento,
   publicaciones: ComiteGcc13Publicaciones,
   pai: ComiteGcc05Pai,
   operacion: ComiteGcc06Operacion,
@@ -64,6 +71,7 @@ const components = {
   'solicitudes-2027': ComiteGcc14Pai2027,
   'hallazgos-pai': ComiteGcc15HallazgosPai,
   'datos-calle-testimonio': ComiteGcc16DatoMoviliza,
+  'datos-calle-pantallas': ComiteGcc20DatosPantallas,
 }
 const sections = slideSections.map((section) => ({
   ...section,

@@ -8,21 +8,27 @@ export const presentationSections = [
     description: 'Encuentros, divulgación y capacidades del Observatorio durante 2026.',
     children: [
       { id: 'eventos', label: 'Espacios clave de difusión' },
+      { id: 'espacios-convencionales', label: 'Espacios convencionales' },
+      { id: 'espacios-no-convencionales', label: 'Espacios no convencionales' },
+      { id: 'posicionamiento', label: 'Posicionamiento nacional e internacional' },
       {
         id: 'datos-calle-metodologia',
         label: 'Datos a la calle — Metodología',
+        // Cambiar hidden a false para recuperar la metodología en la presentación.
+        hidden: true,
         agendaLabel: 'Datos a la calle',
       },
       {
         id: 'datos-calle',
-        label: 'Datos a la calle — Estrategia',
+        label: 'Datos a la calle — Temas de conversación',
         agendaHidden: true,
       },
       {
         id: 'datos-calle-activaciones',
-        label: 'Datos a la calle — Activaciones',
+        label: 'Datos a la calle — Estrategia',
         agendaHidden: true,
       },
+      { id: 'datos-calle-pantallas', label: 'Datos a la calle — Datos en pantallas gigantes' },
       { id: 'datos-calle-cifras', label: 'Datos a la calle — Cifras 2026', agendaHidden: true },
       {
         id: 'datos-calle-testimonio',
