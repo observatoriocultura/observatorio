@@ -4,7 +4,7 @@ import ComiteGccCarruselEventos from '../components/ComiteGccCarruselEventos.vue
 
 <template>
   <ComiteGccCarruselEventos
-    titulo="Activaciones"
+    titulo="Estrategia"
     subtitulo="Datos a la calle · Encuentros y participación ciudadana"
     filtro-datos-calle="Sí"
     mostrar-categorias

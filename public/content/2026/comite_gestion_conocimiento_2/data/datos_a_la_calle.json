@@ -1053,6 +1053,13 @@
         "descripcion": "Usos digitales, consumo y creación cultural, bienestar, cohesión social y ciudadanía digital.",
         "icono": "bi-phone",
         "fuente": "digital"
+      },
+      {
+        "id": "orgullo-cultura-ciudad",
+        "sigla": "Festivales al Parque",
+        "titulo": "Orgullo, cultura y ciudad",
+        "descripcion": "A la salida de los festivales Al Parque, conversamos sobre cómo la experiencia cultural se relaciona con el orgullo por Bogotá y el sentido de pertenencia a la ciudad.",
+        "icono": "bi-heart"
       }
     ]
   }

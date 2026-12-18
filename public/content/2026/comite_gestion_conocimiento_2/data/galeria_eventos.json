@@ -1,28 +1,28 @@
 [
   {
     "archivo_id": 1,
-    "nombre_archivo": "01-a.jpg",
+    "nombre_archivo": "01-a.png",
     "evento_id": 1,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 2,
-    "nombre_archivo": "02-a.jpg",
+    "nombre_archivo": "02-a.jpeg",
     "evento_id": 2,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 3,
-    "nombre_archivo": "02-b.jpg",
+    "nombre_archivo": "02-b.jpeg",
     "evento_id": 2,
     "consecutivo_letra": "b",
     "display": 0
   },
   {
     "archivo_id": 4,
-    "nombre_archivo": "02-c.jpg",
+    "nombre_archivo": "02-c.jpeg",
     "evento_id": 2,
     "consecutivo_letra": "c",
     "display": 1
@@ -64,49 +64,49 @@
   },
   {
     "archivo_id": 10,
-    "nombre_archivo": "05-a.jpg",
+    "nombre_archivo": "05-a.jpeg",
     "evento_id": 5,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 11,
-    "nombre_archivo": "05-b.jpg",
+    "nombre_archivo": "05-b.jpeg",
     "evento_id": 5,
     "consecutivo_letra": "b",
     "display": 1
   },
   {
     "archivo_id": 12,
-    "nombre_archivo": "06-a.jpg",
+    "nombre_archivo": "06-a.jpeg",
     "evento_id": 6,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 13,
-    "nombre_archivo": "06-b.jpg",
+    "nombre_archivo": "06-b.jpeg",
     "evento_id": 6,
     "consecutivo_letra": "b",
     "display": 1
   },
   {
     "archivo_id": 14,
-    "nombre_archivo": "07-a.jpg",
+    "nombre_archivo": "07-a.jpeg",
     "evento_id": 7,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 15,
-    "nombre_archivo": "08-a.jpg",
+    "nombre_archivo": "08-a.jpeg",
     "evento_id": 8,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 16,
-    "nombre_archivo": "08-b.jpg",
+    "nombre_archivo": "08-b.jpeg",
     "evento_id": 8,
     "consecutivo_letra": "b",
     "display": 1
@@ -134,77 +134,77 @@
   },
   {
     "archivo_id": 20,
-    "nombre_archivo": "11-a.jpg",
+    "nombre_archivo": "11-a.jpeg",
     "evento_id": 11,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 21,
-    "nombre_archivo": "12-a.jpg",
+    "nombre_archivo": "12-a.JPG",
     "evento_id": 12,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 22,
-    "nombre_archivo": "12-b.jpg",
+    "nombre_archivo": "12-b.JPG",
     "evento_id": 12,
     "consecutivo_letra": "b",
     "display": 1
   },
   {
     "archivo_id": 23,
-    "nombre_archivo": "12-c.jpg",
+    "nombre_archivo": "12-c.JPG",
     "evento_id": 12,
     "consecutivo_letra": "c",
     "display": 1
   },
   {
     "archivo_id": 24,
-    "nombre_archivo": "13-a.jpg",
+    "nombre_archivo": "13-a.jpeg",
     "evento_id": 13,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 25,
-    "nombre_archivo": "14-a.jpg",
+    "nombre_archivo": "14-a.jpeg",
     "evento_id": 14,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 26,
-    "nombre_archivo": "15-a.jpg",
+    "nombre_archivo": "15-a.jpeg",
     "evento_id": 15,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 27,
-    "nombre_archivo": "15-b.jpg",
+    "nombre_archivo": "15-b.jpeg",
     "evento_id": 15,
     "consecutivo_letra": "b",
     "display": 1
   },
   {
     "archivo_id": 28,
-    "nombre_archivo": "16-a.jpg",
+    "nombre_archivo": "16-a.jpeg",
     "evento_id": 16,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 29,
-    "nombre_archivo": "16-b.jpg",
+    "nombre_archivo": "16-b.jpeg",
     "evento_id": 16,
     "consecutivo_letra": "b",
     "display": 1
   },
   {
     "archivo_id": 30,
-    "nombre_archivo": "21-a.jpg",
+    "nombre_archivo": "21-a.jpeg",
     "evento_id": 21,
     "consecutivo_letra": "a",
     "display": 1
@@ -232,7 +232,7 @@
   },
   {
     "archivo_id": 34,
-    "nombre_archivo": "25-a.jpg",
+    "nombre_archivo": "25-a.jpeg",
     "evento_id": 25,
     "consecutivo_letra": "a",
     "display": 1
@@ -274,14 +274,14 @@
   },
   {
     "archivo_id": 40,
-    "nombre_archivo": "32-a.jpg",
+    "nombre_archivo": "32-a.jpeg",
     "evento_id": 32,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 41,
-    "nombre_archivo": "32-b.jpg",
+    "nombre_archivo": "32-b.jpeg",
     "evento_id": 32,
     "consecutivo_letra": "b",
     "display": 1
@@ -302,30 +302,100 @@
   },
   {
     "archivo_id": 44,
-    "nombre_archivo": "33-a.jpg",
+    "nombre_archivo": "33-a.jpeg",
     "evento_id": 33,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
     "archivo_id": 45,
-    "nombre_archivo": "33-b.jpg",
+    "nombre_archivo": "33-b.jpeg",
     "evento_id": 33,
     "consecutivo_letra": "b",
     "display": 1
   },
   {
     "archivo_id": 46,
-    "nombre_archivo": "34-a.jpg",
+    "nombre_archivo": "34-a.jpeg",
     "evento_id": 34,
+    "consecutivo_letra": "a",
+    "display": 0
+  },
+  {
+    "archivo_id": 47,
+    "nombre_archivo": "34-b.jpeg",
+    "evento_id": 34,
+    "consecutivo_letra": "b",
+    "display": 0
+  },
+  {
+    "archivo_id": 48,
+    "nombre_archivo": "33-c.jpeg",
+    "evento_id": 33,
+    "consecutivo_letra": "c",
+    "display": 1
+  },
+  {
+    "archivo_id": 49,
+    "nombre_archivo": "34-c.jpeg",
+    "evento_id": 34,
+    "consecutivo_letra": "c",
+    "display": 1
+  },
+  {
+    "archivo_id": 50,
+    "nombre_archivo": "34-d.jpeg",
+    "evento_id": 34,
+    "consecutivo_letra": "d",
+    "display": 1
+  },
+  {
+    "archivo_id": 51,
+    "nombre_archivo": "35-a.jpeg",
+    "evento_id": 35,
     "consecutivo_letra": "a",
     "display": 1
   },
   {
-    "archivo_id": 47,
-    "nombre_archivo": "34-b.jpg",
+    "archivo_id": 52,
+    "nombre_archivo": "04-c.jpeg",
+    "evento_id": 4,
+    "consecutivo_letra": "c",
+    "display": 1
+  },
+  {
+    "archivo_id": 53,
+    "nombre_archivo": "08-c.jpeg",
+    "evento_id": 8,
+    "consecutivo_letra": "c",
+    "display": 1
+  },
+  {
+    "archivo_id": 54,
+    "nombre_archivo": "34-e.jpeg",
     "evento_id": 34,
+    "consecutivo_letra": "e",
+    "display": 1
+  },
+  {
+    "archivo_id": 55,
+    "nombre_archivo": "37-a.jpeg",
+    "evento_id": 37,
+    "consecutivo_letra": "a",
+    "display": 1
+  },
+  {
+    "archivo_id": 56,
+    "nombre_archivo": "37-b.jpeg",
+    "evento_id": 37,
     "consecutivo_letra": "b",
+    "display": 1
+  },
+  {
+    "archivo_id": 57,
+    "nombre_archivo": "38-a.jpeg",
+    "evento_id": 38,
+    "consecutivo_letra": "a",
     "display": 1
   }
 ]
