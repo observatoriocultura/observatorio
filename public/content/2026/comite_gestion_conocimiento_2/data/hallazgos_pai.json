@@ -8,6 +8,46 @@
   },
   "hallazgos": [
     {
+      "linea_investigacion": "Sector Cultura",
+      "investigacion": "Grandes eventos · FIAV y Festival Centro",
+      "titulo_hallazgo": "Los festivales movilizan economía y participación cultural",
+      "texto_hallazgo": "El FIAV movilizó actividad económica estimada y ambos festivales generaron una disposición favorable a seguir participando en la oferta cultural de Bogotá.",
+      "lista": [
+        "FIAV: $31.361 millones de actividad económica total estimada y multiplicador 3,07; incluye la inversión inicial, no equivale a rentabilidad financiera.",
+        "Motivación para asistir a otros eventos: 96,9 % en FIAV y 98,1 % en Festival Centro, entre asistentes consultados."
+      ]
+    },
+    {
+      "linea_investigacion": "Sector Cultura",
+      "investigacion": "Índice de Derechos Culturales",
+      "titulo_hallazgo": "Una referencia para seguir los derechos culturales de Bogotá",
+      "texto_hallazgo": "Los índices permiten seguir los derechos culturales y su relación con el derecho a la ciudad en el marco del Plan de Cultura Bogotá 2038. Ambos resultados se ubican en el rango intermedio de la escala definida.",
+      "lista": [
+        "Índice de Derechos Culturales (IDC): 0,501; Derecho a la Ciudad y Derechos Culturales (DCDC): 0,481.",
+        "Se construyeron 27 indicadores para el IDC y 29 para el DCDC, a partir de cuatro módulos de la EBC."
+      ]
+    },
+    {
+      "linea_investigacion": "Sector Cultura",
+      "investigacion": "Formación artística, cultural y patrimonial",
+      "titulo_hallazgo": "Ampliar el acceso a una formación cuyos aportes se reconocen",
+      "texto_hallazgo": "La ciudad está en el nivel inicial del índice de formación. Quienes reportaron experiencias formativas valoran sus aportes al desarrollo humano: el reto es ampliar las oportunidades de acceso.",
+      "lista": [
+        "Índice de Formación Artística, Cultural y Patrimonial: 26,8 puntos sobre 100.",
+        "Desarrollo humano: 84/100 entre quienes reportaron formación, el 3,1 % de la muestra; no representa al conjunto de Bogotá."
+      ]
+    },
+    {
+      "linea_investigacion": "Sector Cultura",
+      "investigacion": "Hacedores de oficios artesanales",
+      "titulo_hallazgo": "Sostener los oficios y transmitir sus saberes son retos centrales",
+      "texto_hallazgo": "La continuidad de los saberes artesanales enfrenta dificultades económicas y una baja participación de personas jóvenes en la población caracterizada.",
+      "lista": [
+        "Para el 67,9 % de las personas encuestadas, los ingresos apenas sostienen el oficio, lo sostienen parcialmente o no permiten sostenerlo.",
+        "El 63,8 % tiene 46 años o más; el 6,7 %, entre 19 y 30 años."
+      ]
+    },
+    {
       "linea_investigacion": "Cultura Ciudadana",
       "investigacion": "Gestión de residuos",
       "titulo_hallazgo": "Cambiar hábitos exige sincronizar la recolección",

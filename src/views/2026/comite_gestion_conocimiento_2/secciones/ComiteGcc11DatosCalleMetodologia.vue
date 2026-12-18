@@ -55,8 +55,8 @@ onBeforeUnmount(() => clearInterval(cycleTimer))
         <p class="gcc-calle__eyebrow">¿Qué hicimos? · Datos a la calle</p>
         <h1 id="gcc-method-title">Intervención y ciclo de aprendizaje</h1>
       </div>
-      <span class="gcc-calle__page" aria-label="Diapositiva 1 de 4 de Datos a la Calle"
-        >01 / 04</span
+      <span class="gcc-calle__page" aria-label="Diapositiva 1 de 5 de Datos a la Calle"
+        >01 / 05</span
       >
     </header>
     <p class="gcc-method__intro">{{ text(34) }}</p>
