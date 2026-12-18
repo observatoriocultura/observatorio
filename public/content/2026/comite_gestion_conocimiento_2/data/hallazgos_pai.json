@@ -1,0 +1,51 @@
+{
+  "anio": 2026,
+  "fecha_consulta": "2026-12-17",
+  "fuente": {
+    "url": "https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=1981862949#gid=1981862949",
+    "hoja": "impacto_pai",
+    "columna_origen": "E"
+  },
+  "hallazgos": [
+    {
+      "linea_investigacion": "Cultura Ciudadana",
+      "investigacion": "Gestión de residuos",
+      "titulo_hallazgo": "Cambiar hábitos exige sincronizar la recolección",
+      "texto_hallazgo": "La responsabilidad percibida no cambió los hábitos de disposición. El desfase entre ciudadanía y operadores, junto con la irregularidad de los avisos, sigue siendo una barrera.",
+      "lista": [
+        "4.494 encuestas pre/post: sin cambios en la frecuencia ni en los lugares de disposición.",
+        "462 avisos en 11 barrios: ninguno combinó constancia, oportunidad y regularidad horaria."
+      ]
+    },
+    {
+      "linea_investigacion": "Cultura Ciudadana",
+      "investigacion": "Convenio TransMilenio",
+      "titulo_hallazgo": "El entorno condiciona la evasión y el orden",
+      "texto_hallazgo": "Los torniquetes, la recarga, la vigilancia y las señales físicas configuran las oportunidades de evasión y la organización de las filas.",
+      "lista": [
+        "Los torniquetes altos cambian la forma de evasión: aparecen modalidades como el 2×1 y el 3×1.",
+        "Un gestor alcanza a unas 90 personas por hora; con congestión extrema, la fila deja de ser viable."
+      ]
+    },
+    {
+      "linea_investigacion": "Cultura Ciudadana",
+      "investigacion": "Salones de Baile",
+      "titulo_hallazgo": "Bailar fortalece vínculos y cuestiona prejuicios",
+      "texto_hallazgo": "Las personas participantes reportan menos soledad y nuevas amistades, junto con una apertura frente a los prejuicios de edad y género.",
+      "lista": [
+        "97,2 % siente que el baile mitiga soledad, tristeza o desánimo; 89,3 % hizo nuevas amistades.",
+        "82,8 % comprendió que no hay límite de edad para bailar; 89,8 % de los hombres asistentes reporta haber roto prejuicios."
+      ]
+    },
+    {
+      "linea_investigacion": "Cultura Ciudadana",
+      "investigacion": "EBC Cultura ciudadana",
+      "titulo_hallazgo": "Más orgullo, pero retos en el cuidado de lo común",
+      "texto_hallazgo": "Crece el orgullo por Bogotá y la confianza cercana, mientras cae la cultura ambiental y persiste la distancia entre los comportamientos que se rechazan y los que se observan.",
+      "lista": [
+        "Orgullo: 68,8 % (+16 puntos porcentuales). Confianza en vecinos: 41,9 %, frente a 27,8 % en otros habitantes.",
+        "El subíndice ambiental pasó de 0,537 en 2021 a 0,377 en 2025; cayó en 13 de 20 localidades."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+/* =====================================================
+   PORTADA — CLASES DE PELÍCULA
+   ===================================================== */
+
+.clases-pelicula.portada-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #f7f6f8;
+    margin: 0;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.clases-pelicula .portada-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.clases-pelicula .portada-container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 70px;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 65px 5%;
+    box-sizing: border-box;
+}
+
+/* TEXTOS DE LA PORTADA */
+
+.clases-pelicula .portada-etiqueta {
+    color: #503477;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 28px;
+}
+
+.clases-pelicula .portada-titulo {
+    color: #351754;
+    font-size: clamp(58px, 7.4vw, 120px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    margin: 0 0 32px;
+}
+
+.clases-pelicula .portada-descripcion {
+    color: #706b77;
+    font-size: clamp(18px, 1.6vw, 23px);
+    line-height: 1.7;
+    max-width: 650px;
+    margin: 0 0 36px;
+}
+
+/* BOTÓN EXPLORAR RESULTADOS */
+
+.clases-pelicula .portada-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 16px 26px;
+    background: #351754;
+    color: #ffffff;
+    border-radius: 32px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.clases-pelicula .portada-boton:hover {
+    background: #503477;
+    transform: translateY(-2px);
+}
+
+.clases-pelicula .portada-boton:focus-visible {
+    outline: 2px solid #76549a;
+    outline-offset: 4px;
+}
+
+/* COMPOSICIÓN DE CÍRCULOS */
+
+.clases-pelicula .portada-visual {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.clases-pelicula .portada-circulo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    box-sizing: border-box;
+    border: 1px solid #d5cfdd;
+}
+
+.clases-pelicula .portada-circulo-exterior {
+    width: 100%;
+    height: 100%;
+}
+
+.clases-pelicula .portada-circulo-medio {
+    width: 76%;
+    height: 76%;
+}
+
+.clases-pelicula .portada-circulo-interior {
+    width: 50%;
+    height: 50%;
+    border-color: #e8c74f;
+}
+
+/* TEXTO CENTRAL DE LOS CÍRCULOS */
+
+.clases-pelicula .portada-conceptos {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    font-size: clamp(13px, 1.3vw, 18px);
+    font-weight: 700;
+    line-height: 1.65;
+}
+
+.clases-pelicula .portada-conceptos span {
+    display: block;
+}
+
+.clases-pelicula .portada-experiencia {
+    color: #351754;
+}
+
+.clases-pelicula .portada-aprendizaje {
+    color: #76549a;
+}
+
+.clases-pelicula .portada-transformacion {
+    color: #706b77;
+}
+
+/* IDENTIDAD INSTITUCIONAL */
+
+/* Mismos márgenes para encabezado y pie de página */
+
+.clases-pelicula .portada-page .header-container,
+.clases-pelicula .portada-page .institutional-footer-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: 5%;
+    padding-right: 5%;
+    box-sizing: border-box;
+}
+
+.clases-pelicula .portada-page .logo-bogota {
+    width: 90px;
+    height: auto;
+}
+
+.clases-pelicula .portada-page .institutional-footer {
+    margin-top: 0;
+    padding: 18px 0;
+    background: #ffffff;
+    border-top: 1px solid #e5e3e7;
+}
+
+.clases-pelicula .portada-page .logo-observatorio {
+    width: 220px;
+    height: auto;
+}
+
+.clases-pelicula .portada-page .secretaria-logo {
+    color: #171717;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: right;
+}
+
+/* =====================================================
+   DISEÑO RESPONSIVO
+   ===================================================== */
+
+@media (max-width: 1100px) {
+
+    .clases-pelicula .portada-container {
+        gap: 40px;
+    }
+
+    .clases-pelicula .portada-titulo {
+        font-size: clamp(54px, 7.5vw, 90px);
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .clases-pelicula .portada-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 50px 6%;
+    }
+
+    .clases-pelicula .portada-titulo {
+        font-size: clamp(60px, 10vw, 95px);
+    }
+
+    .clases-pelicula .portada-visual {
+        max-width: 380px;
+    }
+
+    .clases-pelicula .portada-conceptos {
+        font-size: 15px;
+    }
+
+    .clases-pelicula .portada-page .header-container {
+        flex-wrap: wrap;
+    }
+
+    .clases-pelicula .portada-page .main-nav {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .clases-pelicula .portada-container {
+        gap: 35px;
+        padding: 40px 6%;
+    }
+
+    .clases-pelicula .portada-titulo {
+        font-size: clamp(48px, 12vw, 72px);
+        margin-bottom: 24px;
+    }
+
+    .clases-pelicula .portada-descripcion {
+        font-size: 17px;
+    }
+
+    .clases-pelicula .portada-etiqueta {
+        font-size: 11px;
+        margin-bottom: 20px;
+    }
+
+    .clases-pelicula .portada-visual {
+        max-width: 290px;
+    }
+
+    .clases-pelicula .portada-conceptos {
+        font-size: 13px;
+    }
+
+    .clases-pelicula .portada-page .logo-bogota {
+        width: 68px;
+    }
+
+    .clases-pelicula .portada-page .logo-observatorio {
+        width: 180px;
+    }
+
+    .clases-pelicula .portada-page .secretaria-logo {
+        font-size: 12px;
+        text-align: center;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .clases-pelicula .portada-boton {
+        transition: none;
+    }
+
+    .clases-pelicula .portada-boton:hover {
+        transform: none;
+    }
+
+}
+

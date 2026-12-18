@@ -2,9 +2,17 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { fetchGoogleSheetCsv } from '../../../utils/googleSheets'
+import AvisosResiduosBarrios from './AvisosResiduosBarrios.vue'
 import AvisosResiduosDataviz from './AvisosResiduosDataviz.vue'
 import AvisosResiduosMenu from './AvisosResiduosMenu.vue'
+import AvisosResiduosPorBarrio from './AvisosResiduosPorBarrio.vue'
 import AvisosResiduosTablas from './AvisosResiduosTablas.vue'
+import {
+  isBarrioInSeguimiento,
+  sheetDateToIso,
+  summarizeAvisosByBarrio,
+  summarizeAvisosByBarrioAndMonth,
+} from './avisosResiduos.js'
 
 const SHEET_FILE_ID = '12EEkpPWrmgc7V-x69DpasVG78rojksTu8J_dUotTEjY'
 const route = useRoute()
@@ -35,21 +43,11 @@ const dateTo = ref('')
 
 const currentTab = computed(() => {
   const tab = route.query.tab
-  return ['calendario', 'tablas'].includes(tab) ? tab : 'calendario'
+  return ['por-barrio', 'calendario', 'tablas'].includes(tab) ? tab : 'barrios'
 })
 
 const avisosDataset = computed(() => datasets.value.find((dataset) => dataset.id === 'avisos'))
-
-const sheetDateToIso = (value) => {
-  const match = String(value ?? '')
-    .trim()
-    .match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
-
-  if (!match) return ''
-
-  const [, day, month, year] = match
-  return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
-}
+const barriosDataset = computed(() => datasets.value.find((dataset) => dataset.id === 'barrios'))
 
 const avisosDateBounds = computed(() => {
   const dates = avisosDataset.value.rows
@@ -72,12 +70,18 @@ const filteredAvisos = computed(() => {
     const date = sheetDateToIso(row.fecha)
 
     return (
-      date &&
-      (!dateFrom.value || date >= dateFrom.value) &&
-      (!dateTo.value || date <= dateTo.value)
+      date && (!dateFrom.value || date >= dateFrom.value) && (!dateTo.value || date <= dateTo.value)
     )
   })
 })
+
+const indicadoresPorBarrio = computed(() =>
+  summarizeAvisosByBarrio(filteredAvisos.value, barriosDataset.value.rows),
+)
+
+const indicadoresPorBarrioYMes = computed(() =>
+  summarizeAvisosByBarrioAndMonth(filteredAvisos.value, barriosDataset.value.rows),
+)
 
 const dateFilterError = computed(() => {
   if (dateFrom.value && dateTo.value && dateFrom.value > dateTo.value) {
@@ -102,7 +106,10 @@ const resetDateFilter = () => {
 const syncDateBounds = (rows) => {
   if (!rows.length) return
 
-  const dates = rows.map((row) => sheetDateToIso(row.fecha)).filter(Boolean).sort()
+  const dates = rows
+    .map((row) => sheetDateToIso(row.fecha))
+    .filter(Boolean)
+    .sort()
   if (!dates.length) return
 
   if (!dateFrom.value) dateFrom.value = dates[0]
@@ -124,10 +131,11 @@ const loadDataset = async (dataset) => {
   dataset.error = ''
 
   try {
-    dataset.rows = await fetchGoogleSheetCsv({
+    const rows = await fetchGoogleSheetCsv({
       fileId: SHEET_FILE_ID,
       gid: dataset.gid,
     })
+    dataset.rows = rows.filter(isBarrioInSeguimiento)
     if (dataset.id === 'avisos') syncDateBounds(dataset.rows)
   } catch (error) {
     console.error(`No fue posible cargar la tabla ${dataset.title}.`, error)
@@ -151,34 +159,25 @@ onMounted(loadDatasets)
 <template>
   <main class="avisos-view">
     <div class="page-shell">
-      <AvisosResiduosMenu />
-
       <header class="page-header">
         <div class="page-header-copy">
           <p class="eyebrow">Seguimiento 2026</p>
           <h1>Avisos de residuos</h1>
-          <p class="lead">
-            Consulta los avisos registrados y la información de los barrios vinculados al
-            seguimiento.
-          </p>
+          <p class="lead">Consulta el cumplimiento y los horarios de aviso por barrio.</p>
         </div>
 
-        <form class="date-filter" @submit.prevent>
+        <form class="date-filter" aria-labelledby="avisos-date-filter-title" @submit.prevent>
           <div class="date-filter-heading">
-            <span>Filtrar por fechas</span>
-            <button
-              type="button"
-              class="date-filter-reset"
-              :disabled="avisosDataset.loading || !avisosDateBounds.min"
-              @click="resetDateFilter"
-            >
-              Restablecer
-            </button>
+            <span id="avisos-date-filter-title">Filtrar por fechas</span>
+            <p v-if="!dateFilterError && dateFrom && dateTo" class="date-filter-range">
+              {{ formatDateForInputLabel(dateFrom) }} – {{ formatDateForInputLabel(dateTo) }}
+            </p>
           </div>
           <div class="date-filter-fields">
-            <label>
+            <label class="avisos-field">
               <span>Desde</span>
               <input
+                class="avisos-control"
                 type="date"
                 :value="dateFrom"
                 :min="avisosDateBounds.min"
@@ -187,9 +186,10 @@ onMounted(loadDatasets)
                 @change="handleDateFromChange"
               />
             </label>
-            <label>
+            <label class="avisos-field">
               <span>Hasta</span>
               <input
+                class="avisos-control"
                 type="date"
                 :value="dateTo"
                 :min="dateFrom || avisosDateBounds.min"
@@ -199,20 +199,44 @@ onMounted(loadDatasets)
               />
             </label>
           </div>
+          <button
+            type="button"
+            class="date-filter-reset avisos-button"
+            :disabled="avisosDataset.loading || !avisosDateBounds.min"
+            @click="resetDateFilter"
+          >
+            Restablecer
+          </button>
           <p v-if="dateFilterError" class="date-filter-error" role="alert">
             {{ dateFilterError }}
-          </p>
-          <p v-else-if="dateFrom && dateTo" class="date-filter-range">
-            {{ formatDateForInputLabel(dateFrom) }} – {{ formatDateForInputLabel(dateTo) }}
           </p>
         </form>
       </header>
 
+      <AvisosResiduosMenu :current-tab="currentTab" />
+
+      <AvisosResiduosBarrios
+        v-if="currentTab === 'barrios'"
+        :rows="indicadoresPorBarrio"
+        :loading="avisosDataset.loading || barriosDataset.loading"
+        :error="avisosDataset.error || barriosDataset.error"
+        @retry="loadDatasets"
+      />
+
+      <AvisosResiduosPorBarrio
+        v-else-if="currentTab === 'por-barrio'"
+        :rows="indicadoresPorBarrioYMes"
+        :loading="avisosDataset.loading || barriosDataset.loading"
+        :error="avisosDataset.error || barriosDataset.error"
+        @retry="loadDatasets"
+      />
+
       <AvisosResiduosDataviz
         v-show="currentTab === 'calendario'"
         :avisos="filteredAvisos"
-        :loading="avisosDataset.loading"
-        :error="avisosDataset.error"
+        :catalogo-barrios="barriosDataset.rows"
+        :loading="avisosDataset.loading || barriosDataset.loading"
+        :error="avisosDataset.error || barriosDataset.error"
       />
 
       <AvisosResiduosTablas
@@ -225,16 +249,16 @@ onMounted(loadDatasets)
   </main>
 </template>
 
+<style src="./avisosResiduos.css"></style>
+
 <style scoped>
 .avisos-view {
   min-height: 100vh;
   min-width: 0;
   overflow-x: hidden;
-  padding: 3.5rem 1.5rem;
-  color: #18201c;
-  background:
-    radial-gradient(circle at top right, rgba(91, 157, 112, 0.16), transparent 30rem),
-    #f5f7f5;
+  padding: 1.3rem clamp(0.85rem, 2.4vw, 2rem) 2rem;
+  color: var(--avisos-ink);
+  background: radial-gradient(circle at top right, rgb(49 138 81 / 7%), transparent 30rem), #f7faf7;
 }
 
 .page-shell {
@@ -245,156 +269,136 @@ onMounted(loadDatasets)
 
 .page-header {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 2.5rem;
-  margin-bottom: 2.5rem;
+  gap: 0.85rem 1.5rem;
+  margin-bottom: 0.8rem;
 }
 
 .page-header-copy {
-  max-width: 760px;
+  min-width: 0;
+  max-width: 44rem;
+  flex: 1 1 19rem;
 }
 
 .eyebrow {
-  margin: 0 0 0.75rem;
-  color: #317449;
-  font-size: 0.78rem;
+  margin: 0 0 0.35rem;
+  color: var(--avisos-green-text);
+  font-size: 0.73rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
 h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2.25rem, 5vw, 4rem);
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
   font-weight: 850;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: -0.04em;
 }
 
 .lead {
   margin: 0;
-  color: #607068;
-  font-size: 1.08rem;
-  line-height: 1.65;
+  color: var(--avisos-muted);
+  font-size: 0.94rem;
+  line-height: 1.5;
 }
 
 .date-filter {
-  width: min(100%, 340px);
-  flex: 0 0 340px;
-  padding: 1rem;
-  border: 1px solid #d8e2da;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 10px 28px rgba(29, 54, 38, 0.06);
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 35rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--avisos-border);
+  border-radius: 10px;
+  background: var(--avisos-surface);
+  box-shadow: var(--avisos-shadow);
 }
 
 .date-filter-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-  color: #33493b;
+  color: var(--avisos-ink);
   font-size: 0.8rem;
   font-weight: 800;
 }
 
 .date-filter-reset {
-  padding: 0;
-  border: 0;
-  color: #317449;
-  background: transparent;
-  font-size: 0.72rem;
-  font-weight: 750;
-}
-
-.date-filter-reset:hover:not(:disabled) {
-  text-decoration: underline;
-}
-
-.date-filter-reset:disabled {
-  color: #a5b1aa;
-  cursor: not-allowed;
+  margin-left: auto;
+  align-self: end;
+  font-size: 0.77rem;
 }
 
 .date-filter-fields {
   display: grid;
+  min-width: 0;
+  flex: 1 1 15rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-}
-
-.date-filter-fields label {
-  display: grid;
-  gap: 0.3rem;
-  color: #6a7871;
-  font-size: 0.68rem;
-  font-weight: 750;
-  text-transform: uppercase;
+  gap: 0.5rem;
 }
 
 .date-filter-fields input {
   width: 100%;
-  min-width: 0;
-  padding: 0.55rem 0.6rem;
-  border: 1px solid #cbd8cf;
-  border-radius: 8px;
-  color: #293a30;
-  background: #fff;
-  font: inherit;
-  font-size: 0.82rem;
-  text-transform: none;
-}
-
-.date-filter-fields input:focus {
-  outline: 2px solid rgba(49, 116, 73, 0.28);
-  outline-offset: 1px;
-  border-color: #317449;
-}
-
-.date-filter-fields input:disabled {
-  color: #9aa69f;
-  background: #f3f6f4;
+  font-variant-numeric: tabular-nums;
 }
 
 .date-filter-range,
 .date-filter-error {
-  margin: 0.65rem 0 0;
+  margin: 0;
   font-size: 0.72rem;
 }
 
 .date-filter-range {
-  color: #738078;
+  color: var(--avisos-muted);
+  font-weight: 500;
 }
 
 .date-filter-error {
-  color: #a03636;
-}
-
-@media (max-width: 980px) {
-  .page-header {
-    flex-direction: column;
-  }
-
-  .page-header-copy,
-  .date-filter {
-    width: 100%;
-    max-width: none;
-  }
-
-  .date-filter {
-    flex-basis: auto;
-  }
+  flex-basis: 100%;
+  color: var(--avisos-error);
 }
 
 @media (max-width: 767px) {
   .avisos-view {
-    padding: 2.25rem 1rem;
+    padding: 0.85rem 1rem 1.5rem;
   }
 
-  .page-header {
-    margin-bottom: 1.75rem;
+  .page-header-copy {
+    padding-left: 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .date-filter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
+  .date-filter-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.65rem;
+  }
+
+  .date-filter-fields {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .date-filter-reset {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 2rem;
+    align-self: center;
+  }
+
+  .date-filter-error {
+    grid-column: 1 / -1;
+  }
 }
 </style>

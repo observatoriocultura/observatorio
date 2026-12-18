@@ -1,0 +1,202 @@
+[
+  {
+    "invitado_id": 1,
+    "nombre": "Diego Fernando Maldonado Castellanos",
+    "cargo": "Subsecretario Distrital (E)",
+    "entidad": "SCRD",
+    "area": "Cultura Ciudadana y Gestión del Conocimiento",
+    "es_encargado": "Sí",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD (señalado con E: encargo).\nCorreo institucional publicado: mariana.alvarez@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026.\n\nes_encargado:\nEl organigrama publica (E) junto al nombre de quien ocupa este cargo.\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 2,
+    "nombre": "Diego Fernando Maldonado Castellanos",
+    "cargo": "Director",
+    "entidad": "SCRD",
+    "area": "Observatorio y Gestión del Conocimiento Cultural",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: diego.maldonado@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 3,
+    "nombre": "Ana María Boada Ayala",
+    "cargo": "Subsecretaria",
+    "entidad": "SCRD",
+    "area": "Gobernanza",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: ana.boada@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 4,
+    "nombre": "Julián Felipe Duarte Álvarez",
+    "cargo": "Director",
+    "entidad": "SCRD",
+    "area": "Asuntos Locales y Participación",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: julian.duarte@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 5,
+    "nombre": "Yaneth Astrid Marín Ospina",
+    "cargo": "Directora",
+    "entidad": "SCRD",
+    "area": "Personas Jurídicas",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: yaneth.marin@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 6,
+    "nombre": "Juan Diego Jaramillo Morales",
+    "cargo": "Director",
+    "entidad": "SCRD",
+    "area": "Fomento",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: juan.jaramillo@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 7,
+    "nombre": "Mario Arturo Suárez Mendoza",
+    "cargo": "Director",
+    "entidad": "SCRD",
+    "area": "Economía, Estudios y Política",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: mario.suarez@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 8,
+    "nombre": "Nathalia Rippe Sierra",
+    "cargo": "Directora",
+    "entidad": "SCRD",
+    "area": "Arte, Cultura y Patrimonio",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: natalia.rippe@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 9,
+    "nombre": "Bibiana Andrea Victorino Ramírez",
+    "cargo": "Directora",
+    "entidad": "SCRD",
+    "area": "Lectura y Bibliotecas",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: bibiana.victorino@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 10,
+    "nombre": "Myriam Janeth Sosa Sedano",
+    "cargo": "Directora (E)",
+    "entidad": "SCRD",
+    "area": "Gestión Corporativa",
+    "es_encargado": "Sí",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD (señalado con E: encargo).\nCorreo institucional publicado: myriam.sosa@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026.\nLa página también muestra entre paréntesis bibiana.victorino@scrd.gov.co, que corresponde a la funcionaria de Lectura y Bibliotecas; no se usa para esta identidad.\n\nes_encargado:\nEl organigrama publica (E) junto al nombre de quien ocupa este cargo.\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 11,
+    "nombre": "Javier Enrique Mariño Navarro",
+    "cargo": "Jefe",
+    "entidad": "SCRD",
+    "area": "Oficina de Tecnologías de la Información",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: javier.marino@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 12,
+    "nombre": "Luis Fernando Mejía Castro",
+    "cargo": "Jefe",
+    "entidad": "SCRD",
+    "area": "Oficina Asesora de Planeación",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: luis.mejia@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 13,
+    "nombre": "Ibon Maritza Munévar Gordillo",
+    "cargo": "Jefe",
+    "entidad": "SCRD",
+    "area": "Oficina Asesora de Comunicaciones",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: ibon.munevar@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 14,
+    "nombre": "Sandra Milena Aristizabal López",
+    "cargo": "Jefe",
+    "entidad": "SCRD",
+    "area": "Oficina de Control Interno",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "nombre:\nNombre y cargo publicados en el organigrama de la SCRD.\nCorreo institucional publicado: sandra.aristizabal@scrd.gov.co\nFuente: https://www.culturarecreacionydeporte.gov.co/es/la-scrd/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 15,
+    "nombre": "Daniel Andrés García Cañón",
+    "cargo": "Director General o su delegado(a)",
+    "entidad": "IDRD",
+    "area": "",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "Director General del IDRD. Nombre completo publicado en el directorio institucional.\nFuentes: https://sim1.idrd.gov.co/Directorio/reporte\nhttps://www.idrd.gov.co/transparencia-acceso-informacion-publica/informacion-entidad/12-estructura-organica-organigrama/perfiles-del-comite-directivo-y-asesor\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 16,
+    "nombre": "María Claudia Parias Durán",
+    "cargo": "Directora o su delegado(a)",
+    "entidad": "IDARTES",
+    "area": "",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "Directora General del Instituto Distrital de las Artes – Idartes.\nFuente: https://www.idartes.gov.co/es/idartes-quienes-somos/organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 17,
+    "nombre": "Diego Javier Parra Cortés",
+    "cargo": "Director o su delegado (a)",
+    "entidad": "IDPC",
+    "area": "",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "Director General del Instituto Distrital de Patrimonio Cultural. Posesionado el 11 de junio de 2025; también figura en el informe de gestión publicado en 2026.\nFuentes: https://idpc.gov.co/diego-javier-parra-cortes-nuevo-director-del-idpc/5/\nhttps://idpc.gov.co/Transparencia/Menu%20Participa/2026/INFORME__DE_GESTION_Audiencia__RdC_IDPC_vigencia_2025.pdf\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 18,
+    "nombre": "David García Rodríguez",
+    "cargo": "Director o su delegado (a)",
+    "entidad": "OFB",
+    "area": "",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "Director General de la Orquesta Filarmónica de Bogotá, según perfil institucional. La entidad lo identifica como director general en su publicación de julio de 2026; una entrevista del 30 de noviembre de 2026 también confirma el cargo.\nFuentes: https://historico-filarmonicabogota.ofb.gov.co/direccion-general/\nhttps://fomento.ofb.gov.co/continuan-abiertas-las-inscripciones-al-programa-de-formacion-musical-vamos-a-la-filarmonica-en-bogota/\nhttps://www.elespectador.com/el-magazin-cultural/60-anos-de-la-filarmonica-de-bogota-david-garcia-habla-de-los-conciertos-formacion-musical-y-proyectos-para-2027/\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 19,
+    "nombre": "Blanca Andrea Sánchez Duarte",
+    "cargo": "Directora o su delegado (a)",
+    "entidad": "FUGA",
+    "area": "",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "Directora General de la Fundación Gilberto Alzate Avendaño – FUGA, según el organigrama institucional.\nFuente: https://www.fuga.gov.co/transparencia-y-acceso-a-la-informacion-publica/informacion-entidad/12-estructura-organica-organigrama\nConsultado: 15 de diciembre de 2026."
+  },
+  {
+    "invitado_id": 20,
+    "nombre": "Paula Arenas Canal",
+    "cargo": "Gerente General o su delegado",
+    "entidad": "Canal Capital",
+    "area": "",
+    "es_encargado": "",
+    "nombre_delegado": "",
+    "notas": "Gerente General de Canal Capital, identificada en la Resolución 054 de 2026, de 27 de mayo. Se corrige la denominación anterior de la lista, «Gerente Regional», por «Gerente General».\nFuente: https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?dt=S&i=193429\nConsultado: 15 de diciembre de 2026."
+  }
+]

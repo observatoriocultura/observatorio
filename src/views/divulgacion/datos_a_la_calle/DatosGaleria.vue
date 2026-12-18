@@ -1,87 +1,89 @@
 <script setup>
+import { useDatosIdioma } from './i18n.js'
+const { t, tr } = useDatosIdioma()
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 
 const categories = ['Todas', 'Dispositivos', 'Encuentros', 'Espacio público']
-const photos = [
+const photos = computed(() => [
   {
     file: '20260828-a.jpeg',
     category: 'Espacio público',
-    title: 'Un encuentro en la ciudad',
-    alt: 'Personas conversan junto a los dispositivos morados y amarillos de Datos a la Calle, frente a una iglesia en una plaza',
+    title: t('gallery.text001'),
+    alt: t('gallery.text002'),
   },
   {
     file: '2026-filbo-a.png',
     category: 'Encuentros',
-    title: 'Historias que merecen escribirse',
-    alt: 'Participantes escriben en un dispositivo que pregunta qué le escribirían a la persona que les enseñó a escribir',
+    title: t('gallery.text003'),
+    alt: t('gallery.text004'),
   },
   {
     file: '2026-dalc-a.png',
     category: 'Dispositivos',
-    title: 'Una historia para mantener viva',
-    alt: 'Tablero con tubos de participación, un dato de oralidad y una pregunta sobre las historias personales que queremos mantener vivas',
+    title: t('gallery.text005'),
+    alt: t('gallery.text006'),
   },
   {
     file: '20261013-b.jpeg',
     category: 'Encuentros',
-    title: 'Una carta a la Bogotá del futuro',
-    alt: 'Ciudadanía y facilitadores se encuentran junto a un tablero que invita a escribirle una carta a Bogotá',
+    title: t('gallery.text007'),
+    alt: t('gallery.text008'),
   },
   {
     file: '2026-dalc-b.png',
     category: 'Dispositivos',
-    title: 'Escuchar también nos conecta',
-    alt: 'Dos personas usan un dispositivo móvil que pregunta qué prefieren escuchar mientras se mueven por la ciudad',
+    title: t('gallery.text009'),
+    alt: t('gallery.text010'),
   },
   {
     file: '20261013-c.png',
     category: 'Espacio público',
-    title: '¿Por gusto o por obligación?',
-    alt: 'Dos personas conversan en la calle junto a un dispositivo que pregunta por los motivos para escribir',
+    title: t('gallery.text011'),
+    alt: t('gallery.text012'),
   },
   {
     file: '2026-dalc-c.png',
     category: 'Encuentros',
-    title: 'Un espacio para compartir historias',
-    alt: 'Dos fotografías de grupos de personas conversando y escuchándose dentro de un espacio con libros',
+    title: t('gallery.text013'),
+    alt: t('gallery.text014'),
   },
   {
     file: '2026-dalc-d.png',
     category: 'Encuentros',
-    title: 'La música y lo que sentimos',
-    alt: 'Facilitador y participante junto a un tablero que pregunta por la última vez que escucharon una canción para cambiar su estado de ánimo',
+    title: t('gallery.text015'),
+    alt: t('gallery.text016'),
   },
   {
     file: '20261013-a.jpeg',
     category: 'Espacio público',
-    title: 'La ciudad que imaginamos',
-    alt: 'Participantes escriben sobre una pizarra de Datos a la Calle en un espacio al aire libre',
+    title: t('gallery.text017'),
+    alt: t('gallery.text018'),
   },
   {
     file: '2026-01a.jpg',
     category: 'Dispositivos',
-    title: 'Datos para nuestra Bogotá',
-    alt: 'Conjunto de tableros participativos morados y amarillos y una pieza de Datos a la Calle para los 487 años de Bogotá',
+    title: t('gallery.text019'),
+    alt: t('gallery.text020'),
   },
   {
     file: '202610-cefe-1.png',
     category: 'Dispositivos',
-    title: 'Datos, preguntas y conversaciones',
-    alt: 'Imagen anotada de personas frente a tres dispositivos que identifica sus preguntas, datos y conversaciones',
+    title: t('gallery.text021'),
+    alt: t('gallery.text022'),
   },
   {
     file: '20260525-a.jpg',
     category: 'Espacio público',
-    title: 'Preguntas al paso',
-    alt: 'Dos pizarras participativas de madera en una plaza, con mensajes escritos por la ciudadanía',
+    title: t('gallery.text023'),
+    alt: t('gallery.text024'),
   },
-]
+])
 const imageUrl = (file) =>
   `${import.meta.env.BASE_URL}content/divulgacion/datos-a-la-calle/demo/${file}`
 const category = ref('Todas')
 const expanded = ref(false)
 const filteredPhotos = computed(() =>
-  photos.filter((photo) => category.value === 'Todas' || photo.category === category.value),
+  photos.value.filter((photo) => category.value === 'Todas' || photo.category === category.value),
 )
 const visiblePhotos = computed(() =>
   expanded.value ? filteredPhotos.value : filteredPhotos.value.slice(0, 6),
@@ -125,7 +127,7 @@ onBeforeUnmount(() => dialog.value?.close())
 <template>
   <div class="dalc-gallery">
     <div class="gallery-toolbar">
-      <div class="gallery-filters" role="group" aria-label="Filtrar fotografías">
+      <div class="gallery-filters" role="group" :aria-label="t('gallery.text025')">
         <button
           v-for="filter in categories"
           :key="filter"
@@ -134,16 +136,18 @@ onBeforeUnmount(() => dialog.value?.close())
           aria-controls="dalc-photo-grid"
           @click="selectCategory(filter)"
         >
-          {{ filter }}
+          {{ tr(filter) }}
         </button>
       </div>
-      <p class="gallery-count" aria-live="polite">{{ filteredPhotos.length }} fotografías</p>
+      <p class="gallery-count" aria-live="polite">
+        {{ t('common.photos', { count: filteredPhotos.length }) }}
+      </p>
     </div>
     <div id="dalc-photo-grid" class="photo-grid">
       <figure v-for="(photo, index) in visiblePhotos" :key="photo.file" class="gallery-photo">
         <button
           type="button"
-          :aria-label="`Ampliar fotografía: ${photo.title}`"
+          :aria-label="t('common.enlarge', { title: photo.title })"
           aria-haspopup="dialog"
           @click="openPhoto(index)"
         >
@@ -153,7 +157,7 @@ onBeforeUnmount(() => dialog.value?.close())
           ></span>
         </button>
         <figcaption>
-          <span>{{ photo.category }}</span>
+          <span>{{ tr(photo.category) }}</span>
           <h3>{{ photo.title }}</h3>
         </figcaption>
       </figure>
@@ -165,7 +169,10 @@ onBeforeUnmount(() => dialog.value?.close())
         aria-controls="dalc-photo-grid"
         @click="expanded = !expanded"
       >
-        {{ expanded ? 'Ver menos fotografías' : `Explora las ${filteredPhotos.length} fotografías`
+        {{
+          expanded
+            ? t('common.lessPhotos')
+            : t('common.morePhotos', { count: filteredPhotos.length })
         }}<i class="bi" :class="expanded ? 'bi-arrow-up' : 'bi-arrow-down'" aria-hidden="true"></i>
       </button>
     </div>
@@ -178,8 +185,8 @@ onBeforeUnmount(() => dialog.value?.close())
       @keydown.right.prevent="movePhoto(1)"
     >
       <div class="dialog-top">
-        <span>Datos a la Calle · {{ selectedPhoto.category }}</span
-        ><button type="button" aria-label="Cerrar fotografía" autofocus @click="dialog.close()">
+        <span>Datos a la Calle · {{ tr(selectedPhoto.category) }}</span
+        ><button type="button" :aria-label="t('gallery.text027')" autofocus @click="dialog.close()">
           <i class="bi bi-x-lg" aria-hidden="true"></i>
         </button>
       </div>
@@ -190,9 +197,9 @@ onBeforeUnmount(() => dialog.value?.close())
           <p>{{ selectedIndex + 1 }} / {{ filteredPhotos.length }}</p>
         </div>
         <div class="dialog-controls">
-          <button type="button" aria-label="Fotografía anterior" @click="movePhoto(-1)">
+          <button type="button" :aria-label="t('gallery.text028')" @click="movePhoto(-1)">
             <i class="bi bi-arrow-left" aria-hidden="true"></i></button
-          ><button type="button" aria-label="Fotografía siguiente" @click="movePhoto(1)">
+          ><button type="button" :aria-label="t('gallery.text029')" @click="movePhoto(1)">
             <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>
         </div>

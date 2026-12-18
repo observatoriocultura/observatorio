@@ -1,0 +1,392 @@
+{
+  "anio": 2026,
+  "fecha_consulta": "2026-12-16",
+  "fuente": {
+    "nombre": "202612 Datos DOGCC Comité Gestión del Conocimiento",
+    "hoja": "conclusiones_pai",
+    "url": "https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=2044715689#gid=2044715689",
+    "hallazgos_url": "https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717"
+  },
+  "conclusiones": [
+    {
+      "conclusion_id": 1,
+      "tema": "Sostenibilidad y memoria del ecosistema cultural",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "La continuidad de la creación requiere mejores condiciones de sostenibilidad",
+      "texto_conclusion": "Los estudios de oficios artesanales, teatro de creación colectiva y artistas del FIAV coinciden en dificultades económicas, de acceso a recursos y de articulación institucional. Entre las personas artesanas encuestadas, el 67,9% reporta que sus ingresos apenas sostienen, sostienen parcialmente o no sostienen el oficio. La autogestión y las redes de apoyo son centrales, pero no eliminan estas barreras.",
+      "nivel": 2,
+      "conclusion_id_padre": 103,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n138 Hacedores artesanales. Hallazgos 2. Filas 3 de la hoja hallazgos.\n142 Teatro de creación colectiva 2026. Hallazgos 3. Filas 24 de la hoja hallazgos.\n155 FIAV 2026. Hallazgos 3. Filas 89 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 2,
+      "tema": "Sostenibilidad y memoria del ecosistema cultural",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "La comercialización y la circulación necesitan conectar espacios, canales y agentes",
+      "texto_conclusion": "El 77% de las personas artesanas encuestadas comercializa principalmente en el espacio público y el 64,9% utiliza redes sociales o página web. En el FIAV, la rueda de negocios reunió 79 agentes y abrió contactos y expectativas de continuidad. Los resultados señalan oportunidades para fortalecer canales presenciales y digitales y relaciones con programadores; las expectativas de negocio no equivalen a contratos concretados.",
+      "nivel": 2,
+      "conclusion_id_padre": 103,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n138 Hacedores artesanales. Hallazgos 3. Filas 4 de la hoja hallazgos.\n155 FIAV 2026. Hallazgos 4. Filas 90 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 3,
+      "tema": "Sostenibilidad y memoria del ecosistema cultural",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "La diversidad, la memoria y el relevo generacional son claves para la continuidad de los saberes",
+      "texto_conclusion": "La caracterización artesanal muestra diversidad de oficios y alta valoración patrimonial, pero baja participación juvenil: el 63,8% tiene 46 años o más y el 6,7% entre 19 y 30. El estudio de creación colectiva identificó 103 agrupaciones de Bogotá, con trayectorias y metodologías diversas. La formación, el reconocimiento de saberes y la conservación de registros ofrecen vías para transmitir y sostener estas prácticas.",
+      "nivel": 2,
+      "conclusion_id_padre": 103,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n138 Hacedores artesanales. Hallazgos 1, 4, 5. Filas 2, 5, 6 de la hoja hallazgos.\n142 Teatro de creación colectiva 2026. Hallazgos 1, 2, 4. Filas 22, 23, 25 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 4,
+      "tema": "Formación artística y acceso a la cultura",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "El acceso a la formación presenta brechas que requieren respuestas territoriales",
+      "texto_conclusion": "El Índice de Formación Artística, Cultural y Patrimonial registra 26,8 sobre 100, en nivel inicial. El componente de Derechos Culturales obtiene 13,2 y refleja, en buena medida, acceso reducido a experiencias formativas. Las diferencias entre localidades y dimensiones desaconsejan intervenciones uniformes. En Salones de Baile, el 45% reporta dificultades para acceder a alternativas si desapareciera la oferta, resaltando la importancia de su proximidad.",
+      "nivel": 2,
+      "conclusion_id_padre": 101,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n139 Formación artística. Hallazgos 1, 2, 3, 5. Filas 7, 8, 9, 11 de la hoja hallazgos.\n164 Salones de Baile. Hallazgos 9. Filas 144 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026.\n\nClasificación: Sector Cultura por el énfasis principal en acceso y formación artística (investigación 139). Esta conclusión también integra aportes de Cultura Ciudadana (investigación 164)."
+    },
+    {
+      "conclusion_id": 5,
+      "tema": "Formación artística y acceso a la cultura",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "Las personas participantes reconocen aportes expresivos, corporales y de desarrollo humano",
+      "texto_conclusion": "El componente de Desarrollo Humano de la formación alcanza 84 sobre 100 entre quienes reportaron experiencias formativas, equivalentes al 3,1% de la muestra; no es un resultado del conjunto de Bogotá. En Crea, las personas consultadas reportan aportes a la identidad, los proyectos de vida, las habilidades corporales, la expresión y el pensamiento crítico. Los resultados resaltan el valor de las experiencias formativas para sus participantes.",
+      "nivel": 2,
+      "conclusion_id_padre": 102,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n139 Formación artística. Hallazgos 4. Filas 10 de la hoja hallazgos.\n163 Nidos y CREA. Hallazgos 3, 4, 5. Filas 132, 133, 134 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026.\n\nClasificación: Sector Cultura por el énfasis principal en acceso y formación artística (investigación 139). Esta conclusión también integra aportes de Cultura Ciudadana (investigación 163)."
+    },
+    {
+      "conclusion_id": 6,
+      "tema": "Formación artística y acceso a la cultura",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "La inclusión cultural exige continuidad, entornos seguros y participación en las decisiones",
+      "texto_conclusion": "Salones de Baile reúne principalmente a personas mayores y registra relatos de transformación de prejuicios de género y edad, mayor frecuencia de práctica y reconocimiento de un entorno respetuoso de la expresión corporal. A la vez, el 60% desconoce cómo incidir en el salón. Junto al acceso y disfrute, el estudio plantea fortalecer mecanismos permanentes de deliberación y cogestión con las personas usuarias.",
+      "nivel": 2,
+      "conclusion_id_padre": 201,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n164 Salones de Baile. Hallazgos 1, 2, 3, 4, 8, 10. Filas 136, 137, 138, 139, 143, 145 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 7,
+      "tema": "Derechos culturales y calidad de la medición",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "Los índices ofrecen una línea de referencia para el Plan de Cultura Bogotá 2038",
+      "texto_conclusion": "La investigación construyó dos índices con información de cuatro módulos de la EBC: el Índice de Derechos Culturales, con seis coordenadas y 27 indicadores, y el de Derecho a la Ciudad y Derechos Culturales, con diez horizontes y 29 indicadores. Sus valores de 0,501 y 0,481 se ubican en el rango intermedio de la escala definida en el estudio y ofrecen una referencia para el seguimiento del Plan.",
+      "nivel": 2,
+      "conclusion_id_padre": 101,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n140 Índice de Derechos Culturales. Hallazgos 1, 2. Filas 12, 13 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 8,
+      "tema": "Derechos culturales y calidad de la medición",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "La interpretación de los índices depende de decisiones metodológicas explícitas",
+      "texto_conclusion": "Las reglas de consolidación de respuestas y la ponderación inciden en los valores y ordenamientos de los índices. Las pruebas realizadas mantienen ambos resultados en el rango intermedio, pero muestran sensibilidades diferentes. Documentar estas decisiones y conservar criterios de comparabilidad resulta esencial para interpretar futuras mediciones, sin atribuir automáticamente los cambios a transformaciones de la realidad cultural.",
+      "nivel": 2,
+      "conclusion_id_padre": 101,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n140 Índice de Derechos Culturales. Hallazgos 3, 4. Filas 14, 15 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 9,
+      "tema": "Derechos culturales y calidad de la medición",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "La cobertura de información debe ampliarse en futuras versiones",
+      "texto_conclusion": "Aunque todas las coordenadas y horizontes tienen indicadores, algunos componentes cuentan con información limitada y cuatro indicadores presentan restricciones por preguntas con selección de solo dos respuestas. El estudio recomienda nuevas preguntas y otras fuentes para profundizar en el enfoque ecosófico, las condiciones de vida y trabajo del sector y la educación y construcción de ciudadanía.",
+      "nivel": 2,
+      "conclusion_id_padre": 101,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n140 Índice de Derechos Culturales. Hallazgos 5. Filas 16 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 10,
+      "tema": "Festivales, públicos y economía cultural",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "Los festivales combinan renovación de públicos y disposición a seguir participando",
+      "texto_conclusion": "En FIAV, el 69,1% de las personas consultadas reporta haber asistido únicamente a la versión 2026; en Festival Centro, el 62,3% señala asistencia a una sola versión. En ambos estudios se registran altas intenciones de regresar y recomendar el evento. La renovación de asistentes no implica necesariamente incorporación de personas ajenas a toda oferta cultural: parte del público ya participaba en otras actividades.",
+      "nivel": 2,
+      "conclusion_id_padre": 102,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n155 FIAV 2026. Hallazgos 1. Filas 87 de la hoja hallazgos.\n156 Festival Centro. Hallazgos 1. Filas 92 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 11,
+      "tema": "Festivales, públicos y economía cultural",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "El valor de los festivales se extiende al encuentro y al reconocimiento de la ciudad",
+      "texto_conclusion": "Las personas consultadas en FIAV y Festival Centro valoran los eventos como espacios de disfrute, convivencia, conexión con otras personas e identidad cultural. Festival Centro también registra prácticas de circulación de contenidos, consulta de información y conversación sobre artistas y lugares. Estos resultados describen percepciones y prácticas de los públicos encuestados, sin demostrar por sí solos una transformación causal de la convivencia urbana.",
+      "nivel": 2,
+      "conclusion_id_padre": 102,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n155 FIAV 2026. Hallazgos 2. Filas 88 de la hoja hallazgos.\n156 Festival Centro. Hallazgos 4, 5. Filas 95, 96 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 12,
+      "tema": "Festivales, públicos y economía cultural",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "La programación y la operación favorecen la experiencia, con retos de accesibilidad",
+      "texto_conclusion": "En Festival Centro, los grupos y artistas son la principal motivación de asistencia y la programación recibe una valoración favorable. La logística, orientación, fluidez de ingreso y acceso a servicios también son bien evaluados. La accesibilidad para personas con discapacidad obtiene 79,8%, por debajo de las demás dimensiones operativas, señalando un ámbito específico de mejora.",
+      "nivel": 2,
+      "conclusion_id_padre": 102,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n156 Festival Centro. Hallazgos 2, 3. Filas 93, 94 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 13,
+      "tema": "Festivales, públicos y economía cultural",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "El FIAV registra una contribución económica estimada que supera su inversión inicial",
+      "texto_conclusion": "El estudio estima que el FIAV movilizó $31.360,6 millones en actividad económica total a partir de un presupuesto de $10.230,3 millones, con un multiplicador de 3,07. Por cada $100 invertidos se habrían movilizado $307 en total, incluidos los $100 iniciales y $207 adicionales estimados. Se trata de una estimación de actividad económica, no de utilidades ni de ingresos fiscales efectivamente recaudados.",
+      "nivel": 2,
+      "conclusion_id_padre": 103,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n155 FIAV 2026. Hallazgos 5. Filas 91 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 14,
+      "tema": "Bienestar, vínculos y convivencia",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "Las experiencias culturales registran mejoras de bienestar y percepciones positivas entre participantes",
+      "texto_conclusion": "En EstarBien se observan avances en autocuidado, satisfacción con la vida y autopercepción, con mayores incrementos de las mujeres en varias dimensiones. En Crea, el 96,4% reporta felicidad, alegría y satisfacción al asistir; en Salones de Baile, el 97,2% percibe disminución de soledad, tristeza o desánimo. Son resultados de poblaciones e instrumentos distintos: no deben sumarse ni interpretarse como un efecto clínico generalizable.",
+      "nivel": 2,
+      "conclusion_id_padre": 201,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n162 Bienestar y salud mental. Hallazgos 1, 3, 4, 6. Filas 122, 124, 125, 127 de la hoja hallazgos.\n163 Nidos y CREA. Hallazgos 1. Filas 130 de la hoja hallazgos.\n164 Salones de Baile. Hallazgos 5. Filas 140 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 15,
+      "tema": "Bienestar, vínculos y convivencia",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "Los vínculos comunitarios son un mecanismo compartido de cuidado y convivencia",
+      "texto_conclusion": "EstarBien registra su mayor avance en la dimensión Red de Apoyo y Entorno, de 0,368 a 0,591. En Crea se reportan mejores relaciones, nuevas amistades y herramientas para resolver conflictos sin violencia. En Salones de Baile, los vínculos se extienden fuera del programa y se reporta mayor confianza interpersonal. En conjunto, los estudios resaltan el papel del encuentro sostenido y las redes de apoyo.",
+      "nivel": 2,
+      "conclusion_id_padre": 201,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n162 Bienestar y salud mental. Hallazgos 2, 8. Filas 123, 129 de la hoja hallazgos.\n163 Nidos y CREA. Hallazgos 2, 6. Filas 131, 135 de la hoja hallazgos.\n164 Salones de Baile. Hallazgos 6, 7. Filas 141, 142 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 16,
+      "tema": "Bienestar, vínculos y convivencia",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "La expresión artística y el trabajo corporal amplían recursos para expresar emociones",
+      "texto_conclusion": "En los laboratorios EstarBien aumenta el subíndice Expresar y Crear, de 0,367 a 0,410, y los relatos describen el arte como lenguaje para tramitar emociones. Los resultados de Crea complementan esta lectura con percepciones de mayor conciencia corporal, creatividad y capacidad expresiva. La articulación entre arte, cuerpo y vínculos aparece como un aprendizaje común para el diseño de estas experiencias.",
+      "nivel": 2,
+      "conclusion_id_padre": 201,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n162 Bienestar y salud mental. Hallazgos 5, 8. Filas 126, 129 de la hoja hallazgos.\n163 Nidos y CREA. Hallazgos 4, 5. Filas 133, 134 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 17,
+      "tema": "Bienestar, vínculos y convivencia",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "Los avances de bienestar tienen límites asociados a las condiciones de vida",
+      "texto_conclusion": "Los hallazgos de EstarBien reconocen que la violencia intrafamiliar, el acoso en redes, la precariedad económica y otros entornos hostiles limitan el alcance de la intervención en algunos contextos. La valoración de las estrategias culturales debe incorporar estas condiciones y sus limitaciones de seguimiento, evitando atribuirles por sí solas la solución de problemas estructurales.",
+      "nivel": 2,
+      "conclusion_id_padre": 201,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n162 Bienestar y salud mental. Hallazgos 7. Filas 128 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 18,
+      "tema": "Espacio público y apropiación del patrimonio",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "La intervención en el Centro Histórico debe partir de la experiencia cotidiana y la diversidad de usos",
+      "texto_conclusion": "El estudio de El Centro Vive recomienda diseñar desde la experiencia de peatones, habitantes y residentes, favorecer la permanencia y construir vínculos emocionales y de cuidado con el territorio. Plantea reconocer la coexistencia de usos y expresiones culturales, sin homogeneizar el espacio. Son orientaciones para la intervención y comprensión territorial, no una medición concluyente de impactos ya alcanzados.",
+      "nivel": 2,
+      "conclusion_id_padre": 202,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n161 El Centro Vive. Hallazgos 1, 2, 4, 5. Filas 117, 118, 120, 121 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 19,
+      "tema": "Espacio público y apropiación del patrimonio",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "La evaluación territorial requiere integrar escalas y fuentes de evidencia",
+      "texto_conclusion": "Para comprender los cambios del Centro Histórico, El Centro Vive propone articular los flujos y usos urbanos, la gestión institucional y las condiciones ambientales, y las narrativas y experiencias ciudadanas. Esta mirada macro, meso y micro permite abordar la complejidad de las transformaciones que la estrategia busca generar y orientar una evaluación de largo plazo.",
+      "nivel": 2,
+      "conclusion_id_padre": 202,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n161 El Centro Vive. Hallazgos 3. Filas 119 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 20,
+      "tema": "Información y priorización territorial",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "GeoFocus organiza evidencia comparable para orientar la priorización territorial",
+      "texto_conclusion": "GeoFocus 2 reúne 76 variables, 47 del IDRD, y conserva insumos de la primera versión. La herramienta transforma capas geográficas en indicadores por sector catastral y permite combinar criterios mediante valores estandarizados, pesos y sentidos, con asistencia en lenguaje natural y ajuste manual. Se habilitó acceso al contacto del IDRD y acompañamiento técnico; la incorporación de datos de uso depende de la información que consolide la entidad.",
+      "nivel": 2,
+      "conclusion_id_padre": 101,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n149 Parques y escenarios deportivos. Hallazgos 1, 2, 3. Filas 57, 58, 59 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 21,
+      "tema": "Información y priorización territorial",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "La ampliación de GeoFocus requiere actualización de datos y sostenibilidad operativa",
+      "texto_conclusion": "El estudio plantea continuar la preparación de variables y la articulación con entidades del sector, incluida la futura incorporación de información de cultura ciudadana. Esta ampliación es una ruta de trabajo, no una integración ya completada. Si crecen el uso y las necesidades de asistencia con IA, podría requerirse contratar capacidad de API, actualmente apoyada en créditos gratuitos.",
+      "nivel": 2,
+      "conclusion_id_padre": 101,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n149 Parques y escenarios deportivos. Hallazgos 4, 5. Filas 60, 61 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 22,
+      "tema": "Gestión de residuos y corresponsabilidad",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "La valoración de la limpieza convive con prácticas y problemas persistentes de disposición",
+      "texto_conclusion": "La Fase 2 de Barrios Vivos reúne 4.494 encuestas presenciales pre-post en polígonos barriales. Aunque se valora mantener el entorno limpio y el 75,9% se considera bastante o totalmente responsable, los hallazgos reportan disposición en lugares no permitidos y persistencia de residuos en el espacio público. No se identifican cambios relevantes en la frecuencia o lugar habitual de disposición. La autopercepción favorable no basta para concluir un cambio de comportamiento.",
+      "nivel": 2,
+      "conclusion_id_padre": 202,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n168 Gestión de Residuos. Hallazgos 1, 2, 3, 4, 5, 6, 7, 8, 10, 13. Filas 161, 162, 163, 164, 165, 166, 167, 168, 170, 173 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 23,
+      "tema": "Gestión de residuos y corresponsabilidad",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "La corresponsabilidad necesita información cercana, organización y voz comunitaria",
+      "texto_conclusion": "En la medición de Barrios Vivos persisten bajo reconocimiento de la estrategia y desconocimiento de prácticas comunitarias de gestión de residuos. Aumenta la comunicación con recicladores y otros actores, mientras la percepción de escucha de las voces barriales sigue siendo limitada. El temor a reacciones hostiles también restringe los llamados de atención. Los resultados apuntan a fortalecer información sobre horarios, articulación comunitaria y participación en las decisiones.",
+      "nivel": 2,
+      "conclusion_id_padre": 202,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n168 Gestión de Residuos. Hallazgos 9, 11, 12, 14, 15, 16. Filas 169, 171, 172, 174, 175, 176 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 24,
+      "tema": "Gestión de residuos y corresponsabilidad",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "El pilotaje de avisos evidencia capacidad operativa y diferencias importantes entre barrios",
+      "texto_conclusion": "El pilotaje de WhatsApp operó en 11 barrios con cinco operadores y registró 462 avisos. El cumplimiento varió entre 93,5% en Centenario y 8,8% en Los Libertadores, aunque varios barrios lograron alta oportunidad dentro de las franjas oficiales. La evaluación tuvo 210 encuestas para una población de 1.022 integrantes de grupos. Los resultados requieren leerse con este alcance muestral y con las diferencias de ejecución territorial.",
+      "nivel": 2,
+      "conclusion_id_padre": 202,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n168 Gestión de Residuos. Hallazgos 17, 18, 19, 20, 21. Filas 177, 178, 179, 180, 181 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 25,
+      "tema": "Gestión de residuos y corresponsabilidad",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "Los avisos por WhatsApp facilitan coordinar la disposición, con margen para mejorar la oportunidad",
+      "texto_conclusion": "Entre los participantes del pilotaje, WhatsApp es el principal canal para enterarse del paso del camión y el 60% reporta sacar los residuos tras el aviso, mientras el 30,6% los dispone antes. El 85,1% reporta permanencia inferior a ocho horas. La alta disponibilidad del canal y el conocimiento de los días de recolección favorecen su uso, pero persisten diferencias en tiempos de llegada y formas de entrega. Estos resultados no equivalen a un efecto causal demostrado para toda Bogotá.",
+      "nivel": 2,
+      "conclusion_id_padre": 202,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n168 Gestión de Residuos. Hallazgos 22, 23, 24, 25, 26, 27, 28, 29. Filas 182, 183, 184, 185, 186, 187, 188, 189 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 26,
+      "tema": "Gestión de residuos y corresponsabilidad",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "La recomendación vecinal ofrece una vía de expansión que requiere cuidar la convivencia",
+      "texto_conclusion": "En el pilotaje de avisos, el 50,6% recomienda activamente el grupo a otros vecinos y el 40,6% reporta llamados de atención por mal manejo de residuos. Al mismo tiempo, persiste una percepción de reacción hostil del 34%. La difusión comunitaria puede apoyar la estrategia, acompañada de pautas de interacción y seguimiento que no se basen exclusivamente en la sanción entre vecinos.",
+      "nivel": 2,
+      "conclusion_id_padre": 202,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n168 Gestión de Residuos. Hallazgos 30, 31. Filas 190, 191 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 27,
+      "tema": "Movilidad y seguimiento de obras",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "El seguimiento al Metro necesita un diseño continuo con dominios de decisión definidos",
+      "texto_conclusion": "La investigación de percepción del Metro recomienda institucionalizar mediciones comparables y combinar encuestas probabilísticas de hogares y establecimientos con operaciones focalizadas en estaciones críticas. Propone explicitar qué resultados permiten inferencia y cuáles son exploratorios, balancear la cobertura espacial, ampliar el marco empresarial y crear un panel de establecimientos para registrar cierres y traslados. Son recomendaciones metodológicas para futuras mediciones.",
+      "nivel": 2,
+      "conclusion_id_padre": 203,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n169 Percepción Metro. Hallazgos 1, 2, 3, 4, 5, 6, 7, 8, 18, 19, 20, 21. Filas 192, 193, 194, 195, 196, 197, 198, 199, 209, 210, 211, 212 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 28,
+      "tema": "Movilidad y seguimiento de obras",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "Cada estimación debe comunicar su incertidumbre y límites de interpretación",
+      "texto_conclusion": "Para el seguimiento del Metro se recomienda documentar no respuesta y trabajo de campo, factores de expansión, calibración, errores e intervalos de confianza; validar instrumentos antes del levantamiento y reflejar estas condiciones en tableros y publicaciones. También se propone fortalecer análisis multivariados y espaciales. La proximidad a una obra o una asociación transversal no debe presentarse automáticamente como causalidad.",
+      "nivel": 2,
+      "conclusion_id_padre": 203,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n169 Percepción Metro. Hallazgos 9, 10, 11, 12, 15, 16, 22. Filas 200, 201, 202, 203, 206, 207, 213 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 29,
+      "tema": "Movilidad y seguimiento de obras",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "La medición requiere gobernanza técnica y productos diferenciados por audiencia",
+      "texto_conclusion": "El estudio del Metro propone un comité técnico que acuerde indicadores, instrumentos, muestreo, calidad y difusión antes del trabajo de campo. Recomienda integrar registros administrativos mediante una llave territorial común y protección de datos, y articular informes ejecutivos, documentación técnica reproducible, tableros y fichas territoriales. Esta ruta busca que la evidencia pueda revisarse y utilizarse según cada necesidad de decisión.",
+      "nivel": 2,
+      "conclusion_id_padre": 203,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n169 Percepción Metro. Hallazgos 13, 14, 17. Filas 204, 205, 208 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 30,
+      "tema": "Ahorro de agua y evaluación de intervenciones",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "Las cartas muestran resultados favorables condicionados por la especificación del análisis",
+      "texto_conclusion": "En el experimento de ahorro de agua registrado bajo la investigación 172, las cartas muestran reducciones significativas frente al control en diferencias en diferencias y ANCOVA, incluida la ponderación por exposición proporcional. Sin embargo, el modelo base de efectos fijos bidireccionales no es concluyente para ninguna estrategia. El sticker y el juego no presentan efectos estadísticamente significativos ni un patrón consistente en las alternativas evaluadas.",
+      "nivel": 2,
+      "conclusion_id_padre": 203,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n172 Temas cultural - Despacho. Hallazgos 1, 2, 3, 4, 5. Filas 224, 225, 226, 227, 228 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 31,
+      "tema": "Seguridad y economía de la noche",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "Las percepciones de riesgo señalan la salida de establecimientos y la madrugada como momentos críticos",
+      "texto_conclusion": "En el sondeo de zonas de rumba, casi la mitad de las personas consultadas sitúa los mayores riesgos entre las 2:01 y las 4:00 a. m.; la mayoría los ubica al salir de los establecimientos e identifica el consumo excesivo de alcohol u otras sustancias como causa principal. Son percepciones de las personas encuestadas, no registros de incidencia delictiva ni pruebas de causalidad.",
+      "nivel": 2,
+      "conclusion_id_padre": 203,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n172 Temas cultural - Despacho. Hallazgos 6, 7, 8. Filas 229, 230, 231 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 32,
+      "tema": "Seguridad y economía de la noche",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "La reducción de horarios por sí sola no es percibida como una solución suficiente",
+      "texto_conclusion": "Frente al escenario hipotético de cerrar una o dos horas antes, la mayoría de las personas encuestadas considera que la seguridad no cambiaría y rechaza la reducción si no se acompaña de otras medidas. Dos tercios prevén afectaciones económicas para quienes viven de la noche. Estos resultados expresan expectativas ante una medida hipotética, no impactos ya observados de un cambio de horario.",
+      "nivel": 2,
+      "conclusion_id_padre": 203,
+      "notas": "Síntesis temática de hallazgos registrados en PAI 2026; no añade mediciones ni resultados nuevos.\n172 Temas cultural - Despacho. Hallazgos 9, 10, 11. Filas 232, 233, 234 de la hoja hallazgos.\nFuente: https://docs.google.com/spreadsheets/d/1u0WZmcJRNEUEb5kDJtwS2loSNIG7lORmgJuiWdBhMz8/edit?gid=352378717#gid=352378717\nCorte de consulta: 16 de diciembre de 2026."
+    },
+    {
+      "conclusion_id": 101,
+      "tema": "Acceso y derechos culturales",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "La evidencia permite focalizar oportunidades culturales",
+      "texto_conclusion": "El PAI aporta índices y herramientas territoriales para orientar la oferta donde persisten brechas de acceso a la formación y al ejercicio de los derechos culturales.",
+      "nivel": 1,
+      "conclusion_id_padre": null,
+      "notas": "Síntesis ejecutiva de nivel 1 basada en las conclusiones de nivel 2 con ID 4, 7, 8, 9, 20, 21. Estas conservan la referencia a los hallazgos originales en la columna H. No incorpora nuevas mediciones ni agrega resultados de poblaciones diferentes. Fuente: https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=2044715689#gid=2044715689"
+    },
+    {
+      "conclusion_id": 102,
+      "tema": "Participación y valor cultural",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "La cultura convoca y fortalece el vínculo con la ciudad",
+      "texto_conclusion": "Los festivales renuevan públicos y son valorados como espacios de encuentro e identidad. Las experiencias formativas muestran aportes reconocidos por sus participantes.",
+      "nivel": 1,
+      "conclusion_id_padre": null,
+      "notas": "Síntesis ejecutiva de nivel 1 basada en las conclusiones de nivel 2 con ID 5, 10, 11, 12. Estas conservan la referencia a los hallazgos originales en la columna H. No incorpora nuevas mediciones ni agrega resultados de poblaciones diferentes. Fuente: https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=2044715689#gid=2044715689"
+    },
+    {
+      "conclusion_id": 103,
+      "tema": "Sostenibilidad del ecosistema cultural",
+      "linea_investigacion": "Sector Cultura",
+      "titulo_conclusion": "El valor cultural requiere continuidad y sostenibilidad",
+      "texto_conclusion": "Los oficios, el teatro colectivo y los festivales aportan valor cultural y económico. Persisten retos de financiación, circulación, conservación de la memoria y transmisión de saberes.",
+      "nivel": 1,
+      "conclusion_id_padre": null,
+      "notas": "Síntesis ejecutiva de nivel 1 basada en las conclusiones de nivel 2 con ID 1, 2, 3, 13. Estas conservan la referencia a los hallazgos originales en la columna H. No incorpora nuevas mediciones ni agrega resultados de poblaciones diferentes. Fuente: https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=2044715689#gid=2044715689"
+    },
+    {
+      "conclusion_id": 201,
+      "tema": "Bienestar y convivencia",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "Las prácticas culturales fortalecen vínculos y bienestar",
+      "texto_conclusion": "Los participantes de programas artísticos reportan mayor bienestar, redes de apoyo y confianza. Su alcance depende también de las condiciones de vida y de entornos cercanos, seguros y participativos.",
+      "nivel": 1,
+      "conclusion_id_padre": null,
+      "notas": "Síntesis ejecutiva de nivel 1 basada en las conclusiones de nivel 2 con ID 6, 14, 15, 16, 17. Estas conservan la referencia a los hallazgos originales en la columna H. No incorpora nuevas mediciones ni agrega resultados de poblaciones diferentes. Fuente: https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=2044715689#gid=2044715689"
+    },
+    {
+      "conclusion_id": 202,
+      "tema": "Corresponsabilidad y territorio",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "La corresponsabilidad necesita condiciones para convertirse en práctica",
+      "texto_conclusion": "Valorar el cuidado del entorno no garantiza cambios de comportamiento. La experiencia territorial, la información oportuna y la organización comunitaria son claves para avanzar.",
+      "nivel": 1,
+      "conclusion_id_padre": null,
+      "notas": "Síntesis ejecutiva de nivel 1 basada en las conclusiones de nivel 2 con ID 18, 19, 22, 23, 24, 25, 26. Estas conservan la referencia a los hallazgos originales en la columna H. No incorpora nuevas mediciones ni agrega resultados de poblaciones diferentes. Fuente: https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=2044715689#gid=2044715689"
+    },
+    {
+      "conclusion_id": 203,
+      "tema": "Evidencia para decisiones públicas",
+      "linea_investigacion": "Cultura Ciudadana",
+      "titulo_conclusion": "Las decisiones requieren evidencia situada y evaluación rigurosa",
+      "texto_conclusion": "Los estudios de movilidad, ahorro de agua y vida nocturna muestran la necesidad de medir con continuidad, contrastar intervenciones y considerar sus límites y posibles efectos antes de decidir.",
+      "nivel": 1,
+      "conclusion_id_padre": null,
+      "notas": "Síntesis ejecutiva de nivel 1 basada en las conclusiones de nivel 2 con ID 27, 28, 29, 30, 31, 32. Estas conservan la referencia a los hallazgos originales en la columna H. No incorpora nuevas mediciones ni agrega resultados de poblaciones diferentes. Fuente: https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=2044715689#gid=2044715689"
+    }
+  ]
+}

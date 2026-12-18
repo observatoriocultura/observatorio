@@ -1,11 +1,13 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
+import { createBarriosLookup, getBarrioIdentity, normalizeAvisoState } from './avisosResiduos.js'
 
 const props = defineProps({
   avisos: {
     type: Array,
     default: () => [],
   },
+  catalogoBarrios: { type: Array, default: () => [] },
   loading: {
     type: Boolean,
     default: false,
@@ -65,43 +67,13 @@ const parseSheetDate = (value) => {
 }
 
 const timestampToIso = (timestamp) => new Date(timestamp).toISOString().slice(0, 10)
-
-const normalizeState = (value) => {
-  const original = String(value ?? '').trim()
-  const normalized = original
-    .toLocaleLowerCase('es-CO')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-
-  if (normalized === 'si') {
-    return { key: 'yes', value: 2, label: 'Sí se realizó', shortLabel: 'Sí' }
-  }
-
-  if (normalized === 'no') {
-    return { key: 'no', value: 1, label: 'No se realizó', shortLabel: 'No' }
-  }
-
-  if (!normalized || /^[-–—]$/.test(original)) {
-    return {
-      key: 'not-expected',
-      value: 0,
-      label: 'No se esperaba aviso',
-      shortLabel: 'No programado',
-    }
-  }
-
-  return {
-    key: 'missing',
-    value: null,
-    label: 'Estado sin información válida',
-    shortLabel: 'Sin información',
-  }
-}
+const barrioLookup = computed(() => createBarriosLookup(props.catalogoBarrios))
 
 const normalizedAvisos = computed(() =>
   props.avisos
     .map((aviso) => {
-      const barrio = String(aviso.barrio ?? '').trim()
+      const identity = getBarrioIdentity(aviso, barrioLookup.value)
+      const barrio = identity.name
       const timestamp = parseSheetDate(aviso.fecha)
 
       if (!barrio || timestamp === null) return null
@@ -109,15 +81,21 @@ const normalizedAvisos = computed(() =>
       return {
         ...aviso,
         barrio,
+        barrioKey: identity.key,
+        ase: identity.ase,
+        displayName: identity.displayName,
+        operatorStyle: identity.operatorStyle,
         timestamp,
         dateIso: timestampToIso(timestamp),
-        state: normalizeState(aviso.estado_aviso),
+        state: normalizeAvisoState(aviso.estado_aviso),
       }
     })
     .filter(Boolean),
 )
 
-const barrios = computed(() => [...new Set(normalizedAvisos.value.map((aviso) => aviso.barrio))])
+const barrios = computed(() => [
+  ...new Map(normalizedAvisos.value.map((aviso) => [aviso.barrioKey, aviso])).values(),
+])
 
 const dates = computed(() => {
   const sourceDates = normalizedAvisos.value.map((aviso) => aviso.timestamp)
@@ -166,7 +144,7 @@ const avisoByCell = computed(
   () =>
     new Map(
       normalizedAvisos.value.map((aviso) => [
-        `${aviso.barrio}${DATE_SEPARATOR}${aviso.dateIso}`,
+        `${aviso.barrioKey}${DATE_SEPARATOR}${aviso.dateIso}`,
         aviso,
       ]),
     ),
@@ -180,15 +158,20 @@ const missingState = {
 }
 
 const gridRows = computed(() =>
-  barrios.value.map((barrio, rowIndex) => ({
-    barrio,
+  barrios.value.map((identity, rowIndex) => ({
+    barrio: identity.barrio,
+    barrioKey: identity.barrioKey,
+    ase: identity.ase,
+    displayName: identity.displayName,
+    operatorStyle: identity.operatorStyle,
     rowIndex,
     cells: dates.value.map((date, columnIndex) => {
-      const aviso = avisoByCell.value.get(`${barrio}${DATE_SEPARATOR}${date.iso}`)
+      const aviso = avisoByCell.value.get(`${identity.barrioKey}${DATE_SEPARATOR}${date.iso}`)
 
       return {
-        key: `${barrio}${DATE_SEPARATOR}${date.iso}`,
-        barrio,
+        key: `${identity.barrioKey}${DATE_SEPARATOR}${date.iso}`,
+        barrio: identity.barrio,
+        displayName: identity.displayName,
         rowIndex,
         columnIndex,
         date,
@@ -208,7 +191,6 @@ const summary = computed(() => {
   return {
     completed,
     missed,
-    notScheduled: values.filter((value) => value === 0).length,
     compliance: expected > 0 ? Math.round((completed / expected) * 100) : 0,
   }
 })
@@ -219,7 +201,7 @@ const dateGridStyle = computed(() => ({
 
 const formatCellAriaLabel = (cell) => {
   const details = [
-    cell.barrio,
+    cell.displayName,
     cell.date.label,
     cell.state.label,
     cell.aviso?.hora_aviso ? `hora ${cell.aviso.hora_aviso}` : '',
@@ -313,12 +295,11 @@ watch(
 </script>
 
 <template>
-  <section class="dataviz-card" aria-labelledby="avisos-dataviz-title">
-    <header class="dataviz-header">
+  <section class="dataviz-card avisos-panel" aria-labelledby="avisos-dataviz-title">
+    <header class="avisos-panel-header">
       <div>
-        <p class="section-kicker">Visualización temporal</p>
-        <h2 id="avisos-dataviz-title">Cumplimiento de avisos por barrio</h2>
-        <p>Cada celda representa el estado del aviso para un barrio en una fecha determinada.</p>
+        <h2 id="avisos-dataviz-title" class="avisos-panel-title">Calendario de avisos</h2>
+        <p class="avisos-panel-description">Consulta el estado diario de los avisos por barrio.</p>
       </div>
 
       <div v-if="normalizedAvisos.length" class="metrics" aria-label="Resumen de avisos">
@@ -334,23 +315,19 @@ watch(
           <span>No realizados</span>
           <strong>{{ summary.missed }}</strong>
         </article>
-        <article>
-          <span>No programados</span>
-          <strong>{{ summary.notScheduled }}</strong>
-        </article>
       </div>
     </header>
 
-    <div v-if="loading" class="dataviz-state" role="status">
+    <div v-if="loading" class="avisos-state" role="status">
       <span class="dataviz-spinner" aria-hidden="true"></span>
       Preparando visualización…
     </div>
 
-    <div v-else-if="error" class="dataviz-state dataviz-state--error" role="alert">
+    <div v-else-if="error" class="avisos-state" role="alert">
       La visualización estará disponible cuando se puedan cargar los avisos.
     </div>
 
-    <div v-else-if="normalizedAvisos.length === 0" class="dataviz-state">
+    <div v-else-if="normalizedAvisos.length === 0" class="avisos-state">
       No hay avisos con barrio y fecha válidos para visualizar.
     </div>
 
@@ -381,9 +358,10 @@ watch(
             </div>
           </div>
 
-          <div v-for="row in gridRows" :key="row.barrio" class="matrix-row" role="row">
-            <div class="barrio-label" role="rowheader" :title="row.barrio">
-              {{ row.barrio }}
+          <div v-for="row in gridRows" :key="row.barrioKey" class="matrix-row" role="row">
+            <div class="barrio-label" role="rowheader" :title="row.displayName">
+              <span class="barrio-name">{{ row.barrio }}</span>
+              <span class="operator-badge" :style="row.operatorStyle">{{ row.ase }}</span>
             </div>
             <div class="date-grid" :style="dateGridStyle" role="presentation">
               <button
@@ -424,12 +402,14 @@ watch(
 
       <div class="selected-detail" aria-live="polite">
         <template v-if="selectedCell">
-          <strong>{{ selectedCell.barrio }}</strong>
+          <strong>{{ selectedCell.displayName }}</strong>
           <span>{{ selectedCell.date.label }}</span>
           <span class="selected-state" :class="`selected-state--${selectedCell.state.key}`">
             {{ selectedCell.state.label }}
           </span>
-          <span v-if="selectedCell.aviso?.hora_aviso">Hora: {{ selectedCell.aviso.hora_aviso }}</span>
+          <span v-if="selectedCell.aviso?.hora_aviso"
+            >Hora: {{ selectedCell.aviso.hora_aviso }}</span
+          >
           <span v-if="selectedCell.aviso?.control">Control: {{ selectedCell.aviso.control }}</span>
           <span v-if="selectedCell.aviso?.notas">Notas: {{ selectedCell.aviso.notas }}</span>
         </template>
@@ -437,7 +417,7 @@ watch(
       </div>
     </div>
 
-    <p v-if="normalizedAvisos.length" class="chart-note">
+    <p v-if="normalizedAvisos.length" class="chart-note avisos-note">
       El porcentaje de cumplimiento considera únicamente los registros en los que se esperaba un
       aviso. Desplaza la matriz horizontalmente para recorrer todas las fechas.
     </p>
@@ -451,7 +431,7 @@ watch(
         role="tooltip"
       >
         <span class="matrix-tooltip-date">{{ tooltip.cell.date.label }}</span>
-        <strong>{{ tooltip.cell.barrio }}</strong>
+        <strong>{{ tooltip.cell.displayName }}</strong>
         <span>{{ tooltip.cell.state.label }}</span>
         <span v-if="tooltip.cell.aviso?.hora_aviso">Hora: {{ tooltip.cell.aviso.hora_aviso }}</span>
         <span v-if="tooltip.cell.aviso?.control">Control: {{ tooltip.cell.aviso.control }}</span>
@@ -464,89 +444,50 @@ watch(
 </template>
 
 <style scoped>
-.dataviz-card {
-  margin-bottom: 2rem;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #dfe5e1;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 16px 45px rgba(29, 54, 38, 0.08);
-}
-
-.dataviz-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 1.5rem;
-  border-bottom: 1px solid #e7ebe8;
-}
-
-.section-kicker {
-  margin: 0 0 0.4rem;
-  color: #317449;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
-.dataviz-header h2 {
-  margin: 0 0 0.4rem;
-  color: #1e2923;
-  font-size: 1.35rem;
-  font-weight: 800;
-}
-
-.dataviz-header p:last-child {
-  margin: 0;
-  color: #6a7871;
-  font-size: 0.9rem;
-}
-
 .metrics {
   display: grid;
-  grid-template-columns: repeat(4, minmax(86px, 1fr));
-  gap: 0.5rem;
-  flex: 0 0 auto;
+  grid-template-columns: repeat(3, minmax(86px, 1fr));
+  gap: 0.4rem;
+  flex: 0 1 auto;
 }
 
 .metrics article {
-  min-width: 90px;
-  padding: 0.65rem 0.8rem;
-  border-radius: 10px;
-  background: #f2f6f3;
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--avisos-divider);
+  border-radius: 8px;
+  background: var(--avisos-soft);
 }
 
 .metrics span {
   display: block;
-  color: #6d7b73;
-  font-size: 0.66rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  color: var(--avisos-muted);
+  font-size: 0.74rem;
+  font-weight: 750;
 }
 
 .metrics strong {
   display: block;
   margin-top: 0.1rem;
-  color: #277044;
-  font-size: 1.25rem;
+  color: var(--avisos-green-text);
+  font-size: 1.18rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .metrics .metric--alert strong {
-  color: #bd4141;
+  color: var(--avisos-error);
 }
 
 .matrix-region {
   min-width: 0;
-  padding-top: 0.9rem;
+  padding-top: 0.65rem;
 }
 
 .matrix-scroll {
   --cell-size: 13px;
   --cell-gap: 3px;
-  --label-width: 205px;
+  --matrix-row-height: 38px;
+  --label-width: 300px;
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -559,7 +500,7 @@ watch(
 .contribution-matrix {
   width: max-content;
   min-width: 100%;
-  padding: 0 1.25rem 1rem 0;
+  padding: 0 var(--avisos-panel-padding) 0.7rem 0;
 }
 
 .matrix-header-row,
@@ -578,10 +519,10 @@ watch(
   display: flex;
   align-items: center;
   width: var(--label-width);
-  padding: 0 0.85rem 0 1.25rem;
-  border-right: 1px solid #e4e9e6;
-  color: #46554c;
-  background: #fff;
+  padding: 0 0.65rem 0 var(--avisos-panel-padding);
+  border-right: 1px solid var(--avisos-divider);
+  color: var(--avisos-ink);
+  background: var(--avisos-surface);
   font-size: 0.72rem;
 }
 
@@ -595,11 +536,25 @@ watch(
 }
 
 .barrio-label {
-  min-height: calc(var(--cell-size) + var(--cell-gap));
+  gap: 0.4rem;
+  min-height: var(--matrix-row-height);
   overflow: hidden;
   font-weight: 650;
-  text-overflow: ellipsis;
+  line-height: 1.35;
   white-space: nowrap;
+}
+
+.barrio-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barrio-label .operator-badge {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .month-grid,
@@ -633,7 +588,7 @@ watch(
 .date-grid {
   align-content: center;
   align-items: center;
-  min-height: calc(var(--cell-size) + var(--cell-gap));
+  min-height: var(--matrix-row-height);
 }
 
 .contribution-cell {
@@ -690,8 +645,8 @@ watch(
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.8rem 1.5rem;
-  border-top: 1px solid #edf0ee;
+  padding: 0.65rem var(--avisos-panel-padding);
+  border-top: 1px solid var(--avisos-divider);
 }
 
 .legend {
@@ -746,11 +701,11 @@ watch(
   flex-wrap: wrap;
   gap: 0.35rem 0.8rem;
   min-height: 2.65rem;
-  margin: 0 1.5rem 1rem;
+  margin: 0 var(--avisos-panel-padding) 0.75rem;
   padding: 0.65rem 0.8rem;
   border-radius: 8px;
   color: #5e6d64;
-  background: #f4f7f5;
+  background: var(--avisos-soft);
   font-size: 0.78rem;
 }
 
@@ -775,36 +730,18 @@ watch(
   color: #68766e;
 }
 
-.dataviz-state {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-  min-height: 22rem;
-  padding: 2rem;
-  color: #69776f;
-  text-align: center;
-}
-
-.dataviz-state--error {
-  color: #a03636;
-}
-
 .dataviz-spinner {
   width: 1.15rem;
   height: 1.15rem;
   border: 2px solid #c9d8ce;
-  border-top-color: #276a3e;
+  border-top-color: var(--avisos-green);
   border-radius: 50%;
   animation: spin 700ms linear infinite;
 }
 
 .chart-note {
-  margin: 0;
-  padding: 0.9rem 1.5rem 1.15rem;
-  border-top: 1px solid #edf0ee;
-  color: #738078;
-  font-size: 0.78rem;
+  padding: 0.65rem var(--avisos-panel-padding);
+  border-top: 1px solid var(--avisos-divider);
 }
 
 .matrix-tooltip {
@@ -852,11 +789,6 @@ watch(
 }
 
 @media (max-width: 980px) {
-  .dataviz-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
   .metrics {
     width: 100%;
   }
@@ -872,32 +804,26 @@ watch(
 }
 
 @media (max-width: 600px) {
-  .dataviz-header {
-    padding: 1.15rem;
-  }
-
   .metrics {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .matrix-scroll {
     --cell-size: 12px;
     --cell-gap: 3px;
-    --label-width: 155px;
+    --label-width: 190px;
   }
 
-  .matrix-corner,
   .barrio-label {
-    padding-left: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.1rem;
   }
 
-  .matrix-footer,
-  .chart-note {
-    padding-inline: 1.15rem;
-  }
-
-  .selected-detail {
-    margin-inline: 1.15rem;
+  .barrio-name,
+  .barrio-label .operator-badge {
+    max-width: 100%;
   }
 }
 

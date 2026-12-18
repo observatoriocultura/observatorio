@@ -1,0 +1,56 @@
+{
+  "anio": 2026,
+  "fecha_consulta": "2026-12-17",
+  "fuente": {
+    "url": "https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=766219235#gid=766219235",
+    "hoja": "publicaciones",
+    "rango": "A1:M20"
+  },
+  "publicaciones": [
+    {
+      "id": 5000,
+      "nombre": "Preguntar y Conversar: reflexiones desde Bogotá sobre el lugar de la cultura en las ciudades iberoamericanas",
+      "coleccion": "",
+      "categoria": "",
+      "descripcion": "Continuación de una conversación regional sobre el presente y el futuro de las ciudades desde la cultura, que inició en septiembre de 2025 en el Encuentro Ciudades y Culturas en Iberoamérica, y contó con la participación de liderazgos culturales de 82 ciudades de 22 países.",
+      "año": 2026,
+      "slug": "preguntar-y-conversar-reflexiones-desde-bogota-sobre-el-lugar-de-la-cultura-en-las-ciudades-iberoamericanas",
+      "url_publicacion": "https://www.culturarecreacionydeporte.gov.co/es/publicaciones-editoriales/preguntar-y-conversar-reflexiones-desde-bogota-sobre-el-lugar-de-la",
+      "url_drive": "",
+      "url_repositorio": "",
+      "url_archivo": "https://www.culturarecreacionydeporte.gov.co/sites/default/files/noticias/archivos/2026-04/preguntaryconversar.pdf",
+      "url_imagen": "https://vkbvmifeinhobmdqqvgo.supabase.co/storage/v1/object/public/general/publicaciones/5000.png",
+      "en_diapositiva": "Sí"
+    },
+    {
+      "id": 6000,
+      "nombre": "Impactos de la transformación digital en la cultura",
+      "coleccion": "",
+      "categoria": "Diplomado",
+      "descripcion": "Resultado de un proceso de formación internacional en colaboración con la OEI - Organización de Estados Iberoamericanos - que analiza cómo las tecnologías están transformando prácticas, accesos y experiencias culturales.",
+      "año": 2026,
+      "slug": "impactos-de-la-transformacion-digital-en-la-cultura",
+      "url_publicacion": "https://www.culturarecreacionydeporte.gov.co/es/publicaciones-editoriales/impactos-de-la-transformacion-digital-en-la-cultura-0",
+      "url_drive": "",
+      "url_repositorio": "",
+      "url_archivo": "https://www.culturarecreacionydeporte.gov.co/sites/default/files/noticias/archivos/2026-04/impactosdelatransformaciondigitalenlacultura2026_1.pdf",
+      "url_imagen": "https://vkbvmifeinhobmdqqvgo.supabase.co/storage/v1/object/public/general/publicaciones/6000.png",
+      "en_diapositiva": "Sí"
+    },
+    {
+      "id": 7000,
+      "nombre": "Ciudades conectadas: vida cotidiana, cultura y transformación digital en Iberoamérica - Bogotá, Ciudad de México y Río de Janeiro",
+      "coleccion": "",
+      "categoria": "Investigación",
+      "descripcion": "Investigación junto a la OEI sobre cómo el celular y las plataformas digitales están transformando la vida cotidiana, los vínculos sociales, el bienestar personal, la salud mental, la participación y las formas de consumo y creación cultural en estas tres ciudades.",
+      "año": 2026,
+      "slug": "ciudades-conectadas-vida-cotidiana-cultura-y-transformacion-digital-en-iberoamerica-bogota-ciudad-de-mexico-y-rio-de-janeiro",
+      "url_publicacion": "https://www.culturarecreacionydeporte.gov.co/es/publicaciones-editoriales/ciudades-conectadas-vida-cotidiana-cultura-y-transformacion-digital-en",
+      "url_drive": "",
+      "url_repositorio": "",
+      "url_archivo": "https://www.culturarecreacionydeporte.gov.co/sites/default/files/noticias/archivos/2026-04/ciudadesconectadas.pdf",
+      "url_imagen": "https://vkbvmifeinhobmdqqvgo.supabase.co/storage/v1/object/public/general/publicaciones/7000.png",
+      "en_diapositiva": "Sí"
+    }
+  ]
+}

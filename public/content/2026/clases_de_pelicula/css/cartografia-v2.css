@@ -1,0 +1,387 @@
+/* DISTRIBUCIÓN DE GRÁFICOS EN DOS COLUMNAS */
+
+.clases-pelicula #panel-recorrido .cv2-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    margin-top: 20px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-main,
+.clases-pelicula #panel-recorrido .cv2-detail {
+    min-width: 0;
+    padding: 18px;
+    margin: 0;
+    border: 1px solid #e1dce7;
+    border-radius: 12px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-grid .cv2-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 7px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-grid .cv2-bar {
+    height: 30px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-grid .cv2-axis {
+    margin: 0 7px;
+}
+
+.clases-pelicula #panel-recorrido .story-testimonios {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f7f4fa;
+    border-radius: 10px;
+}
+
+.clases-pelicula #panel-recorrido .story-testimonio-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.clases-pelicula #panel-recorrido .story-testimonio-controls button {
+    border: 1px solid #ded5e7;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #55347d;
+    padding: 6px 14px;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .clases-pelicula #panel-recorrido .cv2-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   GRÁFICOS ECHARTS
+========================================== */
+
+.clases-pelicula #panel-recorrido .cv2-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.clases-pelicula #panel-recorrido .cv2-main,
+.clases-pelicula #panel-recorrido .cv2-detail {
+    min-width: 0;
+    padding: 16px;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #e5e0eb;
+    border-radius: 10px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-echart {
+    width: 100%;
+    min-width: 0;
+    margin: 8px 0;
+}
+
+.clases-pelicula #panel-recorrido .cv2-grid h3 {
+    font-size: 1.2rem;
+    color: #55347d;
+    margin-bottom: 12px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-legend {
+    font-size: 0.8rem;
+    margin: 10px 0;
+}
+
+.clases-pelicula #panel-recorrido .cv2-note {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #716A7D;
+}
+
+@media (max-width: 900px) {
+
+    .clases-pelicula #panel-recorrido .cv2-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* TESTIMONIOS DE ANCHO COMPLETO */
+
+.clases-pelicula #panel-recorrido .cv2-grid {
+    align-items: stretch;
+    gap: 18px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-grid > .story-testimonios {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e0eb;
+    border-radius: 12px;
+}
+
+.clases-pelicula #panel-recorrido .story-testimonio-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #55347d;
+    margin-bottom: 16px;
+}
+
+.clases-pelicula #panel-recorrido .story-testimonio-quote {
+    margin: 12px 0;
+    padding: 8px 20px;
+    border-left: 3px solid #9272b1;
+}
+
+.clases-pelicula #panel-recorrido .story-testimonio-controls button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* RECUPERAR LOS COLORES DE LAS LEYENDAS */
+
+.clases-pelicula #panel-recorrido .cv2-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-legend i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #79559d;
+}
+
+.clases-pelicula #panel-recorrido .cv2-detail .cv2-legend i {
+    background: #eac64d;
+}
+
+.clases-pelicula #panel-recorrido .cv2-legend span:last-child i {
+    background: #e4e1e8;
+}
+
+/* ==========================================
+   INDICADORES GENERALES
+========================================== */
+
+.clases-pelicula #panel-recorrido .cv2-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0 0 24px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-indicadores > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #e5e0eb;
+    border-radius: 12px;
+    padding: 22px 12px;
+    text-align: center;
+    gap: 8px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-indicadores strong {
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #55347d;
+    line-height: 1;
+}
+
+.clases-pelicula #panel-recorrido .cv2-indicadores span {
+    font-size: 0.88rem;
+    color: #625b6c;
+    font-weight: 500;
+}
+
+@media (max-width: 700px) {
+
+    .clases-pelicula #panel-recorrido .cv2-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* INDICADORES COMPACTOS */
+
+.clases-pelicula #panel-recorrido .cv2-indicadores {
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-indicadores > div {
+    padding: 12px 10px;
+    border-radius: 10px;
+    gap: 5px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-indicadores strong {
+    font-size: 1.8rem;
+}
+
+.clases-pelicula #panel-recorrido .cv2-indicadores span {
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   TARJETAS DE TESTIMONIOS
+========================================= */
+
+.clases-pelicula .cv2-quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+    margin: 20px 0;
+}
+
+.clases-pelicula .cv2-quotes-grid .cv2-quote-card {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 24px;
+    background: #F5F2F9;
+    border: 1px solid #E7DFEF;
+    border-radius: 12px;
+}
+
+.clases-pelicula .cv2-quote-mark {
+    display: block;
+    height: 35px;
+    font-family: Georgia, serif;
+    font-size: 3.5rem;
+    font-weight: bold;
+    line-height: 1;
+    color: #9272B1;
+}
+
+.clases-pelicula .cv2-quote-card p {
+    margin: 8px 0 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #453D50;
+}
+
+.clases-pelicula .story-testimonio-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.clases-pelicula .story-testimonio-counter {
+    font-size: 0.85rem;
+    color: #625B6C;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 900px) {
+    .clases-pelicula .cv2-quotes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .clases-pelicula .cv2-quotes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   AJUSTES DE NAVEGACIÓN Y CONTEXTO
+========================================= */
+
+/* Instrucción para explorar los resultados */
+
+.clases-pelicula #panel-recorrido .cv2-instruction {
+    font-size: 0.85rem;
+    color: #756D80;
+    margin: 6px 0 14px;
+    line-height: 1.5;
+}
+
+/* Categoría activa en los testimonios */
+
+.clases-pelicula #panel-recorrido .cv2-quote-context {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 16px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-quote-context span {
+    display: inline-block;
+    background: #F0EAF7;
+    color: #59377D;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 6px;
+    line-height: 1.5;
+}
+
+/* Navegación del recorrido más compacta */
+
+.clases-pelicula #panel-recorrido .story-nav-wrapper {
+    padding: 12px 20px 14px;
+    margin: 18px 0 20px;
+}
+
+.clases-pelicula #panel-recorrido .story-nav-label {
+    margin-bottom: 6px;
+}
+
+.clases-pelicula #panel-recorrido .journey-navigation button::before {
+    margin: 6px auto 5px;
+}
+
+.clases-pelicula #panel-recorrido .journey-navigation::before {
+    top: 14px;
+}
+
+.clases-pelicula #panel-recorrido .cv2-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    margin: 0 0 8px;
+    border: 1px solid #D8CDE5;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #59377D;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.clases-pelicula #panel-recorrido .cv2-reset:hover {
+    background: #F0EAF7;
+    border-color: #9272B1;
+}
+

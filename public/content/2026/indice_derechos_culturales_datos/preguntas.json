@@ -1,0 +1,370 @@
+[
+  {
+    "cod_pregunta": "PACCP_2025_P02",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "2",
+    "pregunta": "¿Practica actualmente alguna actividad cultural, artística o creativa?",
+    "orden": 2,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P05",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "5",
+    "pregunta": "¿Usted cobró por esa actividad que realizó en los últimos 12 meses? Aplica solamente para quienes realizan alguna actividad artística o creativa.",
+    "orden": 5,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P06",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "6",
+    "pregunta": "En los últimos 12 meses, ¿usted ha destinado recursos para poder realizar esa actividad artística o creativa, como compra de implementos, compra o alquiler de vestuarios, alquiler de espacios, contratación de personas, pago de talleres, cursos, e",
+    "orden": 6,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P15",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "15",
+    "pregunta": "¿En los últimos 12 meses, usted ha asistido o accedido en Bogotá, al menos una vez a…?",
+    "orden": 15,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P21",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "21",
+    "pregunta": "En los últimos 12 meses, ¿usted ha destinado dinero para…?",
+    "orden": 21,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P32",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "32",
+    "pregunta": "Equipamientos culturales en su localidad que visitó o utilizó en los últimos 12 meses:",
+    "orden": 32,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P33",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "33",
+    "pregunta": "Equipamientos culturales en la ciudad que visitó o utilizó en los últimos 12 meses:",
+    "orden": 33,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P44",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "44",
+    "pregunta": "Para cada uno de los siguientes grupos o comunidades, dígame si hay alguno con cuyas actividades, causas o manifestaciones culturales usted se siente identificado(a) y si hace parte de este grupo o comunidad Sí",
+    "orden": 44,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P45",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "45",
+    "pregunta": "En los últimos 12 meses, ¿en cuáles actividades ha participado donde personas de distintas culturas o comunidades",
+    "orden": 45,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P46",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "46",
+    "pregunta": "Respecto a la diversidad de expresiones artísticas, culturales o patrimoniales que ocurren en la ciudad, usted…",
+    "orden": 46,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P51",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "51",
+    "pregunta": "De las siguientes prácticas, ¿Cuáles realiza?",
+    "orden": 51,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "ICC_2025_P02",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "2",
+    "pregunta": "Frente a personas de origen social, costumbres, creencias y opiniones distintas a las suyas o de las de su hogar, usted normalmente",
+    "orden": 2,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "ICC_2025_P04",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "4",
+    "pregunta": "Dígame por favor su nivel de acuerdo o desacuerdo con las siguientes armaciones relacionadas con discriminación y respeto a la diferencia.",
+    "orden": 4,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "ICC_2025_P07",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "7",
+    "pregunta": "Ahora voy a leerle una situación. Dígame si la presenció durante el último mes. Hechos violentos de discriminación en el espacio público, hacia personas por su condición étnica, identidad de género, orientación sexual, condición de discapacidad o",
+    "orden": 7,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "ICC_2025_P14",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "14",
+    "pregunta": "Por su propia iniciativa, ¿usted actualmente participa o ha participado en los últimos doce (12) meses en algún proyecto, actividad o campaña orientada al mejoramiento de…?",
+    "orden": 14,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "ICC_2025_P18",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "18",
+    "pregunta": "¿Usted ha participado en alguno de los siguientes tipos de procesos asociativos/ organizaciones sociales?",
+    "orden": 18,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "ICC_2025_P19",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "19",
+    "pregunta": "¿Usted ha participado en alguno de los siguientes espacios promovidos por el Distrito?",
+    "orden": 19,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "ICC_2025_P23",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "23",
+    "pregunta": "¿Qué tanto cree que el Distrito facilita o incentiva la participación incidente? Es decir una participación ciudadana con capacidad de influir, modificar o determinar decisiones públicas, y no se limita únicamente a informar, consultar o escuchar",
+    "orden": 23,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "ICC_2025_P55",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "55",
+    "pregunta": "Dígame si usted se siente orgulloso de vivir en Bogotá",
+    "orden": 55,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "ICC_2025_P62",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "62",
+    "pregunta": "Para usted el espacio público es un lugar…",
+    "orden": 62,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "LEO_2025_P07",
+    "cod_encuesta": "LEO_2025",
+    "num_pregunta": "7",
+    "pregunta": "¿Con qué frecuencia leyó en los últimos 12 meses? (Incluya lectura impresa o digital)",
+    "orden": 7,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "LEO_2025_P26",
+    "cod_encuesta": "LEO_2025",
+    "num_pregunta": "26",
+    "pregunta": "¿Con qué frecuencia escribió en los últimos 12 meses? (Incluya escritura impresa o digital)",
+    "orden": 26,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "LEO_2025_P37",
+    "cod_encuesta": "LEO_2025",
+    "num_pregunta": "37",
+    "pregunta": "a...n: participa en alguna de las formas de oralidad (a-m) o marcó Otra (n)",
+    "orden": 37,
+    "observaciones": "El texto disponible describe una condición de cálculo; revisar y sustituir por el enunciado literal del cuestionario."
+  },
+  {
+    "cod_pregunta": "ECA_2024_P49",
+    "cod_encuesta": "ECA_2024",
+    "num_pregunta": "49",
+    "pregunta": null,
+    "orden": 49,
+    "observaciones": "Enunciado no disponible en subindices. Completar desde el cuestionario original."
+  },
+  {
+    "cod_pregunta": "ECA_2024_P51",
+    "cod_encuesta": "ECA_2024",
+    "num_pregunta": "51",
+    "pregunta": "¿Conoce acciones que puedan aportar a la regeneración de ecosistemas en Bogotá?",
+    "orden": 51,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "ECA_2024_P62",
+    "cod_encuesta": "ECA_2024",
+    "num_pregunta": "62",
+    "pregunta": "¿De quién es la responsabilidad de proteger el agua en la ciudad?",
+    "orden": 62,
+    "observaciones": null
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P22",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "22",
+    "pregunta": "Diga si está de acuerdo con las siguientes afirmaciones",
+    "orden": 22,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P26",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "26",
+    "pregunta": "Respecto a la formación en arte, cultura y/o patrimonio, indique con cuál de las siguientes afirmaciones se siente más identificado:",
+    "orden": 26,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P30",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "30",
+    "pregunta": "¿Qué tan de acuerdo está con las siguientes afirmaciones acerca de la la formación artística, cultural y/o patrimonial que",
+    "orden": 30,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P88",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "88",
+    "pregunta": "Dígame si está de acuerdo con las siguientes afirmaciones",
+    "orden": 88,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "PACCP_2025_P89",
+    "cod_encuesta": "PACCP_2025",
+    "num_pregunta": "89",
+    "pregunta": "¿Qué tan feliz se siente usted cuando realiza o asiste a alguna actividad artística, cultural o creativa?",
+    "orden": 89,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P21",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "21",
+    "pregunta": "¿Qué tan efectivo considera usted resulta participar en espacios promovidos por el Distrito para la solución de los problemas de la ciudad?",
+    "orden": 21,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P25",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "25",
+    "pregunta": "Diga qué tan de acuerdo está con cada una de las siguientes formas para gobernar este país, siendo 1 nada de acuerdo y 4 totalmente de acuerdo",
+    "orden": 25,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P28",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "28",
+    "pregunta": "Dígame que tanto confía en...:",
+    "orden": 28,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P48",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "48",
+    "pregunta": "¿En cuáles de éstos derechos considera usted que la población adulta, entre los 29 y 59 años, ha sido vulnerada?",
+    "orden": 48,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P50",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "50",
+    "pregunta": "En una escala de 1 a 4, donde 1 es Nada importante y 4 Muy importante, ¿qué tan importante es en su vida poder ayudar a otros?",
+    "orden": 50,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P51",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "51",
+    "pregunta": "Por lo general usted confía en:",
+    "orden": 51,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P52",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "52",
+    "pregunta": "Qué tan libre se siente para expresar su opinión frente a desconocidos en…",
+    "orden": 52,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P54",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "54",
+    "pregunta": "Dígame por favor si está en desacuerdo o de acuerdo con la siguiente afirmación:",
+    "orden": 54,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P94",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "94",
+    "pregunta": "En su opinión, para la mayoría de los habitantes de Bogotá, cuidar el ambiente y la biodiversidad de la ciudad y sus alrededores es:",
+    "orden": 94,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P100",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "100",
+    "pregunta": "En un recorrido habitual de la casa al trabajo o de la casa al lugar de estudio, ¿Qué medios de transporte utiliza? Selecciónelos en orden de uso: Primera respuesta",
+    "orden": 100,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P101",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "101",
+    "pregunta": "Por favor califique de 1 a 5 su nivel de satisfacción con la manera como usted se moviliza principalmente, siendo 1 la peor calificación y 5 la mejor calificación.",
+    "orden": 101,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P103",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "103",
+    "pregunta": "Ahora voy a leerle una lista de situaciones que se presentan en la ciudad. Dígame si las presenció durante la semana pasada.",
+    "orden": 103,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P105",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "105",
+    "pregunta": "Dígame si está de acuerdo o en desacuerdo con las siguientes afirmaciones:",
+    "orden": 105,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "ICC_2025_P110",
+    "cod_encuesta": "ICC_2025",
+    "num_pregunta": "110",
+    "pregunta": null,
+    "orden": 110,
+    "observaciones": "Enunciado no disponible en subindices. Completar desde el cuestionario original. Encuesta identificada mediante el indicador padre."
+  },
+  {
+    "cod_pregunta": "LEO_2025_P10",
+    "cod_encuesta": "LEO_2025",
+    "num_pregunta": "10",
+    "pregunta": "¿En los últimos 12 meses… ?",
+    "orden": 10,
+    "observaciones": "Encuesta identificada mediante el indicador padre."
+  }
+]

@@ -11,7 +11,7 @@
         {{ errorMessage }}
       </div>
 
-      <div v-if="investigaciones.length === 0" class="alert alert-info">
+      <div v-if="investigacionesDisponibles.length === 0" class="alert alert-info">
         No hay investigaciones disponibles.
       </div>
 
@@ -19,7 +19,7 @@
         v-show="section === 'results'"
         v-model:search-term="searchInput"
         :investigaciones="investigacionesFiltradas"
-        :total-count="investigaciones.length"
+        :total-count="investigacionesDisponibles.length"
         :base-url="baseUrl"
         @select="showDetail"
       />
@@ -67,12 +67,30 @@ const removeDiacritics = (text) =>
 
 const normalizeText = (value) => removeDiacritics(value).trim()
 
+const productosVisibles = computed(() =>
+  productos.value.filter(
+    (producto) =>
+      producto.titulo &&
+      shouldIncludeProducto(producto) &&
+      producto.url &&
+      producto.url.trim() !== '',
+  ),
+)
+
+const investigacionesDisponibles = computed(() => {
+  const idsConProductos = new Set(
+    productosVisibles.value.map((producto) => String(producto.investigacion_id)),
+  )
+
+  return investigaciones.value.filter((investigacion) => idsConProductos.has(String(investigacion.id)))
+})
+
 const investigacionesFiltradas = computed(() => {
-  if (!searchInput.value.trim()) return investigaciones.value
+  if (!searchInput.value.trim()) return investigacionesDisponibles.value
 
   const terms = normalizeText(searchInput.value).split(/\s+/)
 
-  return investigaciones.value.filter((investigacion) => {
+  return investigacionesDisponibles.value.filter((investigacion) => {
     const fullText = removeDiacritics(
       [
         investigacion.titulo,
@@ -93,13 +111,9 @@ const investigacionesFiltradas = computed(() => {
 const productosFiltrados = computed(() => {
   if (!currentInvestigacion.value) return []
 
-  return productos.value.filter(
+  return productosVisibles.value.filter(
     (producto) =>
-      String(producto.investigacion_id) === String(currentInvestigacion.value.id) &&
-      producto.titulo &&
-      shouldIncludeProducto(producto) &&
-      producto.url &&
-      producto.url.trim() !== '',
+      String(producto.investigacion_id) === String(currentInvestigacion.value.id),
   )
 })
 
@@ -162,26 +176,18 @@ const normalizeHallazgo = (hallazgo, index) => ({
     hallazgo.id_investigacion ??
     hallazgo.investigacionId ??
     hallazgo.investigacion,
-  orden: hallazgo.orden ?? index + 1,
+  orden: hallazgo.orden ?? hallazgo.numero ?? index + 1,
   titulo: hallazgo.titulo ?? hallazgo.nombre ?? hallazgo.hallazgo ?? '',
   texto:
     hallazgo.texto ??
+    hallazgo.texto_hallazgo ??
     hallazgo.descripcion ??
     hallazgo.contenido ??
     hallazgo.detalle ??
     hallazgo.resumen ??
     '',
-  unidad_medida: hallazgo.unidad_medida ?? hallazgo.unidad ?? hallazgo.medida,
+  unidad_medida: hallazgo.unidad_medida ?? hallazgo.variable ?? hallazgo.unidad ?? hallazgo.medida,
 })
-
-const cargarHallazgosLocales = async () => {
-  const response = await fetch(`${baseUrl}content/investigaciones/hallazgos.json`)
-  if (!response.ok) {
-    throw new Error('No fue posible cargar los hallazgos locales.')
-  }
-
-  return response.json()
-}
 
 const cargarInvestigaciones = async () => {
   const { data, error } = await supabase
@@ -216,14 +222,7 @@ const cargarHallazgos = async () => {
 
   if (error) throw error
 
-  const hallazgosSupabase = (data ?? []).map(normalizeHallazgo)
-  if (hallazgosSupabase.length > 0) {
-    hallazgos.value = hallazgosSupabase
-    return
-  }
-
-  const hallazgosLocales = await cargarHallazgosLocales()
-  hallazgos.value = (hallazgosLocales ?? []).map(normalizeHallazgo)
+  hallazgos.value = (data ?? []).map(normalizeHallazgo)
 }
 
 onMounted(async () => {
@@ -239,7 +238,7 @@ onMounted(async () => {
 
     const invId = route.query.investigacion_id
     if (invId) {
-      const found = investigaciones.value.find((inv) => String(inv.id) === String(invId))
+      const found = investigacionesDisponibles.value.find((inv) => String(inv.id) === String(invId))
       if (found) {
         currentInvestigacion.value = found
         section.value = 'detail'
