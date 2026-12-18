@@ -5,28 +5,51 @@
       <h1 id="gcc-operation-title">Operación de Analítica en 2026</h1>
     </header>
 
-    <dl class="gcc-operation__metrics" aria-label="Indicadores de operación de 2026">
+    <div class="gcc-operation__workspace">
+      <dl class="gcc-operation__metrics" aria-label="Indicadores de operación de 2026">
+        <div
+          v-for="(metric, index) in metrics"
+          :key="metric.id"
+          class="gcc-operation__card"
+          :style="{ '--metric-color': metric.color }"
+          :class="{
+            'gcc-operation__card--featured': metric.featured,
+            'gcc-operation__card--pending': metric.pending,
+          }"
+        >
+          <dt>
+            <i :class="['bi', metric.icon]" aria-hidden="true"></i>
+            <span>{{ metric.label }}</span>
+          </dt>
+          <dd>
+            <span aria-hidden="true">{{ formatNumber(values[index]) }}</span>
+            <span class="visually-hidden">{{ formatNumber(metric.value) }}</span>
+            <small v-if="metric.note">{{ metric.note }}</small>
+          </dd>
+        </div>
+      </dl>
       <div
-        v-for="(metric, index) in metrics"
-        :key="metric.id"
-        class="gcc-operation__card"
-        :style="{ '--metric-color': metric.color }"
-        :class="{
-          'gcc-operation__card--featured': metric.featured,
-          'gcc-operation__card--pending': metric.pending,
-        }"
+        class="gcc-operation__photos"
+        role="group"
+        aria-label="Fotografías del equipo de Analítica"
       >
-        <dt>
-          <i :class="['bi', metric.icon]" aria-hidden="true"></i>
-          <span>{{ metric.label }}</span>
-        </dt>
-        <dd>
-          <span aria-hidden="true">{{ formatNumber(values[index]) }}</span>
-          <span class="visually-hidden">{{ formatNumber(metric.value) }}</span>
-          <small v-if="metric.note">{{ metric.note }}</small>
-        </dd>
+        <div
+          class="gcc-operation__photo-backdrop"
+          :style="{ backgroundImage: 'url(' + photos[photoIndex] + ')' }"
+          aria-hidden="true"
+        ></div>
+        <img
+          v-for="(photo, index) in photos"
+          :key="photo"
+          :src="photo"
+          class="gcc-operation__photo"
+          :class="{ 'is-active': index === photoIndex }"
+          :aria-hidden="index !== photoIndex"
+          alt="Equipo de Analítica en trabajo de campo"
+          decoding="async"
+        />
       </div>
-    </dl>
+    </div>
 
     <footer class="gcc-operation__footer">
       <span>Equipo de Analítica · Balance de operación 2026</span>
@@ -39,6 +62,21 @@
 
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
+
+const photoDirectory =
+  import.meta.env.BASE_URL +
+  'content/2026/comite_gestion_conocimiento_2/images/operaciones_mediciones/'
+const photos = Array.from(
+  { length: 7 },
+  (_, index) => photoDirectory + 'operaciones-' + String(index + 1).padStart(2, '0') + '.jpg',
+)
+const photoIndex = ref(0)
+let photoTimer
+onMounted(() => {
+  photoTimer = setInterval(() => {
+    photoIndex.value = (photoIndex.value + 1) % photos.length
+  }, 2000)
+})
 
 const sourceUrl =
   'https://docs.google.com/spreadsheets/d/1qMu_Qq88fB_Wf_3xZdrxA0z_a4CwQP3EjdUmAzoh1bM/edit?gid=2102022508#gid=2102022508'
@@ -130,6 +168,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  clearInterval(photoTimer)
   cancelAnimationFrame(frameId)
   motionPreference?.removeEventListener('change', handleMotionChange)
 })
@@ -137,11 +176,11 @@ onUnmounted(() => {
 
 <style scoped>
 .gcc-operation {
-  --operation-accent: var(--gcc-green-dark);
+  --operation-accent: var(--gcc-ink);
 
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--gcc-section-gap);
   min-height: var(--gcc-slide-height, 100svh);
   padding: var(--gcc-slide-padding-y) var(--gcc-slide-padding-x);
@@ -163,10 +202,18 @@ onUnmounted(() => {
   text-wrap: balance;
 }
 
+.gcc-operation__workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+  gap: clamp(1rem, 2cqw, 2rem);
+  flex: 1;
+  min-height: clamp(26rem, calc(100svh - 13rem), 43rem);
+}
 .gcc-operation__metrics {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.3cqw, 1.25rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(min-content, 1fr));
+  gap: clamp(0.75rem, 2svh, 1.5rem) 1.25rem;
   margin: 0;
 }
 
@@ -175,10 +222,8 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: clamp(1rem, 1.6cqw, 1.5rem);
-  border: 1px solid rgb(var(--gcc-green-dark-rgb) / 14%);
-  border-radius: 1rem;
-  background: rgb(255 255 255 / 44%);
+  justify-content: center;
+  padding: 0.75rem 0.25rem;
 }
 
 .gcc-operation__card dt {
@@ -195,15 +240,13 @@ onUnmounted(() => {
 
 .gcc-operation__card dt > i {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: 0.75rem;
+  right: 0.25rem;
   display: grid;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 0.7rem;
-  background: color-mix(in srgb, var(--metric-color) 9%, transparent);
-  color: var(--metric-color);
+  color: var(--gcc-ink);
   font-size: 1.25rem;
 }
 
@@ -216,7 +259,7 @@ onUnmounted(() => {
   order: -1;
   padding-right: 2.5rem;
   color: var(--metric-color);
-  font-size: clamp(2.75rem, 4cqw, 4rem);
+  font-size: clamp(2.75rem, 4.4cqw, 4rem);
   font-weight: 1000;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.045em;
@@ -231,25 +274,48 @@ onUnmounted(() => {
   line-height: 1.35;
 }
 
-.gcc-operation__card--featured {
-  grid-column: span 2;
-  background: linear-gradient(115deg, var(--gcc-green-soft), var(--gcc-green-surface));
-}
-
 .gcc-operation__card--featured dd > span:not(.visually-hidden) {
-  font-size: clamp(3rem, 6.7cqw, 6rem);
+  font-size: clamp(3rem, 4.4cqw, 4rem);
 }
 
 .gcc-operation__card--featured dt > span {
-  font-size: clamp(1rem, 1.55cqw, 1.375rem);
-}
-
-.gcc-operation__card--pending {
-  border-style: dashed;
+  font-size: clamp(1rem, 1.25cqw, 1.125rem);
 }
 
 .gcc-operation__card--pending small {
-  color: var(--operation-accent);
+  color: #64615e;
+}
+.gcc-operation__photos {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #e6e0d9;
+}
+.gcc-operation__photo-backdrop {
+  position: absolute;
+  inset: -1.5rem;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px);
+  opacity: 0.55;
+}
+.gcc-operation__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+.gcc-operation__photo.is-active {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gcc-operation__photo {
+    transition: none;
+  }
 }
 
 .gcc-operation__footer {
@@ -273,6 +339,13 @@ onUnmounted(() => {
 }
 
 @container (max-width: 950px) {
+  .gcc-operation__workspace {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .gcc-operation__photos {
+    min-height: 22rem;
+  }
   .gcc-operation__metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -293,6 +366,7 @@ onUnmounted(() => {
 
   .gcc-operation__metrics {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
 
   .gcc-operation__card--featured dd > span:not(.visually-hidden) {

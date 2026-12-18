@@ -42,8 +42,8 @@ onBeforeUnmount(() => dialog.value?.close())
         <p class="gcc-calle__eyebrow">¿Qué hicimos? · Datos a la calle</p>
         <h1 id="gcc-calle-title">Datos a la <span>Calle.</span></h1>
       </div>
-      <span class="gcc-calle__page" aria-label="Diapositiva 2 de 4 de Datos a la Calle"
-        >02 / 04</span
+      <span class="gcc-calle__page" aria-label="Diapositiva 2 de 5 de Datos a la Calle"
+        >02 / 05</span
       >
     </header>
 

@@ -24,6 +24,11 @@ export const presentationSections = [
         agendaHidden: true,
       },
       { id: 'datos-calle-cifras', label: 'Datos a la calle — Cifras 2026', agendaHidden: true },
+      {
+        id: 'datos-calle-testimonio',
+        label: 'Datos a la calle — Dato que moviliza',
+        agendaHidden: true,
+      },
       { id: 'publicaciones', label: 'Publicaciones' },
     ],
   },
